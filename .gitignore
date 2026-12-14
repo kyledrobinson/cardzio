@@ -1,0 +1,8 @@
+# Personal source material: purchase records and notes stay off GitHub
+*.xlsx
+*.pdf
+card-tracker-prompt*
+# Generated local preview
+tracker/preview-demo.html
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardzio — card collection tracker | Kyle Robinson</title>
+<meta name="description" content="Cardzio is a trading card collection tracker: set checklists with card art, pack logging, purchases, live market prices and grading maths. Interactive demo by Kyle Robinson.">
+<meta property="og:title" content="Cardzio — card collection tracker">
+<meta property="og:description" content="Set checklists with card art, pack logging, live market prices and grading maths. Interactive demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cardzio.kyledrobinson.com/">
+<link rel="canonical" href="https://cardzio.kyledrobinson.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Crect x='18' y='10' width='28' height='40' rx='5' fill='%23f2b83b' transform='rotate(-10 32 30)'/%3E%3Crect x='22' y='14' width='28' height='40' rx='5' fill='%23ff7a59' transform='rotate(8 36 34)'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#0b0d12; --panel:#151922; --panel2:#1e2430; --line:#2a3242; --ink:#eef1f6; --mute:#8b96a8;
+  --acc:#f2b83b; --acc-ink:#1a1403; --good:#4fc08d; --bad:#e2685f; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 500px at 85% -10%,rgba(242,184,59,.13),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(80,120,255,.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(11,13,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header h1{font-size:19px;margin:0;letter-spacing:.06em;font-weight:900}
+header h1 span{background:linear-gradient(90deg,#f2b83b,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+#status{margin-left:auto;font-size:13px;color:var(--mute)}
+.hl{font-size:13px;font-weight:700;text-decoration:none;padding:8px 4px}
+@media(max-width:420px){#status{display:none}.hl:first-of-type{margin-left:auto}}
+footer{max-width:980px;margin:0 auto;padding:0 16px 110px;color:var(--mute);font-size:12px;text-align:center;line-height:1.6}
+main{padding-bottom:24px!important}
+main{max-width:980px;margin:0 auto;padding:14px 12px 100px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;background:rgba(21,25,34,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:58px;background:none;border:0;color:var(--mute);font-size:13px;font-weight:700;border-top:3px solid transparent}
+nav button.on{color:var(--acc);border-top-color:var(--acc)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:24px 4px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:25px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute)}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f2b83b,#ff7a59);border-radius:99px}
+.sub{color:var(--mute);font-size:13px}
+.setrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 10px 10px;margin-bottom:8px}
+.setrow .body{flex:1;min-width:0}
+.setrow .top{display:flex;justify-content:space-between;gap:10px}
+.fan{position:relative;width:74px;height:70px;flex:none}
+.fan .art{position:absolute;width:44px;top:4px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.fan .art:nth-child(1){left:0;transform:rotate(-9deg)}.fan .art:nth-child(2){left:15px;transform:rotate(0)}.fan .art:nth-child(3){left:30px;transform:rotate(9deg)}
+
+/* card art */
+.art{position:relative;aspect-ratio:63/88;border-radius:7px;overflow:hidden;background:#222;display:block}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:8%;background:linear-gradient(155deg,hsl(var(--h) 45% 30%),hsl(calc(var(--h) + 40) 50% 14%));border:2px solid rgba(255,255,255,.14);border-radius:7px;overflow:hidden}
+.ph b{font-size:clamp(11px,3.4vw,18px);opacity:.9}
+.ph span{font-weight:800;font-size:clamp(10px,3vw,15px);line-height:1.1;overflow:hidden}
+.ph small{font-size:clamp(8px,2.2vw,11px);opacity:.75;line-height:1.1}
+.fan .ph *,.strip:not(.big) .ph *,.row .ph *{display:none}
+
+.gridc{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .art{cursor:pointer}
+.tile:not(.own) .art img,.tile:not(.own) .ph{filter:grayscale(1) brightness(.55)}
+.tile:not(.own) .cap{color:var(--mute)}
+.tile.own{border-color:rgba(242,184,59,.6);box-shadow:0 0 0 1px rgba(242,184,59,.25),0 6px 16px rgba(0,0,0,.35)}
+.cnt{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.78);border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800}
+.cnt.f{top:auto;bottom:4px;color:#9fe8ff}
+.cap{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.no{color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}
+.tbtn{display:flex;gap:4px}
+.tbtn button{flex:1;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:18px;line-height:1;padding:0}
+.fo{font-size:15px!important;color:var(--mute)}
+.fo.on{background:linear-gradient(120deg,#6a5cff,#35c9ff 55%,#ff7ad9)!important;border-color:transparent!important;color:#fff}
+
+.list{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);min-height:60px}
+.row:last-child{border-bottom:0}
+.row.own{background:linear-gradient(90deg,rgba(242,184,59,.10),transparent 60%)}
+.row .art{width:34px;flex:none;border-radius:4px}
+.row:not(.own) .art img,.row:not(.own) .ph{filter:grayscale(1) brightness(.6)}
+.row .info{flex:1;min-width:0;padding:6px 2px;cursor:pointer}
+.row .info .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .val{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;text-align:right}
+.step{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:20px;line-height:1;flex:none;padding:0}
+.q{width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.q.zero{color:var(--mute);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tools>*{min-height:44px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.tools input{flex:1 1 180px}.tools select{flex:1 1 130px;width:auto;min-width:0;max-width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-weight:700;font-size:14px;display:inline-flex;align-items:center}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700}
+.btn.pri{background:linear-gradient(90deg,#f2b83b,#ff9a4a);border-color:transparent;color:var(--acc-ink)}
+.btn.danger{color:var(--bad)}
+.btn.wide{width:100%}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--panel2);color:var(--mute);margin-left:4px}
+.note{background:rgba(242,184,59,.12);border:1px solid rgba(242,184,59,.4);border-radius:var(--r);padding:10px 14px;margin-bottom:12px;font-size:14px}
+.entry{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.entry:last-child{border-bottom:0}
+.entry .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.entry p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.entry .best{color:var(--acc)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.strip .art{width:54px;flex:none}
+.strip.big{gap:12px;padding:4px 2px 10px}
+.strip.big .it{width:128px;flex:none;cursor:pointer}
+.strip.big .art{width:128px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.strip.big .cap{margin-top:6px;font-size:13px}
+#modal{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center}
+#modal.on{display:flex}
+#sheet{background:var(--panel);width:100%;max-width:640px;max-height:93vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#modal{align-items:center}#sheet{border-radius:18px}}
+#sheet h3{margin:0 0 12px;font-size:18px}
+.hero{display:flex;gap:14px;margin-bottom:14px}
+.hero .art{width:42%;max-width:210px;flex:none;align-self:flex-start;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.hero .side{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.counter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.counter span{flex:1 1 100%;font-size:14px}
+.counter input{width:56px;text-align:center;padding:8px 4px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--mute)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-size:16px}
+.scanb{display:inline-flex;align-items:center;color:var(--ink);font-size:16px;cursor:pointer}
+.pq{flex:1;min-width:0}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
+label.chk input{width:22px;height:22px;margin:0}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions .sp{flex:1}
+#results .row,#items .row{min-height:52px}
+#results .row{cursor:pointer}
+#results{max-height:260px;overflow:auto;margin-top:6px}
+.empty{padding:22px;text-align:center;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#2b3446;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><h1>CARD<span>ZIO</span></h1><span class="tag" style="margin:0">Demo</span><div id="status">Loading…</div><a href="#" data-demo="about" class="hl">About</a><a href="#" data-demo="reset" class="hl">Reset</a></header>
+<main id="main"><div class="empty">Loading your collection…</div></main>
+<template id="about-tpl"><h3>About Cardzio</h3>
+<p>Cardzio is a collection tracker for trading cards: Pokémon and hockey so far. It was designed and built by <a href="https://kyledrobinson.com" target="_blank" rel="noopener">Kyle Robinson</a> to answer four questions about a growing pile of cards: what do I own, what am I missing, what is it worth, and what did each pack give me.</p>
+<p><b>What it does</b></p>
+<ul style="padding-left:18px;margin:6px 0 12px;line-height:1.6">
+<li>Binder view of every set, with card art and regular and foil counts on one card</li>
+<li>Pack log that adds pulls to inventory, with doubles counted</li>
+<li>Purchases with cost per pack and what is still sealed</li>
+<li>Live market prices for Pokémon cards, and a price-check queue for everything else</li>
+<li>Grading maths: raw value against graded value, after fees</li>
+</ul>
+<p><b>How it is built</b></p>
+<p>Plain HTML, CSS and JavaScript, no framework. The working version stores its data in a Google Sheet through Apps Script. This public demo runs the same code in your browser on a sample collection, and keeps your changes in this browser only. Use Reset to start over.</p>
+<p class="sub">Card data, images and prices come from TCGdex and TCGplayer. Hockey checklist from published Upper Deck checklists. Pokémon and Upper Deck card images and names belong to their owners; this is an independent project with no affiliation.</p>
+<div class="actions"><span class="sp"></span><button class="btn pri" data-act="close">Close</button></div></template>
+<footer>Cardzio demo by <a href="https://kyledrobinson.com">Kyle Robinson</a>. Sample data, saved in your browser only.<br>Card data and images via TCGdex. Not affiliated with The Pokémon Company or Upper Deck.</footer>
+<nav id="nav">
+  <button data-view="dash">Home</button>
+  <button data-view="sets">Binder</button>
+  <button data-view="packs">Packs</button>
+  <button data-view="buys">Buys</button>
+  <button data-view="more">Lists</button>
+</nav>
+<div id="modal"><div id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+var __sheets={};
+function __rng(d,r,c,nr,nc){var o={getValues:function(){var out=[];for(var i=0;i<nr;i++){var row=[];for(var j=0;j<nc;j++){var v=(d[r-1+i]||[])[c-1+j];row.push(v===undefined?'':v);}out.push(row);}return out;},
+setValues:function(v){for(var i=0;i<nr;i++){d[r-1+i]=d[r-1+i]||[];for(var j=0;j<nc;j++)d[r-1+i][c-1+j]=v[i][j];}return o;},
+clearContent:function(){for(var i=0;i<nr;i++){if(d[r-1+i])for(var j=0;j<nc;j++)d[r-1+i][c-1+j]='';}while(d.length&&d[d.length-1].every(function(x){return x==='';}))d.pop();return o;},
+setNumberFormat:function(){return o;},setFontWeight:function(){return o;}};return o;}
+function __mk(n){var d=[];return {d:d,getLastRow:function(){return d.length;},getMaxRows:function(){return 1000;},
+getLastColumn:function(){return d.reduce(function(m,r){return Math.max(m,r.length);},0);},
+appendRow:function(r){d.push(r.slice());},getDataRange:function(){return __rng(d,1,1,Math.max(d.length,1),Math.max(this.getLastColumn(),1));},
+getRange:function(r,c,nr,nc){return __rng(d,r,c,nr||1,nc||1);},setFrozenRows:function(){},clear:function(){d.length=0;}};}
+var SpreadsheetApp={getActiveSpreadsheet:function(){return {getSheetByName:function(n){return __sheets[n]||null;},insertSheet:function(n){return __sheets[n]=__mk(n);},getUrl:function(){return '#sheet';}};}};
+var LockService={getScriptLock:function(){return {waitLock:function(){},releaseLock:function(){}};}};
+var Session={getScriptTimeZone:function(){return 'America/Toronto';}};
+var Utilities={getUuid:function(){return 'xxxxxxxx-xxxx-xxxx'.replace(/x/g,function(){return (Math.random()*16|0).toString(16);});},formatDate:function(d){return d.toISOString().slice(0,10);}};
+var __canned='[]';
+var PropertiesService={getScriptProperties:function(){return {getProperty:function(k){return k==='ANTHROPIC_API_KEY'?'test':null;}};}};
+var __card={pricing:{tcgplayer:{unit:'USD',updated:'2026-11-29T16:33:48.888Z',holofoil:{marketPrice:4.6},reverseHolofoil:{marketPrice:0.4}}}};
+var UrlFetchApp={fetchAll:function(rs){return rs.map(function(){return {getResponseCode:function(){return 200;},getContentText:function(){return JSON.stringify(__card);}};});},fetch:function(){return {getResponseCode:function(){return 200;},getContentText:function(){return JSON.stringify({content:[{type:'text',text:__canned}]});}};}};
+/**
+ * Cardzio — card inventory + pricing tracker.
+ * Google Sheet = database (source of truth). This script serves the web app and its API.
+ *
+ * First run: open the Sheet > Extensions > Apps Script, paste Code.gs, Checklists.gs, Seed.gs and
+ * Index.html, run setup() once, then Deploy > New deployment > Web app.
+ */
+
+var TABLES = {
+  Sets: ['set_id', 'name', 'game', 'release_date', 'total_cards', 'pack_price_cad', 'notes'],
+  Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'qty', 'qty_foil',
+    'condition', 'grade', 'price_paid_cad', 'value', 'value_foil', 'value_graded', 'value_grade9', 'value_currency', 'value_date', 'value_source', 'date_acquired',
+    'source', 'want', 'target_price_cad', 'photo_url', 'image_url', 'notes'],
+  Packs: ['pack_id', 'date', 'set_id', 'purchase_id', 'label', 'cost_cad', 'contents', 'card_ids',
+    'best_pull', 'singles_value_cad', 'notes'],
+  Purchases: ['purchase_id', 'date', 'store', 'product', 'set_id', 'packs_total', 'price_cad', 'tax_cad',
+    'shipping_cad', 'total_cad', 'status', 'notes'],
+  PriceHistory: ['card_id', 'date', 'value', 'currency', 'source'],
+  Settings: ['key', 'value']
+};
+// Columns kept as plain text so "098", "RDT-1" and dates are never reinterpreted by Sheets.
+var TEXT_COLS = ['set_id', 'card_id', 'pack_id', 'purchase_id', 'number', 'card_ids', 'release_date',
+  'date', 'value_date', 'date_acquired', 'key'];
+
+/* ---------- web app ---------- */
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Cardzio')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Cardzio')
+    .addItem('Run setup (safe to re-run)', 'setup')
+    .addItem('Refresh checklist names + images', 'refreshChecklists')
+    .addItem('Rebuild Summary tab', 'rebuildSummary')
+    .addToUi();
+}
+
+/* ---------- helpers ---------- */
+
+function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function str_(x) { return x === undefined || x === null ? '' : String(x); }
+function lc_(x) { return str_(x).trim().toLowerCase(); }
+function num_(x) { var n = Number(x); return isNaN(n) ? 0 : n; }
+function truthy_(x) { return x === true || lc_(x) === 'true'; }
+function id_(p) { return p + '_' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); }
+function today_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+function norm_(x) {
+  if (x instanceof Date) return Utilities.formatDate(x, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  return x;
+}
+function colLetter_(table, key) {
+  var sh = ss_().getSheetByName(table);
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  var i = head.indexOf(key) + 1, s = '';
+  while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; }
+  return s;
+}
+function locked_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+/** In-memory view of one tab. Reads by header name, so columns can be reordered or added in the Sheet. */
+function Table_(name) {
+  this.name = name;
+  this.sh = ss_().getSheetByName(name);
+  if (!this.sh) throw new Error('Missing tab "' + name + '". Run Cardzio > Run setup.');
+  var v = this.sh.getDataRange().getValues();
+  var h = this.h = v[0].map(String);
+  this.rows = v.slice(1).filter(function (r) { return str_(r[0]) !== ''; }).map(function (r) {
+    var o = {};
+    h.forEach(function (k, i) { o[k] = norm_(r[i]); });
+    return o;
+  });
+}
+Table_.prototype.find = function (id) {
+  var k = this.h[0];
+  for (var i = 0; i < this.rows.length; i++) if (str_(this.rows[i][k]) === str_(id)) return this.rows[i];
+  return null;
+};
+Table_.prototype.remove = function (id) {
+  var k = this.h[0];
+  this.rows = this.rows.filter(function (r) { return str_(r[k]) !== str_(id); });
+};
+Table_.prototype.save = function () {
+  var h = this.h, last = this.sh.getLastRow();
+  if (last > 1) this.sh.getRange(2, 1, last - 1, h.length).clearContent();
+  if (this.rows.length) {
+    this.sh.getRange(2, 1, this.rows.length, h.length).setValues(this.rows.map(function (o) {
+      return h.map(function (k) { return o[k] === undefined || o[k] === null ? '' : o[k]; });
+    }));
+  }
+};
+
+function blank_(table) {
+  var o = {};
+  TABLES[table].forEach(function (k) { o[k] = ''; });
+  return o;
+}
+function assign_(target, src, table) {
+  TABLES[table].forEach(function (k, i) { if (i > 0 && src[k] !== undefined) target[k] = src[k]; });
+}
+function settings_() {
+  var o = {};
+  new Table_('Settings').rows.forEach(function (r) { o[r.key] = r.value; });
+  return o;
+}
+
+/* ---------- read ---------- */
+
+function getAll() {
+  return {
+    sets: new Table_('Sets').rows,
+    cards: new Table_('Cards').rows,
+    packs: new Table_('Packs').rows,
+    purchases: new Table_('Purchases').rows,
+    settings: settings_(),
+    sheetUrl: ss_().getUrl()
+  };
+}
+
+function getPriceHistory(cardId) {
+  return new Table_('PriceHistory').rows.filter(function (r) { return str_(r.card_id) === str_(cardId); });
+}
+
+/* ---------- cards ---------- */
+
+function saveCard(card) {
+  return locked_(function () {
+    var T = new Table_('Cards'), removed = [];
+    var c = card.card_id ? T.find(card.card_id) : null;
+    if (!c) { c = blank_('Cards'); c.card_id = id_('c'); c.qty = 0; c.checklist = true; T.rows.push(c); }
+    var oldVal = str_(c.value), oldCur = str_(c.value_currency);
+    assign_(c, card, 'Cards');
+    c.qty = Math.max(0, num_(c.qty));
+    c.qty_foil = Math.max(0, num_(c.qty_foil));
+
+    // A card that was logged without a number folds into its empty checklist slot once numbered.
+    if (str_(c.number) !== '' && str_(c.variant) === '') {
+      var slot = T.rows.filter(function (r) {
+        return r !== c && str_(r.set_id) === str_(c.set_id) && str_(r.number) === str_(c.number) &&
+          str_(r.variant) === '' && num_(r.qty) + num_(r.qty_foil) === 0 &&
+          (str_(r.name) === '' || lc_(r.name) === lc_(c.name));
+      })[0];
+      if (slot) {
+        if (str_(c.rarity) === '' || c.rarity === 'Base') c.rarity = slot.rarity || c.rarity;
+        ['name', 'notes', 'image_url', 'team_or_type'].forEach(function (k) { if (!str_(c[k])) c[k] = slot[k]; });
+        c.checklist = true;
+        T.remove(slot.card_id);
+        removed.push(slot.card_id);
+      }
+    }
+
+    if (str_(c.value) !== '' && (str_(c.value) !== oldVal || str_(c.value_currency) !== oldCur)) {
+      if (!str_(c.value_currency)) c.value_currency = 'CAD';
+      if (!card.value_date) c.value_date = today_();
+      if (card.value_source === undefined) c.value_source = 'Manual';
+      ss_().getSheetByName('PriceHistory').appendRow([c.card_id, c.value_date, c.value, c.value_currency, c.value_source]);
+    }
+    T.save();
+    return { cards: [c], removed: { cards: removed } };
+  });
+}
+
+/** foil = true changes the foil / parallel count on the same card row. */
+function adjustQty(cardId, delta, foil) {
+  return locked_(function () {
+    var T = new Table_('Cards'), c = T.find(cardId), k = foil ? 'qty_foil' : 'qty';
+    if (!c) throw new Error('Card not found');
+    c[k] = Math.max(0, num_(c[k]) + num_(delta));
+    if (c[k] > 0 && !str_(c.date_acquired)) c.date_acquired = today_();
+    T.save();
+    return { cards: [c] };
+  });
+}
+
+function deleteCard(cardId) {
+  return locked_(function () {
+    var T = new Table_('Cards');
+    T.remove(cardId);
+    T.save();
+    return { removed: { cards: [cardId] } };
+  });
+}
+
+/** Full photo goes to Drive; the small thumbnail is stored in the Sheet so the grid can show it. */
+function uploadPhoto(cardId, dataUrl, thumb) {
+  var m = /^data:(image\/[a-z+]+);base64,(.+)$/.exec(dataUrl);
+  if (!m) throw new Error('Not an image');
+  var folders = DriveApp.getFoldersByName('Cardzio Photos');
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder('Cardzio Photos');
+  var file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], cardId + '.jpg'));
+  var upd = { card_id: cardId, photo_url: file.getUrl() };
+  if (thumb && thumb.length < 45000) upd.image_url = thumb;
+  return saveCard(upd);
+}
+
+/* ---------- packs ---------- */
+
+/**
+ * Adds pulled cards to inventory. Each item is {card_id} or {name, number, rarity, variant, checklist, notes},
+ * plus foil:true for a foil / reverse holo copy. Pulled ids are stored as "id" or "id:f".
+ * Returns the ids pulled (in order, repeats allowed) and the card rows touched.
+ */
+function applyItems_(T, setId, items, ctx) {
+  var ids = [], touched = {};
+  items.forEach(function (it) {
+    var c = it.card_id ? T.find(it.card_id) : null;
+    if (!c) {
+      var num = str_(it.number).trim(), name = str_(it.name).trim(), variant = str_(it.variant).trim();
+      var rarity = str_(it.rarity).trim();
+      var inSet = T.rows.filter(function (r) { return str_(r.set_id) === str_(setId); });
+      if (num !== '') {
+        var cand = inSet.filter(function (r) { return str_(r.number) === num && str_(r.variant) === variant; });
+        c = cand.filter(function (r) { return lc_(r.name) === lc_(name); })[0] ||
+          cand.filter(function (r) { return str_(r.name) === ''; })[0] || cand[0] || null;
+      } else {
+        var same = function (r) { return lc_(r.name) === lc_(name) && str_(r.variant) === variant; };
+        if (rarity === '' || rarity === 'Base') {
+          // A plain card with no number: the lowest-numbered checklist card of that name, else an unnumbered one.
+          c = (variant === '' && inSet.filter(function (r) { return str_(r.number) !== '' && truthy_(r.checklist) && same(r); })[0]) ||
+            inSet.filter(function (r) { return str_(r.number) === '' && truthy_(r.checklist) && same(r); })[0] || null;
+        } else {
+          c = inSet.filter(function (r) { return str_(r.number) === '' && str_(r.rarity) === rarity && same(r); })[0] || null;
+        }
+      }
+      if (!c) {
+        c = blank_('Cards');
+        c.card_id = id_('c');
+        c.set_id = setId; c.number = num; c.name = name; c.variant = variant;
+        c.rarity = rarity || 'Base';
+        c.team_or_type = str_(it.team_or_type);
+        c.checklist = it.checklist === undefined ? (c.rarity === 'Base' && variant === '') : !!it.checklist;
+        c.qty = 0; c.qty_foil = 0;
+        T.rows.push(c);
+      }
+    }
+    if (!str_(c.name) && it.name) c.name = it.name;
+    if (it.foil) c.qty_foil = num_(c.qty_foil) + 1; else c.qty = num_(c.qty) + 1;
+    if (!str_(c.date_acquired) && ctx.date) c.date_acquired = ctx.date;
+    if (!str_(c.source) && ctx.label) c.source = ctx.label;
+    if (it.notes && !str_(c.notes)) c.notes = it.notes;
+    ids.push(c.card_id + (it.foil ? ':f' : ''));
+    touched[c.card_id] = c;
+  });
+  return { ids: ids, cards: Object.keys(touched).map(function (k) { return touched[k]; }) };
+}
+
+function describe_(c) {
+  return (c.name || '(unnamed)') + (str_(c.number) ? ' #' + c.number : '') +
+    (c.rarity && ['Base', 'Common', 'Uncommon', 'Rare'].indexOf(c.rarity) < 0 ? ' [' + c.rarity + ']' : '') + (c.variant ? ' (' + c.variant + ')' : '');
+}
+function contents_(T, ids) {
+  return ids.map(function (id) {
+    var p = String(id).split(':'), c = T.find(p[0]);
+    return c ? describe_(c) + (p[1] === 'f' ? ' (foil)' : '') : '';
+  }).filter(String).join('; ');
+}
+
+/** New pack: pass items[] to add pulls to inventory. Existing pack: edits details only. */
+function savePack(pack) {
+  return locked_(function () {
+    var P = new Table_('Packs'), out = {};
+    var p = pack.pack_id ? P.find(pack.pack_id) : null;
+    if (!p) {
+      p = blank_('Packs'); p.pack_id = id_('p'); P.rows.push(p);
+      assign_(p, pack, 'Packs');
+      var T = new Table_('Cards');
+      var r = applyItems_(T, p.set_id, pack.items || [], { date: p.date, label: p.label });
+      p.card_ids = r.ids.join(',');
+      p.contents = contents_(T, r.ids);
+      T.save();
+      out.cards = r.cards;
+    } else {
+      assign_(p, pack, 'Packs');
+    }
+    P.save();
+    out.packs = [p];
+    return out;
+  });
+}
+
+/** Deleting a pack takes its pulls back out of inventory. */
+function deletePack(packId) {
+  return locked_(function () {
+    var P = new Table_('Packs'), p = P.find(packId), touched = {};
+    if (!p) return {};
+    var T = new Table_('Cards');
+    str_(p.card_ids).split(',').forEach(function (id) {
+      var p = id.split(':'), c = p[0] && T.find(p[0]), k = p[1] === 'f' ? 'qty_foil' : 'qty';
+      if (c) { c[k] = Math.max(0, num_(c[k]) - 1); touched[p[0]] = c; }
+    });
+    T.save();
+    P.remove(packId);
+    P.save();
+    return { cards: Object.keys(touched).map(function (k) { return touched[k]; }), removed: { packs: [packId] } };
+  });
+}
+
+/* ---------- market prices (Pokémon, via TCGdex) ---------- */
+
+function tcgdexId_(c) {
+  var m = /assets\.tcgdex\.net\/[a-z-]+\/[^\/]+\/([^\/]+)\/([^\/]+)\//.exec(str_(c.image_url));
+  return m ? m[1] + '-' + m[2] : '';
+}
+/** Picks the TCGplayer market price (USD) for the regular and the reverse-holo printing. */
+function tcgPrices_(json) {
+  var p = json && json.pricing && json.pricing.tcgplayer, out = { value: '', foil: '', updated: '' };
+  if (!p) return out;
+  out.updated = str_(p.updated).slice(0, 10);
+  Object.keys(p).forEach(function (k) {
+    var v = p[k];
+    if (!v || typeof v !== 'object' || v.marketPrice == null) return;
+    if (/reverse/i.test(k)) out.foil = v.marketPrice;
+    else if (out.value === '' || k === 'normal') out.value = v.marketPrice;
+  });
+  return out;
+}
+/**
+ * Updates market values from TCGplayer (through the free TCGdex API) for one card, or for every owned
+ * Pokémon card in a set. Values are saved in USD with the price date, and logged to PriceHistory.
+ */
+function updatePrices(setId, cardId) {
+  return locked_(function () {
+    var T = new Table_('Cards'), H = ss_().getSheetByName('PriceHistory');
+    var todo = T.rows.filter(function (c) {
+      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || str_(c.set_id) === str_(setId)) && num_(c.qty) + num_(c.qty_foil) > 0);
+    });
+    var changed = [], missing = 0;
+    for (var i = 0; i < todo.length; i += 20) {
+      var part = todo.slice(i, i + 20);
+      UrlFetchApp.fetchAll(part.map(function (c) {
+        return { url: 'https://api.tcgdex.net/v2/en/cards/' + tcgdexId_(c), muteHttpExceptions: true };
+      })).forEach(function (res, j) {
+        var c = part[j], pr = res.getResponseCode() === 200 ? tcgPrices_(JSON.parse(res.getContentText())) : { value: '' };
+        if (pr.value === '' && (pr.foil === '' || pr.foil === undefined)) { missing++; return; }
+        if (pr.value !== '') c.value = pr.value;
+        if (pr.foil !== '') c.value_foil = pr.foil;
+        c.value_currency = 'USD'; c.value_date = pr.updated || today_(); c.value_source = 'TCGplayer';
+        H.appendRow([c.card_id, c.value_date, c.value, 'USD', 'TCGplayer']);
+        changed.push(c);
+      });
+    }
+    T.save();
+    return { cards: changed, priced: changed.length, missing: missing, asked: todo.length };
+  });
+}
+
+/**
+ * Saves a batch of looked-up prices in one go: [{card_id, value, currency, source, date}].
+ * Each one updates the card and adds a dated row to PriceHistory, so every check is on record.
+ */
+function savePrices(list) {
+  return locked_(function () {
+    var T = new Table_('Cards'), H = ss_().getSheetByName('PriceHistory'), changed = [], rows = [];
+    list.forEach(function (p) {
+      var c = T.find(p.card_id);
+      if (!c || str_(p.value) === '' || isNaN(Number(p.value))) return;
+      c.value = Number(p.value); c.value_currency = p.currency || 'CAD';
+      if (p.value_foil !== undefined && p.value_foil !== '') c.value_foil = Number(p.value_foil);
+      c.value_date = p.date || today_(); c.value_source = p.source || 'Manual';
+      rows.push([c.card_id, c.value_date, c.value, c.value_currency, c.value_source]);
+      changed.push(c);
+    });
+    T.save();
+    if (rows.length) H.getRange(H.getLastRow() + 1, 1, rows.length, 5).setValues(rows);
+    return { cards: changed, saved: changed.length };
+  });
+}
+
+/* ---------- photo scan ---------- */
+
+/**
+ * Reads a photo of cards with Claude and matches each one to the set's checklist.
+ * Needs a Script property ANTHROPIC_API_KEY (Project Settings > Script properties). Optional: CLAUDE_MODEL.
+ * Returns {items:[{card_id | name/number/rarity, count, foil, unsure}], notes}. Nothing is saved here:
+ * the app shows the list for review and the pack is only logged when you press Save.
+ */
+function scanCards(setId, dataUrl) {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('ANTHROPIC_API_KEY');
+  if (!key) throw new Error('Photo scan needs an Anthropic API key. Add ANTHROPIC_API_KEY under Project Settings > Script properties (see SETUP.md).');
+  var m = /^data:(image\/[a-z+]+);base64,(.+)$/.exec(dataUrl);
+  if (!m) throw new Error('Not an image');
+  var set = new Table_('Sets').find(setId) || { name: '' };
+  var rows = new Table_('Cards').rows.filter(function (r) { return str_(r.set_id) === str_(setId); });
+  var list = rows.filter(function (r) { return str_(r.number) !== '' && str_(r.variant) === ''; })
+    .map(function (r) { return r.number + '|' + r.name + '|' + r.rarity + (r.team_or_type ? '|' + r.team_or_type : ''); }).join('\n');
+  var prompt = 'This photo shows trading cards from the set "' + set.name + '", usually one opened pack laid out.\n' +
+    'List every card whose FRONT is visible. Work through the photo card by card so none are skipped.\n' +
+    'Rules:\n' +
+    '- Read the collector number printed on the card when it is legible (for example 032/103 means number 32) and the card name. Use the checklist below to confirm the pair; when the printed number and name disagree with the checklist, trust what is printed and set sure=false.\n' +
+    '- The same name can appear at several numbers (regular and secret-rare versions). Pick the number you can actually read; if you cannot read it, choose by artwork style only when obvious, otherwise use the lowest number and set sure=false.\n' +
+    '- If the same card appears more than once, return it once with count set to how many copies.\n' +
+    '- Cards not on the checklist (inserts, parallels, basic energy): return number "" (or the printed insert number), the name, and "insert" set to the insert or card type printed on it, e.g. "Fan Faves", "Energy".\n' +
+    '- foil=true only when a reverse-holo or foil pattern is clearly visible across the card; otherwise false.\n' +
+    '- Ignore card backs, code cards, wrappers and anything that is not a card front.\n' +
+    '- Never guess a card you cannot identify: return name "Unreadable card" with sure=false and a short note on where it is.\n' +
+    'Reply with ONLY a JSON array, no other text: [{"number":"32","name":"Jolteon","count":1,"foil":false,"sure":true,"insert":"","note":""}]\n\n' +
+    'Checklist (number|name|rarity|team):\n' + list;
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({
+      model: props.getProperty('CLAUDE_MODEL') || 'claude-sonnet-5-5', max_tokens: 4000,
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
+        { type: 'text', text: prompt }] }]
+    })
+  });
+  var body = JSON.parse(res.getContentText());
+  if (res.getResponseCode() !== 200) throw new Error('Photo scan failed: ' + (body.error && body.error.message || res.getResponseCode()));
+  var text = (body.content || []).map(function (b) { return b.text || ''; }).join('');
+  var a = text.indexOf('['), z = text.lastIndexOf(']');
+  if (a < 0 || z < a) throw new Error('Photo scan returned no card list.');
+  return matchScan_(rows, JSON.parse(text.slice(a, z + 1)));
+}
+
+function matchScan_(rows, found) {
+  var items = [], notes = [];
+  found.forEach(function (e) {
+    var num = str_(e.number).replace(/^#/, '').split('/')[0].trim();
+    if (/^\d+$/.test(num)) num = String(Number(num));
+    var name = str_(e.name).trim(), insert = str_(e.insert).trim(), c = null, unsure = e.sure === false;
+    if (/^unreadable/i.test(name)) { notes.push('One card could not be read' + (e.note ? ' (' + e.note + ')' : '') + '. Add it by hand.'); return; }
+    if (!insert) {
+      var byNum = num === '' ? [] : rows.filter(function (r) { return str_(r.number) === num && str_(r.variant) === ''; });
+      c = byNum.filter(function (r) { return lc_(r.name) === lc_(name); })[0] || null;
+      if (!c && byNum.length) { c = byNum[0]; unsure = true; }
+      if (!c) {
+        c = rows.filter(function (r) { return lc_(r.name) === lc_(name) && str_(r.variant) === '' && truthy_(r.checklist); })[0] || null;
+        if (c && num !== '') unsure = true;
+      }
+    }
+    var it = c ? { card_id: c.card_id } : { name: name, number: num, rarity: insert || 'Insert' };
+    it.count = Math.max(1, Math.round(num_(e.count)) || 1);
+    it.foil = e.foil === true;
+    it.unsure = unsure || (!c && !insert);
+    items.push(it);
+  });
+  return { items: items, notes: notes };
+}
+
+/* ---------- purchases, sets, settings ---------- */
+
+function savePurchase(purchase) {
+  return locked_(function () {
+    var T = new Table_('Purchases');
+    var p = purchase.purchase_id ? T.find(purchase.purchase_id) : null;
+    if (!p) { p = blank_('Purchases'); p.purchase_id = id_('b'); T.rows.push(p); }
+    assign_(p, purchase, 'Purchases');
+    if (str_(p.total_cad) === '') p.total_cad = num_(p.price_cad) + num_(p.tax_cad) + num_(p.shipping_cad);
+    T.save();
+    return { purchases: [p] };
+  });
+}
+
+function deletePurchase(purchaseId) {
+  return locked_(function () {
+    var T = new Table_('Purchases');
+    T.remove(purchaseId);
+    T.save();
+    return { removed: { purchases: [purchaseId] } };
+  });
+}
+
+/**
+ * Expands a slot spec into empty checklist rows.
+ * "1-200:Base; 201-249:Young Guns" or with a prefix "RDT-|1-10:Rookie Die-Cut".
+ */
+function slots_(setId, spec, skip) {
+  var rows = [];
+  str_(spec).split(';').forEach(function (part) {
+    part = part.trim();
+    if (!part) return;
+    var prefix = '';
+    if (part.indexOf('|') >= 0) { prefix = part.split('|')[0]; part = part.split('|')[1]; }
+    var m = /^(\d+)(?:\s*-\s*(\d+))?\s*(?::\s*(.+))?$/.exec(part.trim());
+    if (!m) throw new Error('Could not read slot range "' + part + '"');
+    var a = Number(m[1]), b = Number(m[2] || m[1]);
+    for (var n = a; n <= b; n++) {
+      if (skip && skip.indexOf(n) >= 0) continue;
+      var c = blank_('Cards');
+      c.card_id = id_('c'); c.set_id = setId; c.number = prefix + n;
+      c.rarity = (m[3] || 'Base').trim(); c.checklist = true; c.qty = 0; c.qty_foil = 0;
+      rows.push(c);
+    }
+  });
+  return rows;
+}
+
+/** New set: pass slots (spec string) to pre-build its numbered checklist. */
+function saveSet(set) {
+  return locked_(function () {
+    var T = new Table_('Sets'), out = {};
+    var s = set.set_id ? T.find(set.set_id) : null;
+    if (!s) {
+      s = blank_('Sets'); s.set_id = id_('s'); T.rows.push(s);
+      assign_(s, set, 'Sets');
+      if (set.slots || set.tcgdex_id) {
+        var C = new Table_('Cards');
+        var rows = set.tcgdex_id ? tcgdexRows_(s.set_id, set.tcgdex_id) : slots_(s.set_id, set.slots);
+        C.rows = C.rows.concat(rows);
+        C.save();
+        out.cards = rows;
+        if (str_(s.total_cards) === '') s.total_cards = rows.length;
+      }
+    } else {
+      assign_(s, set, 'Sets');
+    }
+    T.save();
+    rebuildSummary();
+    out.sets = [s];
+    return out;
+  });
+}
+
+/** Pulls names, numbers and card images for any Pokémon set from the free TCGdex API (e.g. id "me06"). */
+function tcgdexRows_(setId, tcgdexId) {
+  var res = UrlFetchApp.fetch('https://api.tcgdex.net/v2/en/sets/' + encodeURIComponent(tcgdexId), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw new Error('TCGdex has no set "' + tcgdexId + '"');
+  return JSON.parse(res.getContentText()).cards.map(function (k) {
+    var c = blank_('Cards');
+    c.card_id = id_('c'); c.set_id = setId; c.name = k.name;
+    c.number = /^\d+$/.test(k.localId) ? String(Number(k.localId)) : k.localId;
+    c.image_url = k.image ? k.image + '/low.webp' : '';
+    c.checklist = true; c.qty = 0; c.qty_foil = 0;
+    return c;
+  });
+}
+
+function saveSetting(key, value) {
+  return locked_(function () {
+    var T = new Table_('Settings'), r = T.find(key);
+    if (!r) { r = { key: key, value: value }; T.rows.push(r); } else r.value = value;
+    T.save();
+    var o = {}; o[key] = value;
+    return { settings: o };
+  });
+}
+
+/* ---------- setup + summary ---------- */
+
+function ensureSheet_(name) {
+  var sh = ss_().getSheetByName(name), fresh = false;
+  if (!sh) { sh = ss_().insertSheet(name); fresh = true; }
+  if (sh.getLastRow() === 0) {
+    var h = TABLES[name];
+    sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    h.forEach(function (k, i) {
+      if (TEXT_COLS.indexOf(k) >= 0) sh.getRange(1, i + 1, sh.getMaxRows(), 1).setNumberFormat('@');
+    });
+    fresh = true;
+  } else {
+    // Add any columns introduced by a newer version of the script.
+    var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+    TABLES[name].forEach(function (k) {
+      if (head.indexOf(k) < 0) { head.push(k); sh.getRange(1, head.length, 1, 1).setValues([[k]]).setFontWeight('bold'); }
+    });
+  }
+  return fresh;
+}
+
+/** Creates any missing tabs and, if the Sets tab is empty, loads the starting collection. Safe to re-run. */
+function setup() {
+  Object.keys(TABLES).forEach(ensureSheet_);
+  var first = new Table_('Sets').rows.length === 0;
+  if (first) seedBase_();
+  refreshChecklists();
+  if (first) seedPacks_();
+  rebuildSummary();
+}
+
+function rebuildSummary() {
+  var sh = ss_().getSheetByName('Summary') || ss_().insertSheet('Summary');
+  sh.clear();
+  var L = function (t, k) { var c = colLetter_(t, k); return t + '!' + c + '2:' + c; };
+  var v = L('Cards', 'value'), vf = L('Cards', 'value_foil');
+  var valueCad = 'IFERROR((' + L('Cards', 'qty') + '*' + v + '+' + L('Cards', 'qty_foil') + '*IF(' + vf + '="",' + v + ',' + vf + '))*IF(' + L('Cards', 'value_currency') +
+    '="USD",N(INDEX(FILTER(Settings!B2:B,Settings!A2:A="usd_cad"),1)),1),0)';
+  var rows = [
+    ['Cardzio summary', '', '', '', '', ''],
+    ['Collection value (CAD)', '=SUM(ARRAYFORMULA(' + valueCad + '))', '', '', '', ''],
+    ['Spent on sealed product (CAD)', '=SUM(' + L('Purchases', 'total_cad') + ')', '', '', '', ''],
+    ['Spent on singles (CAD)', '=SUM(' + L('Cards', 'price_paid_cad') + ')', '', '', '', ''],
+    ['Cards owned (all copies)', '=SUM(' + L('Cards', 'qty') + ')+SUM(' + L('Cards', 'qty_foil') + ')', '', '', '', ''],
+    ['Packs opened', '=COUNTA(' + L('Packs', 'pack_id') + ')', '', '', '', ''],
+    ['', '', '', '', '', ''],
+    ['Set', 'Checklist size', 'Owned', 'Complete', 'Packs opened', 'Value (CAD)']
+  ];
+  new Table_('Sets').rows.forEach(function (s) {
+    var r = rows.length + 1, id = '"' + s.set_id + '"';
+    rows.push([
+      s.name, num_(s.total_cards),
+      '=COUNTIFS(' + L('Cards', 'set_id') + ',' + id + ',' + L('Cards', 'checklist') + ',TRUE,' + L('Cards', 'qty') + ',">0")+COUNTIFS(' + L('Cards', 'set_id') + ',' + id + ',' + L('Cards', 'checklist') + ',TRUE,' + L('Cards', 'qty') + ',"<1",' + L('Cards', 'qty_foil') + ',">0")',
+      '=IF(B' + r + '>0,C' + r + '/B' + r + ',"")',
+      '=COUNTIF(' + L('Packs', 'set_id') + ',' + id + ')',
+      '=SUM(ARRAYFORMULA(IF(' + L('Cards', 'set_id') + '=' + id + ',' + valueCad + ',0)))'
+    ]);
+  });
+  sh.getRange(1, 1, rows.length, 6).setValues(rows);
+  sh.getRange(1, 1, 1, 6).setFontWeight('bold');
+  sh.getRange(8, 1, 1, 6).setFontWeight('bold');
+  sh.getRange(9, 4, Math.max(1, rows.length - 8), 1).setNumberFormat('0%');
+  sh.getRange(2, 2, 3, 1).setNumberFormat('$#,##0.00');
+  sh.getRange(9, 6, Math.max(1, rows.length - 8), 1).setNumberFormat('$#,##0.00');
+}
+/**
+ * Full set checklists for Cardzio.
+ * Pokémon names, numbering and card images: TCGdex (api.tcgdex.net), sets me06, 30th and 30th-c.
+ * Pokémon rarities: tcgwatchtower.com and doubleholo.com card lists.
+ * Hockey: checklistcenter.com 2026-27 Upper Deck Series 1 checklist.
+ * Looked up 2026-11-29.
+ */
+
+var RAR = {
+  C: 'Common', U: 'Uncommon', R: 'Rare', DR: 'Double Rare', PR: 'Pikachu Rare', IR: 'Illustration Rare',
+  UR: 'Ultra Rare', SIR: 'Special Illustration Rare', MHR: 'Mega Hyper Rare', FR: 'Futuristic Rare', H: 'Holo Rare'
+};
+
+var LIST_DELTA =
+  'Heracross/C;Surskit/C;Masquerain/C;Cacnea/C;Cacturne/R;Combee/C;Vespiquen/C;Shaymin/U;Virizion/U;Wimpod/C;' +
+  'Mega Golisopod ex/DR;Sprigatito/C;Floragato/U;Meowscarada ex/DR;Smoliv/C;Dolliv/C;Arboliva/U;Growlithe/C;Arcanine/R;Magmar/U;' +
+  'Magmortar/R;Torkoal/C;Heat Rotom ex/DR;Heatmor/C;Mantine/C;Kyogre/R;Frillish/C;Jellicent/U;Wishiwashi ex/DR;Electabuzz/C;' +
+  'Electivire/U;Jolteon/U;Raikou ex/DR;Rotom/C;Thundurus/U;Pincurchin/C;Pawmi/C;Pawmo/C;Pawmot/U;Wattrel/C;' +
+  'Kilowattrel/C;Miraidon/U;Drowzee/C;Hypno/C;Giratina/R;Golett/C;Mega Golurk ex/DR;Enamorus/U;Sandshrew/C;Sandslash/C;' +
+  'Onix/C;Steelix/R;Groudon/R;Landorus/U;Nidoran♀/C;Nidorina/C;Nidoqueen/R;Spinarak/C;Ariados/C;Sableye/C;' +
+  'Carvanha/C;Sharpedo/C;Darkrai/C;Purrloin/C;Liepard/C;Zorua/C;Zoroark ex/DR;Inkay/C;Mega Malamar ex/DR;Morpeko/U;' +
+  'Zarude/U;Druddigon/U;Jangmo-o/C;Hakamo-o/C;Kommo-o/R;Cyclizar/C;Tauros/C;Eevee/C;Delibird/U;Azurill/C;' +
+  'Swablu/C;Altaria/R;Kecleon/C;Mega Rayquaza ex/DR;Tornadus/U;Fletchling/C;Fletchinder/C;Talonflame ex/DR;Aarune/U;Adventure Lantern/U;' +
+  "Custom Vest/U;Emcee's Hype/C;Grisham/U;Legendary Pyroduct (Left)/U;Legendary Pyroduct (Right)/U;Legendary Summit (Left)/U;Legendary Summit (Right)/U;Legendary Trench (Left)/U;Legendary Trench (Right)/U;Mega Rayquaza Cap/U;" +
+  "Tasty Rice Ball/C;Tate & Liza's Training/U;Zinnia's Trust/U;" +
+  'Masquerain/IR;Sprigatito/IR;Growlithe/IR;Magmortar/IR;Electivire/IR;Pincurchin/IR;Enamorus/IR;Groudon/IR;Zorua/IR;Inkay/IR;Eevee/IR;Azurill/IR;Altaria/IR;Kecleon/IR;' +
+  "Mega Golisopod ex/UR;Heat Rotom ex/UR;Wishiwashi ex/UR;Raikou ex/UR;Mega Golurk ex/UR;Mega Malamar ex/UR;Talonflame ex/UR;Aarune/UR;Adventure Lantern/UR;Custom Vest/UR;Emcee's Hype/UR;" +
+  "Pokémon Catcher/UR;Tate & Liza's Training/UR;Zinnia's Trust/UR;Bubbly W Energy/UR;Growing G Energy/UR;Nitro R Energy/UR;" +
+  "Mega Golisopod ex/SIR;Raikou ex/SIR;Mega Golurk ex/SIR;Mega Rayquaza ex/SIR;Aarune/SIR;Zinnia's Trust/SIR;Mega Rayquaza ex/MHR";
+
+var LIST_30TH =
+  'Exeggcute/C;Alolan Exeggutor/C;Volbeat/C;Illumise/C;Tropius/C;Cherubi/C;Cherrim/C;Vivillon/C;Vulpix/C;Ninetales/C;' +
+  'Moltres/C;Ho-Oh/R;Victini/C;Reshiram/R;Fuecoco ex/DR;Slowpoke/C;Lapras/C;Articuno/C;Kyogre/R;Palkia/R;Greninja ex/DR;Wishiwashi/C;' +
+  'Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;' +
+  'Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;' +
+  'Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;Pikachu/PR;' +
+  'Pikachu ex/DR;Pikachu ex/DR;Zapdos/C;Zekrom/R;Zeraora/C;Toxel/C;Toxtricity/C;Toxtricity/C;Morpeko/C;Miraidon/R;' +
+  'Mewtwo/R;Mewtwo ex/DR;Mew/R;Mew ex/DR;Marill/C;Azumarill/C;Espeon/C;Espeon ex/DR;Sylveon ex/DR;Unown/C;Drifloon/C;' +
+  'Cresselia/C;Chandelure/C;Xerneas/R;Comfey/C;Cosmog/C;Cosmoem/C;Lunala/R;Gimmighoul/C;Groudon/R;Lucario/C;Seismitoad/C;' +
+  'Lycanroc/C;Koraidon/R;Nidoran♀/C;Nidorina/C;Alolan Meowth/C;Gengar ex/DR;Umbreon/C;Umbreon ex/DR;Murkrow/C;Scraggy/C;' +
+  'Zorua/C;Zoroark/C;Deino/C;Zweilous/C;Hydreigon/C;Yveltal/R;Galarian Meowth/C;Jirachi ex/DR;Dialga/R;Ferrothorn/C;' +
+  'Solgaleo/R;Zacian/R;Zamazenta/R;Gholdengo/C;Salamence ex/DR;Jangmo-o/C;Hakamo-o/C;Kommo-o/C;Meowth/C;Kangaskhan/C;' +
+  'Ditto/C;Eevee/C;Eevee/C;Eevee/C;Snorlax/C;Igglybuff/C;Lugia/R;Hisuian Zorua/C;Hisuian Zoroark/C;Minior/C;Maushold/C;' +
+  'Poké Pad/C;Switch/C;Ultra Ball/C;' +
+  'Alolan Exeggutor/IR;Moltres/IR;Lapras/IR;Articuno/IR;Zapdos/IR;Toxtricity/IR;Morpeko/IR;Drifloon/IR;Chandelure/IR;' +
+  'Lycanroc/IR;Alolan Meowth/IR;Scraggy/IR;Galarian Meowth/IR;Gholdengo/IR;Kommo-o/IR;Meowth/IR;Hisuian Zorua/IR;Maushold/IR;' +
+  'Fuecoco ex/SIR;Greninja ex/SIR;Pikachu ex/SIR;Pikachu ex/SIR;Mewtwo ex/SIR;Mew ex/SIR;Sylveon ex/SIR;Gengar ex/SIR;' +
+  'Jirachi ex/SIR;Salamence ex/SIR;Mewtwo ex/FR;Mew ex/FR';
+
+// TCGdex numbers these 1-30; the printed cards carry their original set numbers.
+var LIST_30TH_CLASSIC =
+  "Charizard;Delcatty;Metagross;Genesect EX;Misty;Dark Tyranitar;Sneasel;Pikachu & Zekrom GX;Greninja BREAK;Uxie;" +
+  "Crobat G;Raikou;Buzzwole GX;Pikachu;Erika's Jigglypuff;Rayquaza EX;Solgaleo GX;Gengar;Darkrai & Cresselia LEGEND (top);" +
+  "Darkrai & Cresselia LEGEND (bottom);N;Palkia;M Gardevoir EX;Shining Celebi;Scizor ex;Mew VMAX;Arceus VSTAR;Zacian V;Lugia;Magikarp";
+
+var UD_BASE =
+  'Anaheim Ducks:Chris Kreider,Frank Vatrano,Troy Terry,Cutter Gauthier,Jackson LaCombe,Drew Helleson;' +
+  'Boston Bruins:Mason Lohrei,Tanner Jeannot,Charlie McAvoy,Fraser Minten,Michael Eyssimont,Morgan Geekie;' +
+  'Buffalo Sabres:Tage Thompson,Jack Quinn,Mattias Samuelsson,Jason Zucker,Josh Norris,Owen Power;' +
+  'Calgary Flames:Joel Farabee,Jonathan Huberdeau,Adam Klapka,Dustin Wolf,Joel Hanley,Morgan Frost;' +
+  'Carolina Hurricanes:Jalen Chatfield,Logan Stankoven,Sebastian Aho,William Carrier,Shayne Gostisbehere,Nikolaj Ehlers;' +
+  'Chicago Blackhawks:Ryan Donato,Andre Burakovsky,Wyatt Kaiser,Connor Bedard,Spencer Knight,Alex Vlasic;' +
+  'Colorado Avalanche:Cale Makar,Gavin Brindley,Josh Manson,Brock Nelson,Sam Malinski,Scott Wedgewood,Martin Necas;' +
+  'Columbus Blue Jackets:Damon Severson,Miles Wood,Adam Fantilli,Ivan Provorov,Mathieu Olivier,Kirill Marchenko;' +
+  'Dallas Stars:Jake Oettinger,Esa Lindell,Oskar Back,Matt Duchene,Mikko Rantanen,Radek Faksa;' +
+  'Detroit Red Wings:Dylan Larkin,Albert Johansson,J.T. Compher,Lucas Raymond,Mason Appleton,Michael Rasmussen;' +
+  'Edmonton Oilers:Matt Savoie,Trent Frederic,Ryan Nugent-Hopkins,Mattias Ekholm,Vasily Podkolzin,Connor McDavid;' +
+  'Florida Panthers:Sam Reinhart,Jonah Gadjovich,Brad Marchand,Aaron Ekblad,Niko Mikkola,Anton Lundell,Sam Bennett;' +
+  'Los Angeles Kings:Anton Forsberg,Joel Armia,Kevin Fiala,Trevor Moore,Cody Ceci,Adrian Kempe;' +
+  'Minnesota Wild:Matt Boldy,Jared Spurgeon,Ryan Hartman,Quinn Hughes,Jonas Brodin,Nico Sturm,Jesper Wallstedt;' +
+  'Montreal Canadiens:Alex Newhook,Oliver Kapanen,Cole Caufield,Noah Dobson,Phillip Danault,Kaiden Guhle,Ivan Demidov;' +
+  'Nashville Predators:Roman Josi,Ozzy Wiesblatt,Luke Evangelista,Nick Perbix,Steven Stamkos,Nicolas Hague;' +
+  'New Jersey Devils:Jake Allen,Luke Hughes,Jesper Bratt,Brett Pesce,Connor Brown,Timo Meier;' +
+  'New York Islanders:Simon Holmstrom,Anthony Duclair,Matthew Schaefer,Alexander Romanov,Emil Heineman,Mathew Barzal;' +
+  'New York Rangers:J.T. Miller,Will Cuylle,Urho Vaakanainen,Mika Zibanejad,Alexis Lafreniere,William Borgen;' +
+  'Ottawa Senators:Ridly Greig,Tim Stutzle,Drake Batherson,Thomas Chabot,Dylan Cozens,Tyler Kleven;' +
+  'Philadelphia Flyers:Christian Dvorak,Travis Sanheim,Owen Tippett,Dan Vladar,Travis Konecny,Nick Seeler;' +
+  'Pittsburgh Penguins:Erik Karlsson,Justin Brazeau,Bryan Rust,Kris Letang,Ben Kindel,Parker Wotherspoon;' +
+  'San Jose Sharks:Dmitry Orlov,William Eklund,Will Smith,Tyler Toffoli,Adam Gaudette,Yaroslav Askarov;' +
+  'Seattle Kraken:Matty Beniers,Frederick Gaudreau,Philipp Grubauer,Vince Dunn,Kaapo Kakko,Brandon Montour;' +
+  'St. Louis Blues:Philip Broberg,Jimmy Snuggerud,Jordan Kyrou,Colton Parayko,Alexey Toropchenko,Jake Neighbours;' +
+  'Tampa Bay Lightning:Jake Guentzel,Nick Paul,Yanni Gourde,Nikita Kucherov,Jonas Johansson,Gage Goncalves;' +
+  'Toronto Maple Leafs:Morgan Rielly,Steven Lorentz,Joseph Woll,Auston Matthews,Oliver Ekman-Larsson,Easton Cowan,Dakota Joshua;' +
+  'Utah Mammoth:Karel Vejmelka,Jack McBain,Nate Schmidt,Sean Durzi,Clayton Keller,Lawson Crouse;' +
+  'Vancouver Canucks:Thatcher Demko,Marcus Pettersson,Linus Karlsson,Brock Boeser,Zeev Buium,Filip Chytil;' +
+  'Vegas Golden Knights:Adin Hill,Tomas Hertl,Ivan Barbashev,Jack Eichel,Kaedan Korczak,Shea Theodore;' +
+  'Washington Capitals:Martin Fehervary,Anthony Beauvillier,Tom Wilson,Dylan Strome,Justin Sourdif,Logan Thompson,Ryan Leonard;' +
+  'Winnipeg Jets:Kyle Connor,Dylan DeMelo,Alex Iafallo,Josh Morrissey,Dylan Samberg,Neal Pionk';
+
+// #201-249, in order.
+var UD_YG =
+  "Anton Frondell|Chicago Blackhawks;Cole O'Hara|Nashville Predators;Jared Wright|Los Angeles Kings;Topias Vilen|New Jersey Devils;" +
+  'Tyson Hinds|Anaheim Ducks;James Hagens|Boston Bruins;Alex Bump|Philadelphia Flyers;William Villeneuve|Toronto Maple Leafs;' +
+  'Porter Martone|Philadelphia Flyers;Konsta Helenius|Buffalo Sabres;Mikulas Hovorka|Florida Panthers;Abram Wiebe|Calgary Flames;' +
+  'Felix Unger Sorum|Carolina Hurricanes;Danil Zhilkin|Winnipeg Jets;Ludvig Jansson|Florida Panthers;Kai Uchacz|Vegas Golden Knights;' +
+  'William Stromgren|Calgary Flames;Ilya Protas|Washington Capitals;Luke Haymes|Toronto Maple Leafs;Victor Eklund|New York Islanders;' +
+  'Oscar Fisker Molgaard|Seattle Kraken;David Reinbacher|Montreal Canadiens;Cole Hutson|Washington Capitals;Sandis Vilmanis|Florida Panthers;' +
+  'Nathan Gaucher|Anaheim Ducks;Viking Gustafsson Nyberg|Minnesota Wild;Kenny Connors|Los Angeles Kings;Arsenii Sergeev|Calgary Flames;' +
+  'Theo Lindstein|St. Louis Blues;Simon Lundmark|Tampa Bay Lightning;Avery Hayes|Pittsburgh Penguins;Jake Livanavage|Pittsburgh Penguins;' +
+  'Marek Alscher|Florida Panthers;Josh Samanski|Edmonton Oilers;Adam Sykora|New York Rangers;Hunter McDonald|Philadelphia Flyers;' +
+  'David Spacek|Minnesota Wild;Jorian Donovan|Ottawa Senators;Drew Fortescue|New York Rangers;Oliver Bonk|Philadelphia Flyers;' +
+  'Mike Benning|Florida Panthers;Brayden Yager|Winnipeg Jets;Sacha Boisvert|Chicago Blackhawks;Lenni Hameenaho|New Jersey Devils;' +
+  'Tyson Gross|Calgary Flames;Ryan Tverberg|Toronto Maple Leafs;Angus Booth|Los Angeles Kings;Ronan Seeley|Carolina Hurricanes;' +
+  'Carter Yakemchuk|Ottawa Senators';
+
+function pokeList_(str, imgBase) {
+  return str.split(';').map(function (s, i) {
+    var p = s.split('/'), n = String(i + 1);
+    return { number: n, name: p[0], rarity: RAR[p[1]] || p[1] || '', team: '',
+      image: imgBase ? imgBase + ('00' + n).slice(-3) + '/low.webp' : '' };
+  });
+}
+
+function hockeyList_() {
+  var out = [], n = 0;
+  UD_BASE.split(';').forEach(function (g) {
+    var t = g.split(':');
+    t[1].split(',').forEach(function (name) {
+      out.push({ number: String(++n), name: name, rarity: 'Base', team: t[0], image: '' });
+    });
+  });
+  out.push({ number: '199', name: 'Jack Eichel / Kyle Connor', rarity: 'Checklist', team: 'Vegas Golden Knights / Winnipeg Jets', image: '' });
+  out.push({ number: '200', name: 'Cole Caufield / Auston Matthews', rarity: 'Checklist', team: 'Montreal Canadiens / Toronto Maple Leafs', image: '' });
+  UD_YG.split(';').forEach(function (s, i) {
+    var p = s.split('|');
+    out.push({ number: String(201 + i), name: p[0], rarity: 'Young Guns', team: p[1], image: '' });
+  });
+  out.push({ number: '250', name: 'Anton Frondell / Porter Martone', rarity: 'Young Guns Checklist', team: 'Chicago Blackhawks / Philadelphia Flyers', image: '' });
+  return out;
+}
+
+/** set_id -> full checklist rows. */
+function checklists_() {
+  var d30 = 'https://assets.tcgdex.net/en/me/30th/';
+  var mew = ['B', 'G', 'R'].map(function (l) {
+    return { number: l, name: 'Mew (' + l + '/RGB)', rarity: 'Holo Rare', team: '', image: d30 + l + '/low.webp' };
+  });
+  return {
+    'delta-reign': pokeList_(LIST_DELTA, 'https://assets.tcgdex.net/en/me/me06/'),
+    '30th-celebration': pokeList_(LIST_30TH, d30).concat(mew),
+    '30th-classic': pokeList_(LIST_30TH_CLASSIC, '').map(function (c) { c.rarity = 'Classic Collection'; return c; }),
+    'ud-2026-27-s1': hockeyList_()
+  };
+}
+
+/**
+ * Raw and graded market prices (USD) used to start the "Grade?" list. Applied only to cards that have no value yet.
+ * [set, number, raw, PSA 10, PSA 9]. Delta Reign: cardprice.com. Hockey: sportscardspro.com. Looked up 2026-11-29.
+ */
+var MARKET_DATE = '2026-11-29';
+var MARKET = [
+  ['delta-reign', '138', 300.00, 1741.74, ''], ['delta-reign', '141', 207.88, 1531.63, ''],
+  ['delta-reign', '136', 99.36, 513.45, ''], ['delta-reign', '137', 32.57, 145.87, ''],
+  ['delta-reign', '140', 31.42, 52.00, ''], ['delta-reign', '135', 28.39, 136.18, ''],
+  ['delta-reign', '117', 21.76, 399.99, ''], ['delta-reign', '114', 20.58, 270.00, ''],
+  ['delta-reign', '139', 18.01, 117.90, ''], ['delta-reign', '111', 17.04, 115.45, ''],
+  ['delta-reign', '106', 14.85, 94.34, ''],
+  ['ud-2026-27-s1', '249', 3.93, 48.90, 16.41], ['ud-2026-27-s1', '204', 1.41, 36.67, 12.26]
+];
+// PSA Value tier, USD per card, before shipping (checked November 2026). Change it in Settings.
+var GRADE_FEE_USD = 39.99;
+/**
+ * Starting data for Cardzio, taken from card-tracker-prompt.md and the Watches & Purchases tab of
+ * canadian-stores-deal-log.xlsx. Runs once, from setup(), only when the Sets tab is empty.
+ * Card names, numbers and images come from Checklists.gs.
+ *
+ * Pack items are "Name #number | rarity | variant | note". Number, rarity, variant and note are optional.
+ */
+
+var SEED_SETS = [
+  { set_id: 'delta-reign', name: 'Pokémon — Mega Evolution: Delta Reign', game: 'Pokémon',
+    release_date: '2026-11-06', total_cards: 141, pack_price_cad: 8.98,
+    notes: 'Base #1-103, secret rares #104-141. Commons, uncommons and rares also come in reverse holo: tick Foil on the same card.' },
+  { set_id: '30th-celebration', name: 'Pokémon — 30th Celebration', game: 'Pokémon',
+    release_date: '2026-09-16', total_cards: 161, pack_price_cad: '',
+    notes: 'Base #1-128 (30 Pikachu at #23-52, one per pack), secret rares #129-158, plus the three RGB Mew cards. 6 cards per pack.' },
+  { set_id: '30th-classic', name: 'Pokémon — 30th Celebration Classic Collection', game: 'Pokémon',
+    release_date: '2026-09-16', total_cards: 30, pack_price_cad: '',
+    notes: '30 reprints. Listed 1-30 here; the printed cards carry their original set numbers. No card images available yet.' },
+  { set_id: 'ud-2026-27-s1', name: 'Hockey — 2026-27 Upper Deck Series 1', game: 'Hockey',
+    release_date: '2026-10-07', total_cards: 250, pack_price_cad: 5.57,
+    notes: 'Base #1-198, checklists #199-200, Young Guns #201-249, YG checklist #250. Matthew Schaefer is base #109, not a Young Guns. Inserts are tracked outside the 250.' },
+  { set_id: 'ud-rdt', name: 'Hockey — 1994-95 Rookie Die-Cut (UD S1 bonus)', game: 'Hockey',
+    release_date: '', total_cards: 10, pack_price_cad: '',
+    notes: 'Bonus set RDT-1 to RDT-10. Red parallels are tracked as variants outside the 10.',
+    slots: 'RDT-|1-10:Rookie Die-Cut', named: { 'RDT-1': 'Anton Frondell' } }
+];
+
+var SEED_PURCHASES = [
+  {
+    purchase_id: 'buy-walmart-delta', date: '', store: 'Walmart Canada (in-store)',
+    product: 'Delta Reign booster packs x10', set_id: 'delta-reign', packs_total: 10,
+    price_cad: 89.80, tax_cad: '', shipping_cad: '', total_cad: 89.80, status: 'Opened',
+    notes: '10 packs at $8.98 each. Purchase date and tax not recorded.'
+  },
+  {
+    purchase_id: 'buy-walmart-ud', date: '2026-11-26', store: 'Walmart Canada',
+    product: '2026-27 Upper Deck Series 1 6+1 box', set_id: 'ud-2026-27-s1', packs_total: 7,
+    price_cad: 38.98, tax_cad: '', shipping_cad: '', total_cad: 38.98, status: 'Opening',
+    notes: 'Black Friday flyer price Nov 26 - Dec 2 (from $64.98). 6 regular packs + 1 bonus die-cut pack. Date is the flyer start; tax not recorded.'
+  },
+  {
+    purchase_id: 'buy-1c1-box', date: '2026-11-27', store: '1 Collectables 1',
+    product: 'Delta Reign Booster Display Box (36 packs)', set_id: 'delta-reign', packs_total: 36,
+    price_cad: 215.96, tax_cad: 28.07, shipping_cad: 0, total_cad: 244.03, status: 'Shipped',
+    notes: 'List $239.95, Black Friday -$23.99. Shipped Nov 28 via UPS. Tax is this item\'s share of the $29.00 order tax.'
+  },
+  {
+    purchase_id: 'buy-1c1-blister', date: '2026-11-27', store: '1 Collectables 1',
+    product: 'Delta Reign Checklane Blister', set_id: 'delta-reign', packs_total: 1,
+    price_cad: 7.16, tax_cad: 0.93, shipping_cad: 0, total_cad: 8.09, status: 'Shipped',
+    notes: 'List $7.95, Black Friday -$0.79.'
+  }
+];
+
+var SEED_PACKS = [
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 1', items: [
+    'Cacnea', 'Jolteon #32', 'Altaria #82', 'Aarune #89', 'Purrloin', 'Kilowattrel', 'Hypno', 'Azurill',
+    'Sableye', 'Arboliva', 'Grass Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 2', items: [
+    'Floragato', 'Nidorina', 'Nidorina', 'Magmar', 'Smoliv', 'Tornadus #85', 'Torkoal', 'Nidoqueen #57',
+    'Onix', 'Landorus #54', 'Psychic Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 3', items: [
+    'Magmar', 'Frillish', 'Landorus', 'Surskit', 'Kecleon #83', 'Fletchinder', 'Mega Rayquaza Cap #100',
+    'Inkay', 'Wishiwashi ex #29', "Zinnia's Trust #103", 'Water Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 4', items: [
+    'Shaymin', "Emcee's Hype #92", 'Tornadus', 'Wimpod', 'Cacturne', 'Purrloin', 'Onix', 'Hypno',
+    'Groudon #53', 'Mega Rayquaza Cap #100', 'Grass Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 5', items: [
+    'Kyogre #26', 'Miraidon #42', 'Druddigon #72', 'Custom Vest #91', 'Liepard #65', 'Drowzee #43',
+    'Electabuzz #30', 'Nidoran♀ #55', 'Inkay #68', 'Cacnea #4', 'Fighting Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 6',
+    best: 'Enamorus #110 Illustration Rare', items: [
+    'Enamorus #110', 'Virizion #9', 'Rotom #34', 'Adventure Lantern #90', 'Kecleon #83', 'Arboliva #17',
+    'Masquerain #3', 'Hakamo-o #74', 'Delibird #79', 'Arcanine #19', 'Fire Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 7', items: [
+    'Delibird #79', 'Cyclizar #76', 'Druddigon #72', 'Pawmi #37', 'Darkrai #63', 'Ariados #59',
+    'Swablu #81', 'Sprigatito #12', 'Cacturne #5', "Tate & Liza's Training #102"] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 8',
+    best: 'Legendary Pyroduct panorama, both halves (#94 + #95)', items: [
+    'Legendary Pyroduct (Left) #94', 'Legendary Pyroduct (Right) #95', 'Dolliv #16', 'Spinarak #58',
+    'Drowzee #43', 'Heatmor #24', 'Kommo-o #75', 'Sandshrew #49', 'Steelix #52', 'Electivire #31',
+    'Metal Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 9',
+    best: 'Legendary Trench panorama, both halves (#98 + #99)', items: [
+    'Legendary Trench (Left) #98', 'Legendary Trench (Right) #99', 'Giratina #45', 'Sprigatito #12',
+    'Growlithe #18', 'Mantine #25', 'Eevee #78', 'Electabuzz #30', 'Magmortar #21', 'Jolteon #32',
+    'Fire Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 10',
+    best: 'Altaria #116 Illustration Rare', items: [
+    'Altaria #116', 'Kyogre #26', "Zinnia's Trust #103", 'Landorus #54', 'Hakamo-o #74', 'Magmar #20',
+    'Dolliv #16', 'Thundurus #35', 'Spinarak #58', 'Heatmor #24', 'Darkness Energy|Energy'] },
+
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 1',
+    notes: 'No Young Guns.', items: [
+    'Colton Parayko', 'Jack Quinn', 'Thatcher Demko', 'Troy Terry', 'Martin Fehervary', 'Adam Klapka',
+    'Steven Lorentz', 'Oliver Kapanen', 'William Eklund', 'Trevor Zegras|Fan Faves', 'Rasmus Dahlin|Ovation',
+    'Sean Monahan|Sizzle'] },
+  { set: 'ud-rdt', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 bonus die-cut pack',
+    best: 'Anton Frondell RDT-1 Red parallel', items: [
+    'Anton Frondell #RDT-1|Rookie Die-Cut|Red parallel|Nail press on the top edge. Not a PSA 10 candidate.',
+    'Cole Hutson #RDT-10', 'Carter Yakemchuk #RDT-3'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 2',
+    best: 'Carter Yakemchuk #249 Young Guns', items: [
+    'Carter Yakemchuk #249', 'Igor Shesterkin|UD Portraits', 'Thatcher Demko|Repping|Green foil',
+    'Neal Pionk', 'Urho Vaakanainen', 'Tyler Toffoli', 'Jimmy Snuggerud', 'Jordan Kyrou', 'Alex Ovechkin',
+    'Alexander Romanov', 'Tage Thompson', 'Jonas Brodin'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 3',
+    best: 'Topias Vilen #204 Young Guns', notes: 'Only these four cards were recorded for this pack.', items: [
+    'Topias Vilen #204', 'Mathew Barzal #ST-78|Stencils|Silver', 'Travis Konecny|Vibe Check',
+    'Jack Eichel / Kyle Connor #199|||Logged as "Checklist 1-100 (Kyle Connor)"; matched to checklist card #199.'] }
+];
+
+// Owned singles that are not in any logged pack.
+var SEED_OWNED = [
+  { set: 'delta-reign', number: '33', notes: 'Regular Double Rare version. Which pack it came from was not recorded.' }
+];
+
+// Market values recorded in the prompt (USD, date not recorded).
+var SEED_VALUES = [
+  { set: 'delta-reign', number: '110', value: 2.46, currency: 'USD' },
+  { set: 'delta-reign', number: '116', value: 4.50, currency: 'USD' },
+    { set: 'ud-rdt', number: 'RDT-1', variant: 'Red parallel', value: 4, currency: 'CAD', date: '2026-11-30' }
+];
+
+function parseItem_(s) {
+  var p = s.split('|').map(function (x) { return x.trim(); });
+  var m = /^(.*?)\s+#(\S+)$/.exec(p[0]);
+  return { name: m ? m[1] : p[0], number: m ? m[2] : '', rarity: p[1] || '', variant: p[2] || '', notes: p[3] || '' };
+}
+
+/** Sets, purchases and settings. */
+function seedBase_() {
+  var sets = new Table_('Sets'), cards = new Table_('Cards'), buys = new Table_('Purchases'), settings = new Table_('Settings');
+  SEED_SETS.forEach(function (d) {
+    var s = blank_('Sets');
+    TABLES.Sets.forEach(function (k) { if (d[k] !== undefined) s[k] = d[k]; });
+    sets.rows.push(s);
+    if (d.slots) {
+      slots_(d.set_id, d.slots).forEach(function (c) {
+        if (d.named && d.named[c.number]) c.name = d.named[c.number];
+        cards.rows.push(c);
+      });
+    }
+  });
+  SEED_PURCHASES.forEach(function (d) {
+    var b = blank_('Purchases');
+    TABLES.Purchases.forEach(function (k) { if (d[k] !== undefined) b[k] = d[k]; });
+    buys.rows.push(b);
+  });
+  // Left blank on purpose: set your own USD to CAD rate in the app. USD values stay out of CAD totals until then.
+  settings.rows.push({ key: 'usd_cad', value: '' });
+  sets.save(); cards.save(); buys.save(); settings.save();
+}
+
+/** The packs already opened. Runs after the checklists exist so every pull lands on its numbered card. */
+function seedPacks_() {
+  var cards = new Table_('Cards'), packs = new Table_('Packs');
+  SEED_PACKS.forEach(function (p) {
+    var r = applyItems_(cards, p.set, p.items.map(parseItem_), { date: '', label: p.label });
+    var row = blank_('Packs');
+    row.pack_id = id_('p'); row.set_id = p.set; row.purchase_id = p.buy; row.label = p.label;
+    row.cost_cad = p.cost; row.best_pull = p.best || ''; row.notes = p.notes || '';
+    row.card_ids = r.ids.join(',');
+    row.contents = contents_(cards, r.ids);
+    packs.rows.push(row);
+  });
+  SEED_OWNED.forEach(function (o) {
+    var c = cards.rows.filter(function (r) { return r.set_id === o.set && str_(r.number) === o.number && str_(r.variant) === ''; })[0];
+    if (c) { c.qty = num_(c.qty) + 1; if (!str_(c.notes)) c.notes = o.notes; }
+  });
+  SEED_VALUES.forEach(function (v) {
+    var c = cards.rows.filter(function (r) { return r.set_id === v.set && str_(r.number) === v.number && str_(r.variant) === (v.variant || ''); })[0];
+    if (c) { c.value = v.value; c.value_currency = v.currency; c.value_date = v.date || ''; c.value_source = v.date ? 'eBay sold' : 'Collector notes'; }
+  });
+  cards.save(); packs.save();
+}
+
+/**
+ * Fills every checklist slot with its real name, rarity, team and card image, creates any missing slots,
+ * and folds cards that were logged without a number into their numbered slot. Safe to re-run any time.
+ */
+function refreshChecklists() {
+  return locked_(function () {
+    var lists = checklists_(), C = new Table_('Cards'), P = new Table_('Packs'), S = new Table_('Sets'), remap = {};
+    var COPY = ['date_acquired', 'source', 'notes', 'value', 'value_currency', 'value_date', 'price_paid_cad',
+      'photo_url', 'condition', 'grade'];
+    // Earlier versions loaded Legendary Trench (Right) as a second #98. It is #99.
+    C.rows.forEach(function (r) {
+      if (r.set_id === 'delta-reign' && str_(r.number) === '98' && /\(Right\)/.test(str_(r.name))) r.number = '99';
+    });
+    Object.keys(lists).forEach(function (setId) {
+      var s = S.find(setId);
+      if (!s) return;
+      var inSet = function () { return C.rows.filter(function (r) { return str_(r.set_id) === setId && str_(r.variant) === ''; }); };
+      var byNum = {};
+      inSet().forEach(function (r) { if (str_(r.number) !== '' && !byNum[str_(r.number)]) byNum[str_(r.number)] = r; });
+      lists[setId].forEach(function (e) {
+        var row = byNum[e.number];
+        if (!row) {
+          row = blank_('Cards');
+          row.card_id = id_('c'); row.set_id = setId; row.number = e.number; row.qty = 0; row.qty_foil = 0;
+          C.rows.push(row); byNum[e.number] = row;
+        }
+        row.name = e.name; row.rarity = e.rarity; row.checklist = true;
+        if (e.team) row.team_or_type = e.team;
+        if (e.image && !str_(row.image_url)) row.image_url = e.image;
+        if (str_(row.qty_foil) === '') row.qty_foil = 0;
+      });
+      inSet().filter(function (r) { return str_(r.number) === '' && truthy_(r.checklist); }).forEach(function (u) {
+        var slot = inSet().filter(function (r) { return str_(r.number) !== '' && lc_(r.name) === lc_(u.name); })[0];
+        if (!slot) return;
+        slot.qty = num_(slot.qty) + num_(u.qty);
+        slot.qty_foil = num_(slot.qty_foil) + num_(u.qty_foil);
+        COPY.forEach(function (k) { if (!str_(slot[k])) slot[k] = u[k]; });
+        remap[u.card_id] = slot.card_id;
+      });
+      s.total_cards = lists[setId].length;
+    });
+    MARKET.forEach(function (m) {
+      var c = C.rows.filter(function (r) { return r.set_id === m[0] && str_(r.number) === m[1] && str_(r.variant) === ''; })[0];
+      if (!c || str_(c.value) !== '' || str_(c.value_graded) !== '') return;
+      c.value = m[2]; c.value_graded = m[3]; c.value_grade9 = m[4]; c.value_currency = 'USD'; c.value_date = MARKET_DATE; c.value_source = 'Price guide';
+    });
+    var G = new Table_('Settings');
+    if (!G.find('grade_fee_usd')) { G.rows.push({ key: 'grade_fee_usd', value: GRADE_FEE_USD }); G.save(); }
+    C.rows = C.rows.filter(function (r) { return !remap[r.card_id]; });
+    P.rows.forEach(function (p) {
+      var ids = str_(p.card_ids).split(',').filter(String), changed = false;
+      ids = ids.map(function (id) {
+        var q = id.split(':');
+        if (remap[q[0]]) { changed = true; return remap[q[0]] + (q[1] ? ':' + q[1] : ''); }
+        return id;
+      });
+      if (changed) { p.card_ids = ids.join(','); p.contents = contents_(C, ids); }
+    });
+    C.save(); P.save(); S.save();
+  });
+}
+/* ---- Public demo runtime: the same back-end code, running in the browser on sample data ---- */
+var __KEY = 'cardzio-demo-v1';
+function __persist() {
+  try { var o = {}; Object.keys(__sheets).forEach(function (k) { o[k] = __sheets[k].d; }); localStorage.setItem(__KEY, JSON.stringify(o)); } catch (e) {}
+}
+function __restore() {
+  try {
+    var o = JSON.parse(localStorage.getItem(__KEY) || 'null');
+    if (!o || !o.Cards || !o.Sets) return false;
+    Object.keys(o).forEach(function (k) { var sh = __sheets[k] = __mk(k); o[k].forEach(function (r) { sh.d.push(r); }); });
+    return true;
+  } catch (e) { return false; }
+}
+/* Functions that need the network or Google services get a browser version here. */
+var __local = {
+  scanCards: function () { return Promise.reject(new Error('Photo scanning is switched off in this public demo. In the full version it reads the photo and lists the cards for review.')); },
+  uploadPhoto: function (cardId, full, thumb) { return Promise.resolve(saveCard({ card_id: cardId, image_url: thumb || full })); },
+  updatePrices: function (setId, cardId) {
+    var todo = new Table_('Cards').rows.filter(function (c) {
+      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || String(c.set_id) === String(setId)) && num_(c.qty) + num_(c.qty_foil) > 0);
+    });
+    return Promise.all(todo.map(function (c) {
+      return fetch('https://api.tcgdex.net/v2/en/cards/' + tcgdexId_(c)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (j) { var p = tcgPrices_(j); return p.value === '' ? null : { card_id: c.card_id, value: p.value, value_foil: p.foil, currency: 'USD', source: 'TCGplayer', date: p.updated }; });
+    })).then(function (list) {
+      var good = list.filter(Boolean), r = savePrices(good);
+      return { cards: r.cards, priced: r.saved, missing: todo.length - good.length, asked: todo.length };
+    });
+  }
+};
+function __runner(s, f) {
+  return new Proxy({}, { get: function (_, k) {
+    if (k === 'withSuccessHandler') return function (h) { return __runner(h, f); };
+    if (k === 'withFailureHandler') return function (h) { return __runner(s, h); };
+    return function () {
+      var a = arguments;
+      setTimeout(function () {
+        Promise.resolve().then(function () { return (__local[k] || window[k]).apply(null, a); })
+          .then(function (r) { __persist(); s && s(JSON.parse(JSON.stringify(r || null))); })
+          .catch(function (e) { console.error(e); f && f(e); });
+      }, 20);
+    };
+  } });
+}
+var google = { script: { run: __runner() } };
+var __first = !__restore();
+if (__first) {
+  setup();
+  saveSetting('usd_cad', 1.4);   // sample rate so totals show in CAD; visitors can change it in Settings
+  __persist();
+  // First visit: pull today's real market prices for the sample collection.
+  window.addEventListener('load', function () {
+    setTimeout(function () { google.script.run.withSuccessHandler(function (r) { if (r && r.priced && window.patch && window.S) patch(r); }).updatePrices('*', ''); }, 600);
+  });
+}
+
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-demo]'); if (!el) return;
+  e.preventDefault();
+  if (el.dataset.demo === 'reset') {
+    if (window.confirm('Reset the demo to the starting collection?')) { try { localStorage.removeItem(__KEY); } catch (x) {} location.reload(); }
+  } else {
+    document.querySelector('#sheet').innerHTML = document.querySelector('#about-tpl').innerHTML;
+    document.querySelector('#modal').classList.add('on');
+  }
+});
+</script>
+<script>
+/* ---------- plumbing ---------- */
+var S = null;
+var UI = { view: 'dash', set: '', q: '', filt: 'all', rarity: '', sort: 'num', list: 'dupes', mode: 'grid', pq: 'need', phits: true, qcur: 'CAD' };
+var pending = {}, busy = 0, PK = null;
+var $ = function (s) { return document.querySelector(s); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+function num(x) { var n = Number(x); return isNaN(n) ? 0 : n; }
+function yes(x) { return x === true || String(x).toLowerCase() === 'true'; }
+function has(x) { return x !== '' && x != null; }
+function money(n) { return '$' + num(n).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+function call(fn) {
+  var args = [].slice.call(arguments, 1);
+  busy++; status();
+  return new Promise(function (res, rej) {
+    var r = google.script.run.withSuccessHandler(function (v) { busy--; status(); res(v); })
+      .withFailureHandler(function (e) { busy--; status(); toast(e && e.message || String(e)); rej(e); });
+    r[fn].apply(r, args);
+  });
+}
+function status() { $('#status').textContent = busy ? 'Saving…' : 'Saved in this browser'; }
+function toast(msg) { var t = $('#toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(function () { t.style.display = 'none'; }, 5000); }
+
+var KEYS = { cards: 'card_id', packs: 'pack_id', purchases: 'purchase_id', sets: 'set_id' };
+function patch(p, quiet) {
+  if (!p) return;
+  Object.keys(KEYS).forEach(function (t) {
+    var k = KEYS[t];
+    (p.removed && p.removed[t] || []).forEach(function (id) { S[t] = S[t].filter(function (r) { return r[k] !== id; }); });
+    (p[t] || []).forEach(function (row) {
+      if (t === 'cards' && pending[row[k]]) return;           // newer taps still in flight
+      var i = S[t].findIndex(function (r) { return r[k] === row[k]; });
+      if (i < 0) S[t].push(row); else S[t][i] = row;
+    });
+  });
+  if (p.settings) Object.assign(S.settings, p.settings);
+  if (!quiet) render();
+}
+
+/* ---------- derived data ---------- */
+function rate() { return num(S.settings.usd_cad); }
+function fx(c) { return String(c.value_currency).toUpperCase() === 'USD' ? rate() : 1; }
+function cad(c) { return has(c.value) && fx(c) ? num(c.value) * fx(c) : null; }             // one regular copy
+function copies(c) { return num(c.qty) + num(c.qty_foil); }
+function worth(c) {                                                                          // all copies, CAD
+  if (!fx(c)) return 0;
+  var v = num(c.value), vf = has(c.value_foil) ? num(c.value_foil) : v;
+  return (num(c.qty) * v + num(c.qty_foil) * vf) * fx(c);
+}
+function setOf(id) { return S.sets.filter(function (s) { return s.set_id === id; })[0] || { name: '(no set)' }; }
+function shortName(s) { return String(s.name).replace(/^.*— /, ''); }
+function cardsIn(id) { return S.cards.filter(function (c) { return c.set_id === id; }); }
+function cardById(id) { return S.cards.filter(function (c) { return c.card_id === id; })[0]; }
+function progress(s) {
+  var cs = cardsIn(s.set_id).filter(function (c) { return yes(c.checklist); });
+  var total = num(s.total_cards) || cs.length;
+  var owned = cs.filter(function (c) { return copies(c) > 0; }).length;
+  return { owned: owned, total: total, pct: total ? Math.min(100, Math.round(owned / total * 100)) : 0 };
+}
+function setValue(id) { return cardsIn(id).reduce(function (a, c) { return a + worth(c); }, 0); }
+function opened(buyId) { return S.packs.filter(function (p) { return p.purchase_id === buyId; }).length; }
+function numKey(c) {
+  var s = String(c.number == null ? '' : c.number);
+  if (s === '') return [2, '', 0, c.name || ''];
+  var m = /(\d+)\s*$/.exec(s), pre = s.replace(/\d+\s*$/, '');
+  return [pre ? 1 : 0, pre, m ? Number(m[1]) : 0, c.name || ''];
+}
+function byNumber(a, b) {
+  var x = numKey(a), y = numKey(b);
+  return x[0] - y[0] || x[1].localeCompare(y[1]) || x[2] - y[2] || x[3].localeCompare(y[3]);
+}
+var RANK = ['Mega Hyper Rare', 'Futuristic Rare', 'Special Illustration Rare', 'Ultra Rare', 'Illustration Rare', 'Young Guns', 'Rookie Die-Cut', 'Double Rare', 'Holo Rare', 'Rare'];
+function rank(c) { var i = RANK.indexOf(c.rarity); return i < 0 ? (yes(c.checklist) ? 99 : 50) : i; }
+function showcase(cs, n) {
+  return cs.filter(function (c) { return copies(c) > 0 && c.rarity !== 'Energy'; })
+    .sort(function (a, b) { return (cad(b) || 0) - (cad(a) || 0) || rank(a) - rank(b) || byNumber(a, b); }).slice(0, n);
+}
+
+function hue(c) { var s = String(c.team_or_type || c.rarity || c.name || ''), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+function art(c, big) {
+  var src = c.image_url || '';
+  if (big && /\/low\.webp$/.test(src)) src = src.replace(/low\.webp$/, 'high.webp');
+  return '<div class="ph" style="--h:' + hue(c) + '"><b>' + (has(c.number) ? '#' + esc(c.number) : '') + '</b><span>' + esc(c.name || '') + '</span><small>' + esc(c.team_or_type || c.rarity || '') + '</small></div>' +
+    (src ? '<img loading="lazy" alt="" src="' + esc(src) + '" onerror="this.remove()">' : '');
+}
+function label(c) {
+  return (has(c.number) ? '<span class="no">#' + esc(c.number) + '</span>' : '') + (c.name ? esc(c.name) : '<i class="sub">unnamed</i>');
+}
+function sub(c, withSet) {
+  var bits = [];
+  if (withSet) bits.push(shortName(setOf(c.set_id)));
+  if (c.rarity) bits.push(c.rarity);
+  if (c.variant) bits.push(c.variant);
+  if (c.team_or_type) bits.push(c.team_or_type);
+  if (c.grade) bits.push('Graded ' + c.grade);
+  return esc(bits.join(' · '));
+}
+function valCell(c) {
+  if (!has(c.value)) return '';
+  var v = cad(c);
+  return v == null ? '<span class="sub">US' + money(c.value) + '</span>' : money(v);
+}
+
+/* ---------- views ---------- */
+function render() {
+  var y = window.scrollY;
+  [].forEach.call(document.querySelectorAll('#nav button'), function (b) { b.classList.toggle('on', b.dataset.view === UI.view); });
+  $('#main').innerHTML = ({ dash: vDash, sets: vSets, packs: vPacks, buys: vBuys, more: vMore })[UI.view]();
+  window.scrollTo(0, y);
+}
+
+function vDash() {
+  var owned = S.cards.filter(function (c) { return copies(c) > 0; });
+  var value = owned.reduce(function (a, c) { return a + worth(c); }, 0);
+  var spent = S.purchases.reduce(function (a, p) { return a + num(has(p.total_cad) ? p.total_cad : p.price_cad); }, 0) +
+    S.cards.reduce(function (a, c) { return a + num(c.price_paid_cad); }, 0);
+  var needRate = !rate() && owned.some(function (c) { return has(c.value) && String(c.value_currency).toUpperCase() === 'USD'; });
+  var top = showcase(S.cards, 14);
+  var unopened = S.purchases.filter(function (p) { return num(p.packs_total) > opened(p.purchase_id); });
+  var h = '';
+  if (needRate) h += '<div class="note">Some values are in USD and no exchange rate is set, so they are left out of CAD totals. <a href="#" data-act="settings">Set the USD to CAD rate</a>.</div>';
+  h += '<div class="tiles">' + stat(money(value), 'Collection value (CAD)') + stat(money(spent), 'Total spent') +
+    stat(owned.reduce(function (a, c) { return a + copies(c); }, 0), 'Cards owned') + stat(S.packs.length, 'Packs opened') + '</div>';
+  if (top.length) h += '<h2>Showcase</h2><div class="strip big">' + top.map(function (c) {
+    return '<div class="it" data-act="edit" data-id="' + esc(c.card_id) + '"><div class="art' + (num(c.qty_foil) || rank(c) < 5 ? ' shine' : '') + '">' + art(c, true) + '</div><div class="cap">' + label(c) + '</div><div class="sub">' + (valCell(c) || esc(c.rarity)) + '</div></div>';
+  }).join('') + '</div>';
+  h += '<h2>Sets</h2>';
+  S.sets.forEach(function (s) {
+    var p = progress(s), n = S.packs.filter(function (k) { return k.set_id === s.set_id; }).length;
+    var cs = cardsIn(s.set_id), cover = showcase(cs, 3);
+    if (cover.length < 3) cover = cover.concat(cs.filter(function (c) { return cover.indexOf(c) < 0; }).sort(byNumber).slice(0, 3 - cover.length));
+    h += '<button class="setrow" data-act="openset" data-id="' + esc(s.set_id) + '"><div class="fan">' + cover.map(function (c) { return '<div class="art">' + art(c) + '</div>'; }).join('') + '</div>' +
+      '<div class="body"><div class="top"><b>' + esc(shortName(s)) + '</b><span>' + p.pct + '%</span></div>' +
+      '<div class="sub">' + p.owned + ' of ' + p.total + ' · ' + n + ' pack' + (n === 1 ? '' : 's') + ' · ' + money(setValue(s.set_id)) + '</div>' +
+      '<div class="bar"><i style="width:' + p.pct + '%"></i></div></div></button>';
+  });
+  if (unopened.length) h += '<h2>Still sealed</h2><div class="list">' + unopened.map(function (p) {
+    return '<div class="entry" data-act="buy" data-id="' + esc(p.purchase_id) + '"><div class="top"><span>' + esc(p.product) + '</span><span>' + (num(p.packs_total) - opened(p.purchase_id)) + ' to open</span></div><p>' + esc(p.store) + (p.status ? ' · ' + esc(p.status) : '') + '</p></div>';
+  }).join('') + '</div>';
+  h += '<p class="sub" style="text-align:center;margin-top:22px"><a href="#" data-demo="about">About this project</a> · <a href="#" data-act="settings">Settings</a></p>';
+  return h;
+}
+function stat(v, l) { return '<div class="stat"><b>' + v + '</b><small>' + l + '</small></div>'; }
+function rowLite(c, withSet, extra) {
+  return '<div class="row own" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info" data-act="edit"><div class="nm">' + label(c) +
+    (copies(c) > 1 ? '<span class="tag">x' + copies(c) + '</span>' : '') + '</div><div class="sub">' + sub(c, withSet) + '</div></div><div class="val">' + (extra || valCell(c)) + '</div></div>';
+}
+
+function vSets() {
+  if (!UI.set || !S.sets.some(function (s) { return s.set_id === UI.set; })) UI.set = S.sets[0] ? S.sets[0].set_id : '';
+  var s = setOf(UI.set), p = progress(s), all = cardsIn(UI.set);
+  var rarities = all.map(function (c) { return c.rarity; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; });
+  var h = '<div class="tools"><select id="f-set">' + S.sets.map(function (x) { return '<option value="' + esc(x.set_id) + '"' + (x.set_id === UI.set ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
+  h += '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>' + p.owned + ' of ' + p.total + '</b><span>' + p.pct + '% complete</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div>' +
+    (s.notes ? '<p class="sub" style="margin:10px 0 0">' + esc(s.notes) + '</p>' : '') + '</div>';
+  h += '<div class="tools"><input id="f-q" type="search" placeholder="Search name, number or team" value="' + esc(UI.q) + '">' +
+    '<select id="f-rarity"><option value="">All rarities</option>' + rarities.map(function (r) { return '<option' + (r === UI.rarity ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select>' +
+    '<select id="f-sort"><option value="num"' + (UI.sort === 'num' ? ' selected' : '') + '>By number</option><option value="val"' + (UI.sort === 'val' ? ' selected' : '') + '>By value</option></select></div>';
+  h += '<div class="chips">' + [['all', 'All'], ['owned', 'Owned'], ['missing', 'Missing'], ['foil', '✦ Foil'], ['dupes', 'Duplicates'], ['extras', 'Inserts + extras']].map(function (f) {
+    return '<button class="chip' + (UI.filt === f[0] ? ' on' : '') + '" data-act="filt" data-id="' + f[0] + '">' + f[1] + '</button>';
+  }).join('') + '<button class="chip" data-act="mode">' + (UI.mode === 'grid' ? '☰ List' : '▦ Cards') + '</button></div>';
+  h += '<div id="rows">' + setRows() + '</div>';
+  h += '<div class="actions"><button class="btn wide" data-act="newcard">+ Add a card</button>' + (all.some(function (c) { return /tcgdex/.test(c.image_url || ''); }) ? '<button class="btn wide" data-act="priceset">Update prices for cards I own</button>' : '') + '</div>';
+  return h;
+}
+function setRows() {
+  var q = UI.q.trim().toLowerCase().replace(/^#/, '');
+  var cs = cardsIn(UI.set).filter(function (c) {
+    var n = copies(c);
+    if (UI.filt === 'owned' && !n) return false;
+    if (UI.filt === 'missing' && (n || !yes(c.checklist))) return false;
+    if (UI.filt === 'foil' && !num(c.qty_foil)) return false;
+    if (UI.filt === 'dupes' && n < 2) return false;
+    if (UI.filt === 'extras' && yes(c.checklist)) return false;
+    if (UI.rarity && c.rarity !== UI.rarity) return false;
+    if (q && String(c.number).toLowerCase() !== q && String(c.name).toLowerCase().indexOf(q) < 0 && String(c.team_or_type).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  cs.sort(UI.sort === 'val' ? function (a, b) { return (cad(b) || 0) - (cad(a) || 0) || byNumber(a, b); } : byNumber);
+  if (!cs.length) return '<div class="empty">Nothing matches.</div>';
+  if (UI.mode === 'grid') return '<div class="gridc">' + cs.map(function (c) {
+    var n = num(c.qty), f = num(c.qty_foil);
+    return '<div class="tile' + (n + f ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art' + (f ? ' shine' : '') + '" data-act="edit">' + art(c) +
+      (n > 1 || (n && f) ? '<span class="cnt">×' + n + '</span>' : '') + (f ? '<span class="cnt f">✦' + (f > 1 ? f : '') + '</span>' : '') + '</div>' +
+      '<div class="cap">' + label(c) + '</div><div class="tbtn"><button data-act="dec" aria-label="Remove one">−</button><button data-act="inc" aria-label="Add one">+</button>' +
+      '<button class="fo' + (f ? ' on' : '') + '" data-act="foil" aria-label="Foil copy" aria-pressed="' + (f ? 'true' : 'false') + '">✦</button></div></div>';
+  }).join('') + '</div>';
+  return '<div class="list">' + cs.map(function (c) {
+    var n = num(c.qty), f = num(c.qty_foil);
+    return '<div class="row' + (n + f ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art' + (f ? ' shine' : '') + '">' + art(c) + '</div>' +
+      '<button class="step" data-act="dec" aria-label="Remove one">−</button><span class="q' + (n ? '' : ' zero') + '">' + n + '</span><button class="step" data-act="inc" aria-label="Add one">+</button>' +
+      '<button class="step fo' + (f ? ' on' : '') + '" data-act="foil" aria-label="Foil copy">✦</button>' +
+      '<div class="info" data-act="edit"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + '</div></div><div class="val">' + valCell(c) + '</div></div>';
+  }).join('') + '</div>';
+}
+
+function vPacks() {
+  var h = '<div class="actions" style="margin:0 0 12px"><button class="btn pri wide" data-act="newpack">+ Log a pack</button></div>';
+  h += '<div class="chips">' + S.sets.map(function (s) {
+    var n = S.packs.filter(function (p) { return p.set_id === s.set_id; }).length;
+    return n ? '<span class="chip">' + esc(shortName(s)) + ': ' + n + '</span>' : '';
+  }).join('') + '</div>';
+  var ps = S.packs.slice().reverse();
+  h += ps.length ? '<div class="list">' + ps.map(function (p) {
+    var cards = String(p.card_ids || '').split(',').filter(String).map(function (id) { var q = id.split(':'), c = cardById(q[0]); return c ? '<div class="art' + (q[1] ? ' shine' : '') + '" title="' + esc(c.name) + '">' + art(c) + '</div>' : ''; }).join('');
+    return '<div class="entry" data-act="pack" data-id="' + esc(p.pack_id) + '"><div class="top"><span>' + esc(p.label || 'Pack') + '</span><span class="sub">' + esc(p.date || '') + '</span></div>' +
+      (p.best_pull ? '<p class="best">★ ' + esc(p.best_pull) + '</p>' : '') +
+      (cards ? '<div class="strip">' + cards + '</div>' : '<p>' + esc(p.contents) + '</p>') +
+      '<p>' + (has(p.cost_cad) ? 'Cost ' + money(p.cost_cad) : '') + (has(p.singles_value_cad) ? ' · Singles ' + money(p.singles_value_cad) : '') + '</p></div>';
+  }).join('') + '</div>' : '<div class="empty">No packs logged yet.</div>';
+  return h;
+}
+
+function vBuys() {
+  var h = '<div class="actions" style="margin:0 0 12px"><button class="btn pri wide" data-act="newbuy">+ Add a purchase</button></div>';
+  h += S.purchases.length ? '<div class="list">' + S.purchases.slice().reverse().map(function (p) {
+    var o = opened(p.purchase_id), t = num(p.packs_total), tot = num(has(p.total_cad) ? p.total_cad : p.price_cad);
+    return '<div class="entry" data-act="buy" data-id="' + esc(p.purchase_id) + '"><div class="top"><span>' + esc(p.product) + '</span><span>' + money(tot) + '</span></div>' +
+      '<p>' + esc(p.store) + (p.date ? ' · ' + esc(p.date) : '') + (p.status ? ' · ' + esc(p.status) : '') + '</p>' +
+      (t ? '<p>' + o + ' of ' + t + ' packs opened · ' + money(tot / t) + ' per pack</p><div class="bar"><i style="width:' + Math.min(100, o / t * 100) + '%"></i></div>' : '') + '</div>';
+  }).join('') + '</div>' : '<div class="empty">No purchases yet.</div>';
+  return h;
+}
+
+function vMore() {
+  var h = '<div class="chips">' + [['price', 'Price check'], ['dupes', 'Duplicates'], ['wants', 'Want list'], ['grade', 'Grade?']].map(function (f) {
+    return '<button class="chip' + (UI.list === f[0] ? ' on' : '') + '" data-act="list" data-id="' + f[0] + '">' + f[1] + '</button>';
+  }).join('') + '</div>';
+  var cs, ord = function (a, b) { return a.set_id.localeCompare(b.set_id) || byNumber(a, b); };
+  if (UI.list === 'price') h += vPrice();
+  else if (UI.list === 'grade') h += vGrade();
+  else if (UI.list === 'dupes') {
+    cs = S.cards.filter(function (c) { return copies(c) > 1 && c.rarity !== 'Energy'; }).sort(ord);
+    h += cs.length ? '<div class="list">' + cs.map(function (c) { return rowLite(c, true, (copies(c) - 1) + ' spare'); }).join('') + '</div>' : '<div class="empty">No duplicates.</div>';
+  } else {
+    cs = S.cards.filter(function (c) { return yes(c.want); }).sort(ord);
+    h += cs.length ? '<div class="list">' + cs.map(function (c) {
+      return rowLite(c, true, (has(c.target_price_cad) ? 'Target ' + money(c.target_price_cad) : 'No target') + (cad(c) != null ? '<br><span class="sub">Now ' + money(cad(c)) + '</span>' : ''));
+    }).join('') + '</div>' : '<div class="empty">Nothing on the want list. Open any card and tick "On my want list".</div>';
+  }
+  h += '<div class="actions"><button class="btn wide" data-act="settings">Settings and new sets</button></div>';
+  return h;
+}
+
+/* Price check: a queue to work through, newest sold price typed straight into the row. */
+function lastPrice(c) {
+  if (!has(c.value)) return 'No price yet';
+  return 'Last: ' + (String(c.value_currency).toUpperCase() === 'USD' ? 'US' : '') + money(c.value) + (c.value_date ? ' on ' + c.value_date : '') + (c.value_source ? ' · ' + c.value_source : '');
+}
+function priceQueue() {
+  var cs = S.cards.filter(function (c) { return copies(c) > 0 && c.rarity !== 'Energy' && (!UI.phits || rank(c) < 99); });
+  if (UI.pq === 'need') cs = cs.filter(function (c) { return !has(c.value); }).sort(function (a, b) { return rank(a) - rank(b) || a.set_id.localeCompare(b.set_id) || byNumber(a, b); });
+  else cs = cs.filter(function (c) { return has(c.value); }).sort(function (a, b) { return String(a.value_date || '').localeCompare(String(b.value_date || '')) || rank(a) - rank(b); });
+  return cs;
+}
+function vPrice() {
+  var cs = priceQueue(), owned = S.cards.filter(function (c) { return copies(c) > 0 && c.rarity !== 'Energy'; });
+  var done = owned.filter(function (c) { return has(c.value); }).length;
+  var chip = function (on, act, id, t) { return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + id + '">' + t + '</button>'; };
+  var h = '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>' + done + ' of ' + owned.length + ' cards priced</b><span>' + (owned.length ? Math.round(done / owned.length * 100) : 0) + '%</span></div><div class="bar"><i style="width:' + (owned.length ? done / owned.length * 100 : 0) + '%"></i></div>' +
+    '<div class="actions" style="flex-wrap:wrap"><button class="btn" data-act="priceall">Update all Pokémon prices</button><button class="btn" data-act="pricepaste">Paste a price list</button></div></div>';
+  h += '<div class="chips">' + chip(UI.pq === 'need', 'pq', 'need', 'Needs a price') + chip(UI.pq === 'old', 'pq', 'old', 'Recheck oldest') +
+    chip(UI.phits, 'phits', '', UI.phits ? 'Hits only' : 'Every card') + chip(false, 'qcur', '', 'Typing in ' + UI.qcur) + '</div>';
+  if (!cs.length) return h + '<div class="empty">Nothing in this queue.' + (UI.phits ? ' Switch "Hits only" off to include commons and base cards.' : '') + '</div>';
+  h += '<div class="list">' + cs.slice(0, 60).map(function (c) {
+    return '<div class="row own" style="flex-wrap:wrap" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info" data-act="edit"><div class="nm">' + label(c) + (copies(c) > 1 ? '<span class="tag">x' + copies(c) + '</span>' : '') + '</div>' +
+      '<div class="sub">' + sub(c, true) + '</div><div class="sub">' + esc(lastPrice(c)) + '</div></div>' +
+      '<div style="flex:1 1 100%;display:flex;gap:6px;padding-bottom:4px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" target="_blank" href="' + esc(ebaySold(c)) + '">eBay sold ↗</a>' +
+      '<input class="pq" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Sold price (' + UI.qcur + ')" aria-label="Sold price"><button class="btn pri" data-act="pqsave">Save</button></div></div>';
+  }).join('') + '</div>';
+  if (cs.length > 60) h += '<p class="sub" style="text-align:center">Showing the first 60 of ' + cs.length + '.</p>';
+  return h;
+}
+function pqSave(row) {
+  var inp = row.querySelector('.pq'), v = inp.value.trim();
+  if (v === '' || isNaN(Number(v))) { inp.focus(); return; }
+  call('savePrices', [{ card_id: row.dataset.id, value: Number(v), currency: UI.qcur, source: 'eBay sold' }]).then(function (r) {
+    patch(r); var next = document.querySelector('.pq'); if (next) next.focus();
+  });
+}
+function pricePaste() {
+  open('<h3>Paste a price list</h3><p class="sub">One card per line: the card number or name, then the price. Add USD or CAD to a line to override the currency.</p><div class="grid">' +
+    sel('p-set', 'Set', S.sets.map(function (s) { return [s.set_id, s.name]; }), UI.set, 'full') + sel('p-cur', 'Currency', ['CAD', 'USD'], UI.qcur) + field('p-src', 'Source', 'eBay sold') +
+    '<label class="full">Prices<textarea name="p-text" style="min-height:180px" placeholder="#249 3.93&#10;Topias Vilen 1.41&#10;RDT-1 Red parallel 4 CAD"></textarea></label></div><div id="p-msg" class="sub"></div>' +
+    '<div class="actions"><span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="pricepastesave">Save prices</button></div>');
+}
+function pricePasteSave() {
+  var f = formData(), inSet = cardsIn(f['p-set']).slice().sort(byNumber), out = [], miss = [];
+  f['p-text'].split(/\n+/).forEach(function (line) {
+    var s = line.trim(), cur = f['p-cur'], m;
+    if (!s) return;
+    if ((m = /\b(USD|CAD)\b/i.exec(s))) { cur = m[1].toUpperCase(); s = s.replace(m[0], '').trim(); }
+    m = /\$?\s*(\d+(?:[.,]\d+)?)\s*$/.exec(s);
+    if (!m) { miss.push(line.trim()); return; }
+    var price = Number(m[1].replace(',', '.')), ref = s.slice(0, m.index).replace(/[\s:,\-–|]+$/, '').trim(), low = ref.toLowerCase();
+    var numb = (/^#?\s*([A-Za-z]*-?\d+)\b/.exec(ref) || [])[1] || '';
+    if (/^\d+$/.test(numb)) numb = String(Number(numb));
+    var rest = ref.replace(/^#?\s*[A-Za-z]*-?\d+\b\s*/, '').toLowerCase();
+    var c = (numb && (inSet.filter(function (x) { return String(x.number).toLowerCase() === numb.toLowerCase() && (rest ? String(x.variant).toLowerCase() === rest || String(x.name).toLowerCase() === rest : !x.variant); })[0] ||
+        inSet.filter(function (x) { return String(x.number).toLowerCase() === numb.toLowerCase() && !x.variant; })[0])) ||
+      inSet.filter(function (x) { return String(x.name).toLowerCase() === low && copies(x) > 0; })[0] ||
+      inSet.filter(function (x) { return String(x.name).toLowerCase() === low; })[0];
+    if (c) out.push({ card_id: c.card_id, value: price, currency: cur, source: f['p-src'] || 'Manual' }); else miss.push(line.trim());
+  });
+  if (miss.length) { $('#p-msg').innerHTML = '<b style="color:var(--acc)">Could not match ' + miss.length + ' line' + (miss.length === 1 ? '' : 's') + ':</b> ' + esc(miss.join(' · ')) + '. Fix or remove them, then save again.'; return; }
+  if (!out.length) { $('#p-msg').textContent = 'Nothing to save.'; return; }
+  close(); call('savePrices', out).then(function (r) { patch(r); toast('Saved ' + r.saved + ' price' + (r.saved === 1 ? '' : 's') + '.'); });
+}
+
+/* Grading maths, in the card's own currency. Fee is the PSA fee from Settings (USD). */
+function gradeFee(c) { var f = num(S.settings.grade_fee_usd); return String(c.value_currency).toUpperCase() === 'USD' ? f : f * (rate() || 1); }
+function cur(c, n) { return (n < 0 ? '−' : '') + (String(c.value_currency).toUpperCase() === 'USD' ? 'US' : '') + money(Math.abs(n)); }
+function gradeInfo(c) {
+  var raw = num(c.value), fee = gradeFee(c), g10 = num(c.value_graded), g9 = has(c.value_grade9) ? num(c.value_grade9) : null;
+  var up10 = g10 - raw - fee, up9 = g9 == null ? null : g9 - raw - fee, flawed = /flaw/i.test(c.condition || '');
+  var verdict = flawed ? 'Skip: marked as flawed' : up9 != null && up9 > 0 ? 'Strong: pays even at a 9' : up10 > fee ? 'Worth a close look' : up10 > 0 ? 'Marginal: only pays at a 10' : 'Not worth it';
+  return { up10: up10, up9: up9, verdict: verdict, good: !flawed && up10 > fee, line: 'Raw ' + cur(c, raw) + ' · PSA 10 ' + cur(c, g10) + (g9 != null ? ' · PSA 9 ' + cur(c, g9) : '') };
+}
+function vGrade() {
+  var fee = num(S.settings.grade_fee_usd);
+  var priced = S.cards.filter(function (c) { return has(c.value_graded); });
+  var row = function (c) {
+    var g = gradeInfo(c);
+    return '<div class="row' + (copies(c) ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info" data-act="edit"><div class="nm">' + label(c) + '</div>' +
+      '<div class="sub">' + esc(shortName(setOf(c.set_id))) + ' · ' + g.line + '</div><div class="sub" style="color:' + (g.good ? 'var(--good)' : 'var(--mute)') + '">' + g.verdict + '</div></div>' +
+      '<div class="val" style="color:' + (g.up10 > 0 ? 'var(--good)' : 'var(--bad)') + '">' + cur(c, g.up10) + '<br><span class="sub">at a 10</span></div></div>';
+  };
+  var by = function (a, b) { return gradeInfo(b).up10 - gradeInfo(a).up10; };
+  var mine = priced.filter(function (c) { return copies(c) > 0 && c.condition !== 'Graded'; }).sort(by);
+  var chase = priced.filter(function (c) { return !copies(c) && gradeInfo(c).up10 > 0; }).sort(by);
+  var unpriced = showcase(S.cards.filter(function (c) { return !has(c.value_graded) && rank(c) < 7 && c.condition !== 'Graded'; }), 12);
+  var h = '<div class="note">Gain = PSA 10 value − raw value − grading fee (US' + money(fee) + ' per card, before shipping). Most modern cards come back a 9, so treat "only pays at a 10" as a no unless the card is flawless. A guide, not financial advice.</div>';
+  h += '<h2>Your cards</h2>' + (mine.length ? '<div class="list">' + mine.map(row).join('') + '</div>' : '<div class="empty">None of your cards has a graded value yet.</div>');
+  if (unpriced.length) h += '<h2>Yours, not priced yet</h2><div class="list">' + unpriced.map(function (c) { return rowLite(c, true, '<span class="sub">add PSA 10 value</span>'); }).join('') + '</div>';
+  if (chase.length) h += '<h2>Grade these if you pull them</h2><div class="list">' + chase.map(row).join('') + '</div>';
+  return h;
+}
+
+/* ---------- modal forms ---------- */
+function open(html) { $('#sheet').innerHTML = html; $('#modal').classList.add('on'); $('#sheet').scrollTop = 0; }
+function close() { $('#modal').classList.remove('on'); $('#sheet').innerHTML = ''; PK = null; }
+function field(name, lab, val, attrs, cls) { return '<label' + (cls ? ' class="' + cls + '"' : '') + '>' + lab + '<input name="' + name + '" value="' + esc(val) + '" ' + (attrs || '') + '></label>'; }
+function sel(name, lab, opts, val, cls) {
+  return '<label' + (cls ? ' class="' + cls + '"' : '') + '>' + lab + '<select name="' + name + '">' + opts.map(function (o) {
+    var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o;
+    return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? ' selected' : '') + '>' + esc(t) + '</option>';
+  }).join('') + '</select></label>';
+}
+function formData() {
+  var o = {};
+  [].forEach.call($('#sheet').querySelectorAll('[name]'), function (el) { o[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+  return o;
+}
+function numify(o, keys) { keys.forEach(function (k) { if (has(o[k])) o[k] = num(o[k]); }); return o; }
+var MONEY = 'type="number" inputmode="decimal" step="0.01" min="0"';
+function counter(name, lab, val) {
+  return '<div class="counter"><span>' + lab + '</span><button class="step" data-act="cdec" data-for="' + name + '" aria-label="Fewer">−</button><input name="' + name + '" type="number" inputmode="numeric" min="0" step="1" value="' + num(val) + '"><button class="step" data-act="cinc" data-for="' + name + '" aria-label="More">+</button></div>';
+}
+
+function editCard(c) {
+  var isNew = !c.card_id;
+  open('<input type="hidden" name="card_id" value="' + esc(c.card_id || '') + '"><input type="hidden" name="set_id" value="' + esc(c.set_id) + '">' +
+    '<div class="hero"><div class="art' + (num(c.qty_foil) ? ' shine' : '') + '">' + art(c, true) + '</div><div class="side">' +
+    '<div><h3 style="margin:0">' + (isNew ? 'Add a card' : label(c)) + '</h3><div class="sub">' + esc(shortName(setOf(c.set_id))) + (c.rarity ? ' · ' + esc(c.rarity) : '') + '</div></div>' +
+    counter('qty', 'Regular copies', c.qty) + counter('qty_foil', '✦ Foil / parallel copies', c.qty_foil) +
+    (isNew ? '' : '<div class="sub">' + (c.photo_url ? '<a href="' + esc(c.photo_url) + '" target="_blank">My photo</a> · ' : '') + '<label style="display:inline;color:var(--acc);cursor:pointer">' + (c.photo_url ? 'Replace photo' : 'Use my own photo') + '<input id="photo" type="file" accept="image/*" hidden></label></div>') +
+    '</div></div><div class="grid">' +
+    field('number', 'Card number', c.number) + field('name', 'Card name', c.name) +
+    field('team_or_type', 'Team, or Pokémon type', c.team_or_type) + field('rarity', 'Rarity or insert', c.rarity, 'list="dl-rar"') +
+    field('variant', 'Named parallel (e.g. Red /25)', c.variant) + sel('value_currency', 'Value currency', ['CAD', 'USD'], c.value_currency || 'CAD') +
+    field('value', 'Market value, regular', c.value, MONEY) + field('value_foil', 'Market value, foil', c.value_foil, MONEY) +
+    field('value_graded', 'Value if graded PSA 10', c.value_graded, MONEY) + field('value_grade9', 'Value if graded PSA 9', c.value_grade9, MONEY) +
+    sel('condition', 'Condition', ['', 'Raw', 'Raw (flawed)', 'Graded'], c.condition) + field('grade', 'Grade (e.g. PSA 9)', c.grade) +
+    field('price_paid_cad', 'Price paid (CAD)', c.price_paid_cad, MONEY) + field('date_acquired', 'Date pulled or bought', c.date_acquired, 'type="date"') +
+    field('source', 'Source (pack, store, seller)', c.source, '', 'full') +
+    '<label class="chk"><input type="checkbox" name="want"' + (yes(c.want) ? ' checked' : '') + '>On my want list</label>' + field('target_price_cad', 'Target price (CAD)', c.target_price_cad, MONEY) +
+    '<label class="chk full"><input type="checkbox" name="checklist"' + (isNew || yes(c.checklist) ? ' checked' : '') + '>Counts toward set completion</label>' +
+    '<label class="full">Notes<textarea name="notes">' + esc(c.notes) + '</textarea></label>' +
+    (isNew ? '' : '<div class="full actions" style="margin:0;flex-wrap:wrap">' + (/tcgdex/.test(c.image_url || '') ? '<button class="btn" data-act="price1">Get market price</button>' : '') +
+      '<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" target="_blank" href="' + esc(ebaySold(c)) + '">eBay sold listings ↗</a></div>') +
+    (c.value_date ? '<div class="full sub">Value as of ' + esc(c.value_date) + (c.value_source ? ' · ' + esc(c.value_source) : '') + '</div>' : '') +
+    '</div><datalist id="dl-rar">' + cardsIn(c.set_id).map(function (x) { return x.rarity; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; }).map(function (r) { return '<option value="' + esc(r) + '">'; }).join('') + '</datalist>' +
+    '<div class="actions">' + (isNew ? '' : '<button class="btn danger" data-act="delcard">Delete</button>') + '<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="savecard">Save</button></div>');
+}
+
+function ebayQuery(c) {
+  var base = shortName(setOf(c.set_id)).replace(/^.*: /, '').replace(/\s*\(.*?\)/g, '').trim();
+  var plain = ['Common', 'Uncommon', 'Rare', 'Base', 'Double Rare', 'Checklist', ''].indexOf(c.rarity || '') >= 0;
+  var m = /^(\d{4}(?:-\d{2})?)\s+(.*)$/.exec(base);
+  // Sports sets: season, player, #number, then the insert name. The long set name only when it is a plain base card.
+  if (m) return [plain ? base : m[1], c.name, has(c.number) ? '#' + c.number : '', plain ? '' : c.rarity, c.variant].filter(String).join(' ');
+  return [base, c.name, has(c.number) ? String(c.number) : '', plain ? '' : c.rarity, c.variant].filter(String).join(' ');
+}
+function ebaySold(c) { return 'https://www.ebay.ca/sch/i.html?_nkw=' + encodeURIComponent(ebayQuery(c)) + '&LH_Sold=1&LH_Complete=1&_sop=13'; }
+function priced(r) {
+  patch(r);
+  toast(r.priced ? 'Updated ' + r.priced + ' price' + (r.priced === 1 ? '' : 's') + ' from TCGplayer.' + (r.missing ? ' ' + r.missing + ' had no price listed.' : '') : 'No market price is listed for ' + (r.asked === 1 ? 'this card' : 'these cards') + ' yet.');
+}
+
+function editBuy(p) {
+  open('<h3>' + (p.purchase_id ? 'Purchase' : 'Add a purchase') + '</h3><input type="hidden" name="purchase_id" value="' + esc(p.purchase_id || '') + '"><div class="grid">' +
+    field('product', 'Product', p.product, '', 'full') + field('store', 'Store', p.store) + field('date', 'Date', p.date, 'type="date"') +
+    sel('set_id', 'Set', [['', '(none)']].concat(S.sets.map(function (s) { return [s.set_id, s.name]; })), p.set_id, 'full') +
+    field('packs_total', 'Packs inside', p.packs_total, 'type="number" inputmode="numeric" min="0"') + field('price_cad', 'Price (CAD)', p.price_cad, MONEY) +
+    field('tax_cad', 'Tax (CAD)', p.tax_cad, MONEY) + field('shipping_cad', 'Shipping (CAD)', p.shipping_cad, MONEY) +
+    field('total_cad', 'Total paid (blank = add it up)', p.total_cad, MONEY) + field('status', 'Status', p.status) +
+    '<label class="full">Notes<textarea name="notes">' + esc(p.notes) + '</textarea></label></div>' +
+    '<div class="actions">' + (p.purchase_id ? '<button class="btn danger" data-act="delbuy">Delete</button>' : '') + '<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="savebuy">Save</button></div>');
+}
+
+function editPack(p) {
+  open('<h3>' + esc(p.label || 'Pack') + '</h3><input type="hidden" name="pack_id" value="' + esc(p.pack_id) + '"><p class="sub">' + esc(setOf(p.set_id).name) + '</p><p>' + esc(p.contents) + '</p><div class="grid">' +
+    field('label', 'Label', p.label) + field('date', 'Date opened', p.date, 'type="date"') +
+    field('cost_cad', 'Pack cost (CAD)', p.cost_cad, MONEY) + field('singles_value_cad', 'Singles value (CAD)', p.singles_value_cad, MONEY) +
+    field('best_pull', 'Best pull', p.best_pull, '', 'full') + '<label class="full">Notes<textarea name="notes">' + esc(p.notes) + '</textarea></label></div>' +
+    '<p class="sub">Deleting a pack also takes its cards back out of your inventory.</p>' +
+    '<div class="actions"><button class="btn danger" data-act="delpack">Delete</button><span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="savepack">Save</button></div>');
+}
+
+function newPack() {
+  var setId = UI.set || (S.sets[0] && S.sets[0].set_id);
+  PK = { set_id: setId, items: [] };
+  open('<h3>Log a pack</h3><div class="grid">' +
+    sel('set_id', 'Set', S.sets.map(function (s) { return [s.set_id, s.name]; }), setId, 'full') +
+    '<label class="full">From purchase<select name="purchase_id" id="pk-buy"></select></label>' +
+    field('label', 'Label', '') + field('date', 'Date opened', today(), 'type="date"') +
+    field('cost_cad', 'Pack cost (CAD)', '', MONEY) + field('singles_value_cad', 'Singles value (CAD)', '', MONEY) +
+    '<div class="full"><label>Cards pulled<input id="pk-q" type="search" placeholder="Type a number or name, then tap the card" autocomplete="off"></label><div id="results" class="list" style="display:none"></div>' +
+    '<div class="actions" style="margin-top:8px"><label class="btn scanb">📷 Scan a photo<input id="pk-scan" type="file" accept="image/*" hidden></label><button class="btn" data-act="pkpaste">Paste a list</button></div>' +
+    '<div id="pk-paste" style="display:none;margin-top:8px"><textarea id="pk-text" placeholder="One card per line, e.g.&#10;Jolteon #32&#10;2x Magmar&#10;#116 foil"></textarea><div class="actions" style="margin-top:6px"><span class="sp"></span><button class="btn" data-act="pkparse">Add these cards</button></div></div>' +
+    '<div id="pk-msg" class="sub" style="margin-top:8px"></div></div>' +
+    '<div class="full"><div id="items"></div></div>' +
+    field('best_pull', 'Best pull', '', '', 'full') + '<label class="full">Notes<textarea name="notes"></textarea></label></div>' +
+    '<div class="actions"><span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="createpack">Save pack</button></div>');
+  pkSetChanged();
+}
+function pkSetChanged() {
+  var s = setOf(PK.set_id), n = S.packs.filter(function (p) { return p.set_id === PK.set_id; }).length + 1;
+  var buys = S.purchases.filter(function (b) { return b.set_id === PK.set_id || !b.set_id; });
+  var open1 = buys.filter(function (b) { return num(b.packs_total) > opened(b.purchase_id); })[0];
+  $('#pk-buy').innerHTML = '<option value="">(none)</option>' + buys.map(function (b) {
+    return '<option value="' + esc(b.purchase_id) + '"' + (open1 === b ? ' selected' : '') + '>' + esc(b.product) + ' (' + opened(b.purchase_id) + '/' + num(b.packs_total) + ' opened)</option>';
+  }).join('');
+  $('#sheet [name=label]').value = shortName(s) + ' pack ' + n;
+  pkCost(); PK.items = []; pkItems(); $('#pk-q').value = ''; pkSearch();
+}
+function pkCost() {
+  var b = S.purchases.filter(function (x) { return x.purchase_id === $('#pk-buy').value; })[0], s = setOf(PK.set_id), v = '';
+  if (b && num(b.packs_total)) v = (num(has(b.total_cad) ? b.total_cad : b.price_cad) / num(b.packs_total)).toFixed(2);
+  else if (has(s.pack_price_cad)) v = num(s.pack_price_cad).toFixed(2);
+  $('#sheet [name=cost_cad]').value = v;
+}
+function pkSearch() {
+  var raw = $('#pk-q').value.trim(), q = raw.toLowerCase().replace(/^#/, ''), box = $('#results');
+  if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  var exact = function (c) { return String(c.number).toLowerCase() === q ? 1 : 0; };
+  var hits = cardsIn(PK.set_id).filter(function (c) { return exact(c) || (c.name && c.name.toLowerCase().indexOf(q) >= 0); })
+    .sort(function (a, b) { return exact(b) - exact(a) || byNumber(a, b); }).slice(0, 12);
+  box.style.display = 'block';
+  box.innerHTML = hits.map(function (c) { return '<div class="row own" data-act="pkadd" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + '</div></div><div class="val">+ add</div></div>'; }).join('') +
+    '<div class="row" data-act="pknew"><div class="info"><div class="nm">Add "' + esc(raw) + '" as a new card</div><div class="sub">For inserts, energies, or anything not on the checklist</div></div></div>';
+}
+function pkItems() {
+  $('#items').innerHTML = PK.items.length ? '<div class="list">' + PK.items.map(function (it, i) {
+    var c = it.card_id ? cardById(it.card_id) : it;
+    return '<div class="row own" data-id="' + i + '"><div class="art' + (it.foil ? ' shine' : '') + '">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + (it.card_id ? '' : ' · new') + (it.unsure ? ' · <b style="color:var(--acc)">check this one</b>' : '') + '</div></div>' +
+      '<button class="step fo' + (it.foil ? ' on' : '') + '" data-act="pkfoil" aria-label="Foil copy">✦</button><button class="step" data-act="pkdel" aria-label="Remove">×</button></div>';
+  }).join('') + '</div><p class="sub">' + PK.items.length + ' card' + (PK.items.length === 1 ? '' : 's') + ' in this pack. Tap ✦ on any that are foil.</p>' : '<p class="sub">No cards added yet.</p>';
+}
+function pkAddMany(list) {
+  list.forEach(function (it) {
+    var n = Math.max(1, it.count || 1); delete it.count;
+    for (var i = 0; i < n; i++) PK.items.push(Object.assign({}, it));
+  });
+  pkItems();
+}
+function pkTally() {
+  var seen = {}, d = [];
+  PK.items.forEach(function (it) { var k = it.card_id || (it.name + '#' + it.number); seen[k] = (seen[k] || 0) + 1; });
+  Object.keys(seen).forEach(function (k) { if (seen[k] > 1) { var c = cardById(k); d.push((c ? c.name : k.split('#')[0]) + ' x' + seen[k]); } });
+  return d.length ? ' Doubles: ' + d.join(', ') + '.' : '';
+}
+function pkScan(file) {
+  var img = new Image(), setId = PK.set_id;
+  img.onload = function () {
+    $('#pk-msg').textContent = 'Reading the photo… this takes a few seconds.';
+    call('scanCards', setId, shrink(img, 1800, 0.88)).then(function (r) {
+      if (!PK || PK.set_id !== setId) return;
+      pkAddMany(r.items);
+      var u = PK.items.filter(function (it) { return it.unsure; }).length;
+      $('#pk-msg').textContent = 'Found ' + PK.items.length + ' card' + (PK.items.length === 1 ? '' : 's') + '.' + pkTally() +
+        (u ? ' ' + u + ' need a look (marked below).' : '') + (r.notes.length ? ' ' + r.notes.join(' ') : '') + ' Check the list, then save.';
+    }, function () { if ($('#pk-msg')) $('#pk-msg').textContent = ''; });
+  };
+  img.src = URL.createObjectURL(file);
+}
+function pkParse(text) {
+  var inSet = cardsIn(PK.set_id).slice().sort(byNumber), out = [], miss = 0;
+  text.split(/[\n;]+/).forEach(function (line) {
+    var s = line.trim(), count = 1, foil = false, numb = '', m;
+    if (!s) return;
+    if ((m = /^(\d+)\s*[x×]\s*/i.exec(s))) { count = Number(m[1]); s = s.slice(m[0].length); }
+    else if ((m = /\s*[x×]\s*(\d+)$/i.exec(s))) { count = Number(m[1]); s = s.slice(0, m.index); }
+    if (/\b(foil|reverse holo|reverse|rh)\b/i.test(s)) { foil = true; s = s.replace(/[\(\[]?\b(foil|reverse holo|reverse|rh)\b[\)\]]?/ig, ''); }
+    if ((m = /#\s*([A-Za-z0-9-]+)(\/\d+)?/.exec(s))) { numb = /^\d+$/.test(m[1]) ? String(Number(m[1])) : m[1]; s = s.replace(m[0], ''); }
+    else if ((m = /\b(\d{1,3})\/\d{2,3}\b/.exec(s))) { numb = String(Number(m[1])); s = s.replace(m[0], ''); }
+    var name = s.replace(/\s+/g, ' ').trim().toLowerCase();
+    var c = (numb && inSet.filter(function (x) { return String(x.number) === numb && !x.variant; })[0]) ||
+      (name && inSet.filter(function (x) { return String(x.name).toLowerCase() === name && !x.variant; })[0]);
+    if (c) out.push({ card_id: c.card_id, count: count, foil: foil });
+    else { miss++; out.push({ name: s.replace(/\s+/g, ' ').trim(), number: numb, rarity: 'Insert', count: count, foil: foil, unsure: true }); }
+  });
+  pkAddMany(out);
+  $('#pk-msg').textContent = 'Added ' + out.length + ' line' + (out.length === 1 ? '' : 's') + '.' + pkTally() + (miss ? ' ' + miss + ' not on the checklist (marked below).' : '');
+}
+function pkNewForm(raw) {
+  var m = /^(.*?)\s*#(\S+)$/.exec(raw);
+  $('#results').innerHTML = '<div style="padding:12px"><div class="grid">' +
+    '<label>Name<input id="n-name" value="' + esc(m ? m[1] : (/^\d+$/.test(raw) ? '' : raw)) + '"></label><label>Number (if known)<input id="n-num" value="' + esc(m ? m[2] : (/^\d+$/.test(raw) ? raw : '')) + '"></label>' +
+    '<label>Rarity or insert<input id="n-rar" value="Insert"></label><label>Named parallel<input id="n-var"></label></div>' +
+    '<div class="actions"><span class="sp"></span><button class="btn pri" data-act="pknewadd">Add to pack</button></div></div>';
+}
+
+function settings() {
+  open('<h3>Settings</h3><div class="grid">' + field('usd_cad', 'USD to CAD rate (e.g. 1.38)', S.settings.usd_cad, 'type="number" inputmode="decimal" step="0.0001" min="0"') + field('grade_fee_usd', 'Grading fee per card (USD)', S.settings.grade_fee_usd, MONEY) + '</div>' +
+    '<div class="actions"><span class="sp"></span><button class="btn pri" data-act="saverate">Save</button></div>' +
+    '<h3 style="margin-top:22px">Add a set</h3><div class="grid">' + field('name', 'Set name', '', '', 'full') + field('game', 'Game or sport', '') + field('release_date', 'Release date', '', 'type="date"') +
+    field('total_cards', 'Checklist size', '', 'type="number" inputmode="numeric" min="0"') + field('pack_price_cad', 'Usual pack price (CAD)', '', MONEY) +
+    field('tcgdex_id', 'Pokémon: TCGdex set id (e.g. me05) loads names + images', '', '', 'full') +
+    field('slots', 'Other sets: numbered slots, e.g. 1-200:Base; 201-250:Rookies', '', '', 'full') + '</div>' +
+    '<div class="actions"><span class="sp"></span><button class="btn" data-act="close">Close</button><button class="btn pri" data-act="addset">Add set</button></div>');
+}
+
+/* ---------- events ---------- */
+function bump(id, d, foil) {
+  var c = cardById(id), k = foil ? 'qty_foil' : 'qty';
+  if (!c || (d < 0 && num(c[k]) === 0)) return;
+  c[k] = num(c[k]) + d; pending[id] = (pending[id] || 0) + 1;
+  if ($('#rows')) $('#rows').innerHTML = setRows(); else render();
+  call('adjustQty', id, d, !!foil).then(function (p) { pending[id]--; patch(p, true); }, function () { pending[id]--; c[k] = Math.max(0, num(c[k]) - d); render(); });
+}
+
+document.addEventListener('click', function (e) {
+  var nav = e.target.closest('#nav button');
+  if (nav) { UI.view = nav.dataset.view; window.scrollTo(0, 0); render(); return; }
+  if (e.target.id === 'modal') { close(); return; }
+  var el = e.target.closest('[data-act]'); if (!el) return;
+  var act = el.dataset.act, row = el.closest('[data-id]'), id = row ? row.dataset.id : null, d, c;
+  if (el.tagName === 'A') e.preventDefault();
+  switch (act) {
+    case 'inc': bump(id, 1); break;
+    case 'dec': bump(id, -1); break;
+    case 'foil': c = cardById(id); if (num(c.qty_foil) > 1) editCard(c); else bump(id, num(c.qty_foil) ? -1 : 1, true); break;
+    case 'cinc': case 'cdec': d = $('#sheet [name=' + el.dataset.for + ']'); d.value = Math.max(0, num(d.value) + (act === 'cinc' ? 1 : -1)); break;
+    case 'edit': editCard(cardById(id)); break;
+    case 'newcard': editCard({ set_id: UI.set, qty: 1, qty_foil: 0, rarity: '', number: '', name: '' }); break;
+    case 'openset': UI.set = id; UI.view = 'sets'; UI.q = ''; UI.rarity = ''; UI.filt = 'all'; window.scrollTo(0, 0); render(); break;
+    case 'filt': UI.filt = id; render(); break;
+    case 'mode': UI.mode = UI.mode === 'grid' ? 'list' : 'grid'; render(); break;
+    case 'list': UI.list = id; render(); break;
+    case 'close': close(); break;
+    case 'settings': settings(); break;
+    case 'savecard':
+      d = numify(formData(), ['qty', 'qty_foil', 'price_paid_cad', 'value', 'value_foil', 'value_graded', 'value_grade9', 'target_price_cad']);
+      if (d.value === '' && d.value_foil === '' && d.value_graded === '') d.value_currency = '';
+      call('saveCard', d).then(patch); close(); break;
+    case 'pq': UI.pq = id; render(); break;
+    case 'phits': UI.phits = !UI.phits; render(); break;
+    case 'qcur': UI.qcur = UI.qcur === 'CAD' ? 'USD' : 'CAD'; render(); break;
+    case 'pqsave': pqSave(row); break;
+    case 'priceall': toast('Fetching prices…'); call('updatePrices', '*', '').then(priced); break;
+    case 'pricepaste': pricePaste(); break;
+    case 'pricepastesave': pricePasteSave(); break;
+    case 'price1': d = formData().card_id; close(); call('updatePrices', '', d).then(priced); break;
+    case 'priceset': toast('Fetching prices…'); call('updatePrices', UI.set, '').then(priced); break;
+    case 'delcard': d = formData().card_id; if (confirm('Delete this card row from the Sheet?')) { call('deleteCard', d).then(patch); close(); } break;
+    case 'newbuy': editBuy({}); break;
+    case 'buy': editBuy(S.purchases.filter(function (p) { return p.purchase_id === id; })[0]); break;
+    case 'savebuy': call('savePurchase', numify(formData(), ['packs_total', 'price_cad', 'tax_cad', 'shipping_cad', 'total_cad'])).then(patch); close(); break;
+    case 'delbuy': d = formData().purchase_id; if (confirm('Delete this purchase?')) { call('deletePurchase', d).then(patch); close(); } break;
+    case 'newpack': newPack(); break;
+    case 'pack': editPack(S.packs.filter(function (p) { return p.pack_id === id; })[0]); break;
+    case 'savepack': call('savePack', numify(formData(), ['cost_cad', 'singles_value_cad'])).then(patch); close(); break;
+    case 'delpack': d = formData().pack_id; if (confirm('Delete this pack and remove its cards from inventory?')) { call('deletePack', d).then(patch); close(); } break;
+    case 'pkadd': PK.items.push({ card_id: id }); pkItems(); $('#pk-q').value = ''; pkSearch(); $('#pk-q').focus(); break;
+    case 'pknew': pkNewForm($('#pk-q').value.trim()); break;
+    case 'pknewadd':
+      d = { name: $('#n-name').value.trim(), number: $('#n-num').value.trim().replace(/^#/, ''), rarity: $('#n-rar').value.trim() || 'Insert', variant: $('#n-var').value.trim() };
+      if (!d.name && !d.number) { toast('Give the card a name or a number.'); break; }
+      PK.items.push(d); pkItems(); $('#pk-q').value = ''; pkSearch(); $('#pk-q').focus(); break;
+    case 'pkpaste': d = $('#pk-paste'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; break;
+    case 'pkparse': pkParse($('#pk-text').value); $('#pk-text').value = ''; $('#pk-paste').style.display = 'none'; break;
+    case 'pkfoil': PK.items[Number(id)].foil = !PK.items[Number(id)].foil; pkItems(); break;
+    case 'pkdel': PK.items.splice(Number(id), 1); pkItems(); break;
+    case 'createpack':
+      if (!PK.items.length) { toast('Add at least one card to the pack.'); break; }
+      d = numify(formData(), ['cost_cad', 'singles_value_cad']); d.items = PK.items; d.set_id = PK.set_id;
+      if (PK.items.some(function (it) { return it.unsure; }) && !confirm('Some cards are still marked "check this one". Save anyway?')) break;
+      call('savePack', d).then(patch); close(); break;
+    case 'saverate': call('saveSetting', 'usd_cad', num($('#sheet [name=usd_cad]').value) || '').then(patch);
+      call('saveSetting', 'grade_fee_usd', num($('#sheet [name=grade_fee_usd]').value) || '').then(patch); close(); break;
+    case 'addset':
+      d = numify(formData(), ['total_cards', 'pack_price_cad']); delete d.usd_cad; delete d.grade_fee_usd;
+      if (!d.name) { toast('The set needs a name.'); break; }
+      call('saveSet', d).then(patch); close(); break;
+  }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('pq')) { e.preventDefault(); pqSave(e.target.closest('[data-id]')); }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'f-q') { UI.q = e.target.value; $('#rows').innerHTML = setRows(); }
+  if (e.target.id === 'pk-q') pkSearch();
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.id === 'f-set') { UI.set = t.value; UI.rarity = ''; render(); }
+  if (t.id === 'f-rarity') { UI.rarity = t.value; render(); }
+  if (t.id === 'f-sort') { UI.sort = t.value; render(); }
+  if (PK && t.name === 'set_id') { PK.set_id = t.value; pkSetChanged(); }
+  if (t.id === 'pk-buy') pkCost();
+  if (t.id === 'pk-scan' && t.files[0]) { pkScan(t.files[0]); t.value = ''; }
+  if (t.id === 'photo' && t.files[0]) sendPhoto($('#sheet [name=card_id]').value, t.files[0]);
+});
+function shrink(img, max, q) {
+  var k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+  cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/jpeg', q);
+}
+function sendPhoto(cardId, file) {
+  var img = new Image();
+  img.onload = function () { call('uploadPhoto', cardId, shrink(img, 1400, 0.85), shrink(img, 300, 0.7)).then(patch); close(); };
+  img.src = URL.createObjectURL(file);
+}
+
+call('getAll').then(function (d) { S = d; render(); });
+</script>
+</body>
+</html>
