@@ -8,8 +8,8 @@
 
 var TABLES = {
   Sets: ['set_id', 'name', 'game', 'release_date', 'total_cards', 'pack_price_cad', 'notes'],
-  Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'qty', 'qty_foil',
-    'condition', 'grade', 'price_paid_cad', 'value', 'value_foil', 'value_graded', 'value_grade9', 'value_currency', 'value_date', 'value_source', 'date_acquired',
+  Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'qty', 'qty_holo', 'qty_foil',
+    'condition', 'grade', 'price_paid_cad', 'value', 'value_holo', 'value_foil', 'value_graded', 'value_grade9', 'value_currency', 'value_date', 'value_source', 'date_acquired',
     'source', 'want', 'target_price_cad', 'photo_url', 'image_url', 'notes'],
   Packs: ['pack_id', 'date', 'set_id', 'purchase_id', 'label', 'cost_cad', 'contents', 'card_ids',
     'best_pull', 'singles_value_cad', 'notes'],
@@ -137,13 +137,14 @@ function saveCard(card) {
     var oldVal = str_(c.value), oldCur = str_(c.value_currency);
     assign_(c, card, 'Cards');
     c.qty = Math.max(0, num_(c.qty));
+    c.qty_holo = Math.max(0, num_(c.qty_holo));
     c.qty_foil = Math.max(0, num_(c.qty_foil));
 
     // A card that was logged without a number folds into its empty checklist slot once numbered.
     if (str_(c.number) !== '' && str_(c.variant) === '') {
       var slot = T.rows.filter(function (r) {
         return r !== c && str_(r.set_id) === str_(c.set_id) && str_(r.number) === str_(c.number) &&
-          str_(r.variant) === '' && num_(r.qty) + num_(r.qty_foil) === 0 &&
+          str_(r.variant) === '' && num_(r.qty) + num_(r.qty_holo) + num_(r.qty_foil) === 0 &&
           (str_(r.name) === '' || lc_(r.name) === lc_(c.name));
       })[0];
       if (slot) {
@@ -166,10 +167,13 @@ function saveCard(card) {
   });
 }
 
-/** foil = true changes the foil / parallel count on the same card row. */
-function adjustQty(cardId, delta, foil) {
+/**
+ * kind picks which printing of the same card to count: '' regular, 'holo' holofoil,
+ * 'foil' (or true) reverse holo for Pokémon, foil / parallel for other sets.
+ */
+function adjustQty(cardId, delta, kind) {
   return locked_(function () {
-    var T = new Table_('Cards'), c = T.find(cardId), k = foil ? 'qty_foil' : 'qty';
+    var T = new Table_('Cards'), c = T.find(cardId), k = kind === 'holo' ? 'qty_holo' : kind ? 'qty_foil' : 'qty';
     if (!c) throw new Error('Card not found');
     c[k] = Math.max(0, num_(c[k]) + num_(delta));
     if (c[k] > 0 && !str_(c.date_acquired)) c.date_acquired = today_();
@@ -203,7 +207,8 @@ function uploadPhoto(cardId, dataUrl, thumb) {
 
 /**
  * Adds pulled cards to inventory. Each item is {card_id} or {name, number, rarity, variant, checklist, notes},
- * plus foil:true for a foil / reverse holo copy. Pulled ids are stored as "id" or "id:f".
+ * plus finish:'holo' or finish:'reverse' (or foil:true) for a foil copy. Pulled ids are stored as "id", "id:h" (holo)
+ * or "id:f" (reverse holo / foil).
  * Returns the ids pulled (in order, repeats allowed) and the card rows touched.
  */
 function applyItems_(T, setId, items, ctx) {
@@ -235,16 +240,18 @@ function applyItems_(T, setId, items, ctx) {
         c.rarity = rarity || 'Base';
         c.team_or_type = str_(it.team_or_type);
         c.checklist = it.checklist === undefined ? (c.rarity === 'Base' && variant === '') : !!it.checklist;
-        c.qty = 0; c.qty_foil = 0;
+        c.qty = 0; c.qty_holo = 0; c.qty_foil = 0;
         T.rows.push(c);
       }
     }
     if (!str_(c.name) && it.name) c.name = it.name;
-    if (it.foil) c.qty_foil = num_(c.qty_foil) + 1; else c.qty = num_(c.qty) + 1;
+    var fin = it.finish === 'holo' ? 'h' : (it.finish === 'reverse' || it.foil) ? 'f' : '';
+    var qk = fin === 'h' ? 'qty_holo' : fin === 'f' ? 'qty_foil' : 'qty';
+    c[qk] = num_(c[qk]) + 1;
     if (!str_(c.date_acquired) && ctx.date) c.date_acquired = ctx.date;
     if (!str_(c.source) && ctx.label) c.source = ctx.label;
     if (it.notes && !str_(c.notes)) c.notes = it.notes;
-    ids.push(c.card_id + (it.foil ? ':f' : ''));
+    ids.push(c.card_id + (fin ? ':' + fin : ''));
     touched[c.card_id] = c;
   });
   return { ids: ids, cards: Object.keys(touched).map(function (k) { return touched[k]; }) };
@@ -257,7 +264,7 @@ function describe_(c) {
 function contents_(T, ids) {
   return ids.map(function (id) {
     var p = String(id).split(':'), c = T.find(p[0]);
-    return c ? describe_(c) + (p[1] === 'f' ? ' (foil)' : '') : '';
+    return c ? describe_(c) + (p[1] === 'h' ? ' (holo)' : p[1] === 'f' ? (tcgdexId_(c) ? ' (reverse holo)' : ' (foil)') : '') : '';
   }).filter(String).join('; ');
 }
 
@@ -291,7 +298,7 @@ function deletePack(packId) {
     if (!p) return {};
     var T = new Table_('Cards');
     str_(p.card_ids).split(',').forEach(function (id) {
-      var p = id.split(':'), c = p[0] && T.find(p[0]), k = p[1] === 'f' ? 'qty_foil' : 'qty';
+      var p = id.split(':'), c = p[0] && T.find(p[0]), k = p[1] === 'h' ? 'qty_holo' : p[1] === 'f' ? 'qty_foil' : 'qty';
       if (c) { c[k] = Math.max(0, num_(c[k]) - 1); touched[p[0]] = c; }
     });
     T.save();
@@ -309,15 +316,18 @@ function tcgdexId_(c) {
 }
 /** Picks the TCGplayer market price (USD) for the regular and the reverse-holo printing. */
 function tcgPrices_(json) {
-  var p = json && json.pricing && json.pricing.tcgplayer, out = { value: '', foil: '', updated: '' };
+  var p = json && json.pricing && json.pricing.tcgplayer, out = { value: '', holo: '', foil: '', updated: '' };
   if (!p) return out;
   out.updated = str_(p.updated).slice(0, 10);
   Object.keys(p).forEach(function (k) {
     var v = p[k];
     if (!v || typeof v !== 'object' || v.marketPrice == null) return;
     if (/reverse/i.test(k)) out.foil = v.marketPrice;
-    else if (out.value === '' || k === 'normal') out.value = v.marketPrice;
+    else if (/holo/i.test(k)) out.holo = v.marketPrice;
+    else out.value = v.marketPrice;
   });
+  // A card with no non-holo printing (rares, ex, secret rares): its holo price is its regular price.
+  if (out.value === '' && out.holo !== '') out.value = out.holo;
   return out;
 }
 /**
@@ -328,7 +338,7 @@ function updatePrices(setId, cardId) {
   return locked_(function () {
     var T = new Table_('Cards'), H = ss_().getSheetByName('PriceHistory');
     var todo = T.rows.filter(function (c) {
-      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || str_(c.set_id) === str_(setId)) && num_(c.qty) + num_(c.qty_foil) > 0);
+      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || str_(c.set_id) === str_(setId)) && num_(c.qty) + num_(c.qty_holo) + num_(c.qty_foil) > 0);
     });
     var changed = [], missing = 0;
     for (var i = 0; i < todo.length; i += 20) {
@@ -339,6 +349,7 @@ function updatePrices(setId, cardId) {
         var c = part[j], pr = res.getResponseCode() === 200 ? tcgPrices_(JSON.parse(res.getContentText())) : { value: '' };
         if (pr.value === '' && (pr.foil === '' || pr.foil === undefined)) { missing++; return; }
         if (pr.value !== '') c.value = pr.value;
+        if (pr.holo !== '' && pr.holo !== undefined) c.value_holo = pr.holo;
         if (pr.foil !== '') c.value_foil = pr.foil;
         c.value_currency = 'USD'; c.value_date = pr.updated || today_(); c.value_source = 'TCGplayer';
         H.appendRow([c.card_id, c.value_date, c.value, 'USD', 'TCGplayer']);
@@ -361,6 +372,7 @@ function savePrices(list) {
       var c = T.find(p.card_id);
       if (!c || str_(p.value) === '' || isNaN(Number(p.value))) return;
       c.value = Number(p.value); c.value_currency = p.currency || 'CAD';
+      if (p.value_holo !== undefined && p.value_holo !== '') c.value_holo = Number(p.value_holo);
       if (p.value_foil !== undefined && p.value_foil !== '') c.value_foil = Number(p.value_foil);
       c.value_date = p.date || today_(); c.value_source = p.source || 'Manual';
       rows.push([c.card_id, c.value_date, c.value, c.value_currency, c.value_source]);
@@ -397,10 +409,10 @@ function scanCards(setId, dataUrl) {
     '- The same name can appear at several numbers (regular and secret-rare versions). Pick the number you can actually read; if you cannot read it, choose by artwork style only when obvious, otherwise use the lowest number and set sure=false.\n' +
     '- If the same card appears more than once, return it once with count set to how many copies.\n' +
     '- Cards not on the checklist (inserts, parallels, basic energy): return number "" (or the printed insert number), the name, and "insert" set to the insert or card type printed on it, e.g. "Fan Faves", "Energy".\n' +
-    '- foil=true only when a reverse-holo or foil pattern is clearly visible across the card; otherwise false.\n' +
+    '- finish: "reverse" only when a reverse-holo pattern is clearly visible across the card body, "holo" only when just the artwork box is clearly holographic on a card that also exists non-holo, otherwise "normal".\n' +
     '- Ignore card backs, code cards, wrappers and anything that is not a card front.\n' +
     '- Never guess a card you cannot identify: return name "Unreadable card" with sure=false and a short note on where it is.\n' +
-    'Reply with ONLY a JSON array, no other text: [{"number":"32","name":"Jolteon","count":1,"foil":false,"sure":true,"insert":"","note":""}]\n\n' +
+    'Reply with ONLY a JSON array, no other text: [{"number":"32","name":"Jolteon","count":1,"finish":"normal","sure":true,"insert":"","note":""}]\n\n' +
     'Checklist (number|name|rarity|team):\n' + list;
   var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
@@ -438,7 +450,7 @@ function matchScan_(rows, found) {
     }
     var it = c ? { card_id: c.card_id } : { name: name, number: num, rarity: insert || 'Insert' };
     it.count = Math.max(1, Math.round(num_(e.count)) || 1);
-    it.foil = e.foil === true;
+    it.finish = e.finish === 'holo' ? 'holo' : (e.finish === 'reverse' || e.foil === true) ? 'reverse' : '';
     it.unsure = unsure || (!c && !insert);
     items.push(it);
   });
@@ -486,7 +498,7 @@ function slots_(setId, spec, skip) {
       if (skip && skip.indexOf(n) >= 0) continue;
       var c = blank_('Cards');
       c.card_id = id_('c'); c.set_id = setId; c.number = prefix + n;
-      c.rarity = (m[3] || 'Base').trim(); c.checklist = true; c.qty = 0; c.qty_foil = 0;
+      c.rarity = (m[3] || 'Base').trim(); c.checklist = true; c.qty = 0; c.qty_holo = 0; c.qty_foil = 0;
       rows.push(c);
     }
   });
@@ -528,7 +540,7 @@ function tcgdexRows_(setId, tcgdexId) {
     c.card_id = id_('c'); c.set_id = setId; c.name = k.name;
     c.number = /^\d+$/.test(k.localId) ? String(Number(k.localId)) : k.localId;
     c.image_url = k.image ? k.image + '/low.webp' : '';
-    c.checklist = true; c.qty = 0; c.qty_foil = 0;
+    c.checklist = true; c.qty = 0; c.qty_holo = 0; c.qty_foil = 0;
     return c;
   });
 }
@@ -580,15 +592,16 @@ function rebuildSummary() {
   var sh = ss_().getSheetByName('Summary') || ss_().insertSheet('Summary');
   sh.clear();
   var L = function (t, k) { var c = colLetter_(t, k); return t + '!' + c + '2:' + c; };
-  var v = L('Cards', 'value'), vf = L('Cards', 'value_foil');
-  var valueCad = 'IFERROR((' + L('Cards', 'qty') + '*' + v + '+' + L('Cards', 'qty_foil') + '*IF(' + vf + '="",' + v + ',' + vf + '))*IF(' + L('Cards', 'value_currency') +
+  var v = L('Cards', 'value'), vf = L('Cards', 'value_foil'), vh = L('Cards', 'value_holo');
+  var valueCad = 'IFERROR((' + L('Cards', 'qty') + '*' + v + '+' + L('Cards', 'qty_holo') + '*IF(' + vh + '="",' + v + ',' + vh + ')+' +
+    L('Cards', 'qty_foil') + '*IF(' + vf + '="",' + v + ',' + vf + '))*IF(' + L('Cards', 'value_currency') +
     '="USD",N(INDEX(FILTER(Settings!B2:B,Settings!A2:A="usd_cad"),1)),1),0)';
   var rows = [
     ['Cardzio summary', '', '', '', '', ''],
     ['Collection value (CAD)', '=SUM(ARRAYFORMULA(' + valueCad + '))', '', '', '', ''],
     ['Spent on sealed product (CAD)', '=SUM(' + L('Purchases', 'total_cad') + ')', '', '', '', ''],
     ['Spent on singles (CAD)', '=SUM(' + L('Cards', 'price_paid_cad') + ')', '', '', '', ''],
-    ['Cards owned (all copies)', '=SUM(' + L('Cards', 'qty') + ')+SUM(' + L('Cards', 'qty_foil') + ')', '', '', '', ''],
+    ['Cards owned (all copies)', '=SUM(' + L('Cards', 'qty') + ')+SUM(' + L('Cards', 'qty_holo') + ')+SUM(' + L('Cards', 'qty_foil') + ')', '', '', '', ''],
     ['Packs opened', '=COUNTA(' + L('Packs', 'pack_id') + ')', '', '', '', ''],
     ['', '', '', '', '', ''],
     ['Set', 'Checklist size', 'Owned', 'Complete', 'Packs opened', 'Value (CAD)']
@@ -597,7 +610,7 @@ function rebuildSummary() {
     var r = rows.length + 1, id = '"' + s.set_id + '"';
     rows.push([
       s.name, num_(s.total_cards),
-      '=COUNTIFS(' + L('Cards', 'set_id') + ',' + id + ',' + L('Cards', 'checklist') + ',TRUE,' + L('Cards', 'qty') + ',">0")+COUNTIFS(' + L('Cards', 'set_id') + ',' + id + ',' + L('Cards', 'checklist') + ',TRUE,' + L('Cards', 'qty') + ',"<1",' + L('Cards', 'qty_foil') + ',">0")',
+      '=SUMPRODUCT((' + L('Cards', 'set_id') + '=' + id + ')*(' + L('Cards', 'checklist') + '=TRUE)*((' + L('Cards', 'qty') + '+' + L('Cards', 'qty_holo') + '+' + L('Cards', 'qty_foil') + ')>0))',
       '=IF(B' + r + '>0,C' + r + '/B' + r + ',"")',
       '=COUNTIF(' + L('Packs', 'set_id') + ',' + id + ')',
       '=SUM(ARRAYFORMULA(IF(' + L('Cards', 'set_id') + '=' + id + ',' + valueCad + ',0)))'

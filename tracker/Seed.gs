@@ -9,7 +9,7 @@
 var SEED_SETS = [
   { set_id: 'delta-reign', name: 'Pokémon — Mega Evolution: Delta Reign', game: 'Pokémon',
     release_date: '2026-11-06', total_cards: 141, pack_price_cad: 8.98,
-    notes: 'Base #1-103, secret rares #104-141. Commons, uncommons and rares also come in reverse holo: tick Foil on the same card.' },
+    notes: 'Base #1-103, secret rares #104-141. Many cards also come in holo and reverse holo: tick H or R on the same card.' },
   { set_id: '30th-celebration', name: 'Pokémon — 30th Celebration', game: 'Pokémon',
     release_date: '2026-09-16', total_cards: 161, pack_price_cad: '',
     notes: 'Base #1-128 (30 Pikachu at #23-52, one per pack), secret rares #129-158, plus the three RGB Mew cards. 6 cards per pack.' },
@@ -199,18 +199,20 @@ function refreshChecklists() {
         var row = byNum[e.number];
         if (!row) {
           row = blank_('Cards');
-          row.card_id = id_('c'); row.set_id = setId; row.number = e.number; row.qty = 0; row.qty_foil = 0;
+          row.card_id = id_('c'); row.set_id = setId; row.number = e.number; row.qty = 0; row.qty_holo = 0; row.qty_foil = 0;
           C.rows.push(row); byNum[e.number] = row;
         }
         row.name = e.name; row.rarity = e.rarity; row.checklist = true;
         if (e.team) row.team_or_type = e.team;
         if (e.image && !str_(row.image_url)) row.image_url = e.image;
+        if (str_(row.qty_holo) === '') row.qty_holo = 0;
         if (str_(row.qty_foil) === '') row.qty_foil = 0;
       });
       inSet().filter(function (r) { return str_(r.number) === '' && truthy_(r.checklist); }).forEach(function (u) {
         var slot = inSet().filter(function (r) { return str_(r.number) !== '' && lc_(r.name) === lc_(u.name); })[0];
         if (!slot) return;
         slot.qty = num_(slot.qty) + num_(u.qty);
+        slot.qty_holo = num_(slot.qty_holo) + num_(u.qty_holo);
         slot.qty_foil = num_(slot.qty_foil) + num_(u.qty_foil);
         COPY.forEach(function (k) { if (!str_(slot[k])) slot[k] = u[k]; });
         remap[u.card_id] = slot.card_id;

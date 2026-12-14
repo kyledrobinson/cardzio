@@ -17,11 +17,11 @@ var __local = {
   uploadPhoto: function (cardId, full, thumb) { return Promise.resolve(saveCard({ card_id: cardId, image_url: thumb || full })); },
   updatePrices: function (setId, cardId) {
     var todo = new Table_('Cards').rows.filter(function (c) {
-      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || String(c.set_id) === String(setId)) && num_(c.qty) + num_(c.qty_foil) > 0);
+      return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || String(c.set_id) === String(setId)) && num_(c.qty) + num_(c.qty_holo) + num_(c.qty_foil) > 0);
     });
     return Promise.all(todo.map(function (c) {
       return fetch('https://api.tcgdex.net/v2/en/cards/' + tcgdexId_(c)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-        .then(function (j) { var p = tcgPrices_(j); return p.value === '' ? null : { card_id: c.card_id, value: p.value, value_foil: p.foil, currency: 'USD', source: 'TCGplayer', date: p.updated }; });
+        .then(function (j) { var p = tcgPrices_(j); return p.value === '' ? null : { card_id: c.card_id, value: p.value, value_holo: p.holo, value_foil: p.foil, currency: 'USD', source: 'TCGplayer', date: p.updated }; });
     })).then(function (list) {
       var good = list.filter(Boolean), r = savePrices(good);
       return { cards: r.cards, priced: r.saved, missing: todo.length - good.length, asked: todo.length };

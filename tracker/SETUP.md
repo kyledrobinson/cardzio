@@ -73,7 +73,7 @@ Mark a damaged card as Condition: Raw (flawed) and it is flagged to skip. Existi
 | Tab | One row per | Notes |
 |---|---|---|
 | Sets | set | `total_cards` drives completion % |
-| Cards | card (or empty checklist slot) | `qty` = regular copies, `qty_foil` = foil / reverse holo / parallel copies of the same card. `checklist` FALSE = insert, energy: tracked but outside completion. `image_url` = card picture |
+| Cards | card (or empty checklist slot) | `qty` = regular copies, `qty_holo` = holo copies, `qty_foil` = reverse holo copies (foil / parallel for non-Pokémon sets), all on the same card row. `value`, `value_holo` and `value_foil` price each one. `checklist` FALSE = insert, energy: tracked but outside completion. `image_url` = card picture |
 | Packs | pack opened | `card_ids` links to Cards; `contents` is the readable version |
 | Purchases | sealed product bought | packs opened is counted from the Packs tab |
 | PriceHistory | value change | written whenever a card's value changes in the app |
