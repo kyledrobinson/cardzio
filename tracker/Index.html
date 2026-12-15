@@ -268,15 +268,15 @@ function render() {
 function vDash() {
   var owned = S.cards.filter(function (c) { return copies(c) > 0; });
   var value = owned.reduce(function (a, c) { return a + worth(c); }, 0);
-  var spent = S.purchases.reduce(function (a, p) { return a + num(has(p.total_cad) ? p.total_cad : p.price_cad); }, 0) +
-    S.cards.reduce(function (a, c) { return a + num(c.price_paid_cad); }, 0);
+  var spent = spentOn(false) + S.cards.reduce(function (a, c) { return a + num(c.price_paid_cad); }, 0), gifts = spentOn(true);
   var needRate = !rate() && owned.some(function (c) { return has(c.value) && String(c.value_currency).toUpperCase() === 'USD'; });
   var top = showcase(S.cards, 14);
-  var unopened = S.purchases.filter(function (p) { return num(p.packs_total) > opened(p.purchase_id); });
+  var unopened = S.purchases.filter(function (p) { return !yes(p.gift) && num(p.packs_total) > opened(p.purchase_id); });
   var h = '';
   if (needRate) h += '<div class="note">Some values are in USD and no exchange rate is set, so they are left out of CAD totals. <a href="#" data-act="settings">Set the USD to CAD rate</a>.</div>';
   h += '<div class="tiles">' + stat(money(value), 'Collection value (CAD)') + stat(money(spent), 'Total spent') +
     stat(owned.reduce(function (a, c) { return a + copies(c); }, 0), 'Cards owned') + stat(S.packs.length, 'Packs opened') + '</div>';
+  if (gifts) h += '<p class="sub" style="margin:8px 4px 0">Plus ' + money(gifts) + ' on gifts, kept out of the total. <a href="#" data-act="gobuys">See purchases</a></p>';
   if (top.length) h += '<h2>Showcase</h2><div class="strip big">' + top.map(function (c) {
     return '<div class="it" data-act="edit" data-id="' + esc(c.card_id) + '"><div class="art' + '' + '">' + art(c, true) + '</div><div class="cap">' + label(c) + '</div><div class="sub">' + (valCell(c) || esc(c.rarity)) + '</div></div>';
   }).join('') + '</div>';
@@ -376,11 +376,16 @@ function vPacks() {
   return h;
 }
 
+/* Purchase spending. Gifts are tracked but kept out of collection spending. */
+function paid(p) { return num(has(p.total_cad) ? p.total_cad : p.price_cad); }
+function spentOn(gift) { return S.purchases.reduce(function (a, p) { return a + (yes(p.gift) === gift ? paid(p) : 0); }, 0); }
+
 function vBuys() {
   var h = '<div class="actions" style="margin:0 0 12px"><button class="btn pri wide" data-act="newbuy">+ Add a purchase</button></div>';
+  h += '<div class="tiles" style="margin-bottom:12px">' + stat(money(spentOn(false)), 'For my collection') + stat(money(spentOn(true)), 'Gifts, kept separate') + '</div>';
   h += S.purchases.length ? '<div class="list">' + S.purchases.slice().reverse().map(function (p) {
     var o = opened(p.purchase_id), t = num(p.packs_total), tot = num(has(p.total_cad) ? p.total_cad : p.price_cad);
-    return '<div class="entry" data-act="buy" data-id="' + esc(p.purchase_id) + '"><div class="top"><span>' + esc(p.product) + '</span><span>' + money(tot) + '</span></div>' +
+    return '<div class="entry" data-act="buy" data-id="' + esc(p.purchase_id) + '"><div class="top"><span>' + esc(p.product) + (yes(p.gift) ? '<span class="tag">Gift</span>' : '') + '</span><span>' + money(tot) + '</span></div>' +
       '<p>' + esc(p.store) + (p.date ? ' · ' + esc(p.date) : '') + (p.status ? ' · ' + esc(p.status) : '') + '</p>' +
       (t ? '<p>' + o + ' of ' + t + ' packs opened · ' + money(tot / t) + ' per pack</p><div class="bar"><i style="width:' + Math.min(100, o / t * 100) + '%"></i></div>' : '') + '</div>';
   }).join('') + '</div>' : '<div class="empty">No purchases yet.</div>';
@@ -571,6 +576,7 @@ function editBuy(p) {
     field('packs_total', 'Packs inside', p.packs_total, 'type="number" inputmode="numeric" min="0"') + field('price_cad', 'Price (CAD)', p.price_cad, MONEY) +
     field('tax_cad', 'Tax (CAD)', p.tax_cad, MONEY) + field('shipping_cad', 'Shipping (CAD)', p.shipping_cad, MONEY) +
     field('total_cad', 'Total paid (blank = add it up)', p.total_cad, MONEY) + field('status', 'Status', p.status) +
+    '<label class="chk full"><input type="checkbox" name="gift"' + (yes(p.gift) ? ' checked' : '') + '>Bought as a gift (kept out of my spending and packs to open)</label>' +
     '<label class="full">Notes<textarea name="notes">' + esc(p.notes) + '</textarea></label></div>' +
     '<div class="actions">' + (p.purchase_id ? '<button class="btn danger" data-act="delbuy">Delete</button>' : '') + '<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="savebuy">Save</button></div>');
 }
@@ -603,7 +609,7 @@ function newPack() {
 }
 function pkSetChanged() {
   var s = setOf(PK.set_id), n = S.packs.filter(function (p) { return p.set_id === PK.set_id; }).length + 1;
-  var buys = S.purchases.filter(function (b) { return b.set_id === PK.set_id || !b.set_id; });
+  var buys = S.purchases.filter(function (b) { return !yes(b.gift) && (b.set_id === PK.set_id || !b.set_id); });
   var open1 = buys.filter(function (b) { return num(b.packs_total) > opened(b.purchase_id); })[0];
   $('#pk-buy').innerHTML = '<option value="">(none)</option>' + buys.map(function (b) {
     return '<option value="' + esc(b.purchase_id) + '"' + (open1 === b ? ' selected' : '') + '>' + esc(b.product) + ' (' + opened(b.purchase_id) + '/' + num(b.packs_total) + ' opened)</option>';
@@ -749,6 +755,7 @@ document.addEventListener('click', function (e) {
     case 'price1': d = formData().card_id; close(); call('updatePrices', '', d).then(priced); break;
     case 'priceset': toast('Fetching prices…'); call('updatePrices', UI.set, '').then(priced); break;
     case 'delcard': d = formData().card_id; if (confirm('Delete this card row from the Sheet?')) { call('deleteCard', d).then(patch); close(); } break;
+    case 'gobuys': UI.view = 'buys'; window.scrollTo(0, 0); render(); break;
     case 'newbuy': editBuy({}); break;
     case 'buy': editBuy(S.purchases.filter(function (p) { return p.purchase_id === id; })[0]); break;
     case 'savebuy': call('savePurchase', numify(formData(), ['packs_total', 'price_cad', 'tax_cad', 'shipping_cad', 'total_cad'])).then(patch); close(); break;

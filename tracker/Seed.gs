@@ -35,8 +35,8 @@ var SEED_PURCHASES = [
   {
     purchase_id: 'buy-walmart-delta-gift', date: '', store: 'Walmart Canada (in-store)',
     product: 'Delta Reign booster packs x3 (Christmas gift)', set_id: 'delta-reign', packs_total: '',
-    price_cad: 26.94, tax_cad: '', shipping_cad: '', total_cad: 26.94, status: 'Gift, staying sealed',
-    notes: 'The other 3 of the 14 Walmart packs at $8.98 each. Given away unopened, so they are not counted as packs to open.'
+    price_cad: 26.94, tax_cad: '', shipping_cad: '', total_cad: 26.94, status: 'Staying sealed', gift: true,
+    notes: 'The other 3 of the 14 Walmart packs at $8.98 each. A gift: kept out of collection spending and out of packs to open.'
   },
   {
     purchase_id: 'buy-walmart-ud', date: '2026-11-26', store: 'Walmart Canada',

@@ -14,7 +14,7 @@ var TABLES = {
   Packs: ['pack_id', 'date', 'set_id', 'purchase_id', 'label', 'cost_cad', 'contents', 'card_ids',
     'best_pull', 'singles_value_cad', 'notes'],
   Purchases: ['purchase_id', 'date', 'store', 'product', 'set_id', 'packs_total', 'price_cad', 'tax_cad',
-    'shipping_cad', 'total_cad', 'status', 'notes'],
+    'shipping_cad', 'total_cad', 'status', 'gift', 'notes'],
   PriceHistory: ['card_id', 'date', 'value', 'currency', 'source'],
   Settings: ['key', 'value']
 };
@@ -599,7 +599,8 @@ function rebuildSummary() {
   var rows = [
     ['Cardzio summary', '', '', '', '', ''],
     ['Collection value (CAD)', '=SUM(ARRAYFORMULA(' + valueCad + '))', '', '', '', ''],
-    ['Spent on sealed product (CAD)', '=SUM(' + L('Purchases', 'total_cad') + ')', '', '', '', ''],
+    ['Spent on sealed product (CAD)', '=SUMPRODUCT((' + L('Purchases', 'gift') + '<>TRUE)*' + L('Purchases', 'total_cad') + ')', '', '', '', ''],
+    ['Spent on gifts, kept separate (CAD)', '=SUMPRODUCT((' + L('Purchases', 'gift') + '=TRUE)*' + L('Purchases', 'total_cad') + ')', '', '', '', ''],
     ['Spent on singles (CAD)', '=SUM(' + L('Cards', 'price_paid_cad') + ')', '', '', '', ''],
     ['Cards owned (all copies)', '=SUM(' + L('Cards', 'qty') + ')+SUM(' + L('Cards', 'qty_holo') + ')+SUM(' + L('Cards', 'qty_foil') + ')', '', '', '', ''],
     ['Packs opened', '=COUNTA(' + L('Packs', 'pack_id') + ')', '', '', '', ''],
@@ -618,8 +619,8 @@ function rebuildSummary() {
   });
   sh.getRange(1, 1, rows.length, 6).setValues(rows);
   sh.getRange(1, 1, 1, 6).setFontWeight('bold');
-  sh.getRange(8, 1, 1, 6).setFontWeight('bold');
-  sh.getRange(9, 4, Math.max(1, rows.length - 8), 1).setNumberFormat('0%');
-  sh.getRange(2, 2, 3, 1).setNumberFormat('$#,##0.00');
-  sh.getRange(9, 6, Math.max(1, rows.length - 8), 1).setNumberFormat('$#,##0.00');
+  sh.getRange(9, 1, 1, 6).setFontWeight('bold');
+  sh.getRange(10, 4, Math.max(1, rows.length - 9), 1).setNumberFormat('0%');
+  sh.getRange(2, 2, 4, 1).setNumberFormat('$#,##0.00');
+  sh.getRange(10, 6, Math.max(1, rows.length - 9), 1).setNumberFormat('$#,##0.00');
 }
