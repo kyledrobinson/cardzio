@@ -353,16 +353,19 @@ function tcgdexId_(c) {
 }
 /** Picks the TCGplayer market price (USD) for the regular and the reverse-holo printing. */
 function tcgPrices_(json) {
-  var p = json && json.pricing && json.pricing.tcgplayer, out = { value: '', holo: '', foil: '', updated: '' };
+  var p = json && json.pricing && json.pricing.tcgplayer, out = { value: '', holo: '', foil: '', updated: '', low: '', pid: '' };
+  var base = null;
   if (!p) return out;
   out.updated = str_(p.updated).slice(0, 10);
   Object.keys(p).forEach(function (k) {
     var v = p[k];
     if (!v || typeof v !== 'object' || v.marketPrice == null) return;
     if (/reverse/i.test(k)) out.foil = v.marketPrice;
-    else if (/holo/i.test(k)) out.holo = v.marketPrice;
-    else out.value = v.marketPrice;
+    else if (/holo/i.test(k)) { out.holo = v.marketPrice; if (!base) base = v; }
+    else { out.value = v.marketPrice; base = v; }
   });
+  // Lowest current listing and the TCGplayer product, for the standard printing (used by the deal hunt).
+  if (base) { out.low = base.lowPrice == null ? '' : base.lowPrice; out.pid = base.productId || ''; }
   // A card with no non-holo printing (rares, ex, secret rares): its holo price is its regular price.
   if (out.value === '' && out.holo !== '') out.value = out.holo;
   return out;
@@ -395,6 +398,35 @@ function updatePrices(setId, cardId) {
     }
     T.save();
     return { cards: changed, priced: changed.length, missing: missing, asked: todo.length };
+  });
+}
+
+/**
+ * Deal hunt: prices every card still missing from a set's plain set (TCGplayer market price and lowest current
+ * listing, through TCGdex). Saves the market value on each card and returns the listing data for the Hunt screen.
+ * Nothing is bought or reserved; the app only shows where the gaps and the low listings are.
+ */
+function huntSet(setId) {
+  return locked_(function () {
+    var T = new Table_('Cards'), hunt = [], changed = [];
+    var todo = T.rows.filter(function (c) {
+      return tcgdexId_(c) && str_(c.set_id) === str_(setId) && truthy_(c.checklist) && num_(c.qty) + num_(c.qty_holo) === 0;
+    });
+    for (var i = 0; i < todo.length; i += 20) {
+      var part = todo.slice(i, i + 20);
+      UrlFetchApp.fetchAll(part.map(function (c) {
+        return { url: 'https://api.tcgdex.net/v2/en/cards/' + tcgdexId_(c), muteHttpExceptions: true };
+      })).forEach(function (res, j) {
+        var c = part[j], pr = res.getResponseCode() === 200 ? tcgPrices_(JSON.parse(res.getContentText())) : { value: '' };
+        if (pr.value === '') { hunt.push({ card_id: c.card_id }); return; }
+        c.value = pr.value; if (pr.holo !== '') c.value_holo = pr.holo; if (pr.foil !== '') c.value_foil = pr.foil;
+        c.value_currency = 'USD'; c.value_date = pr.updated || today_(); c.value_source = 'TCGplayer';
+        changed.push(c);
+        hunt.push({ card_id: c.card_id, market: pr.value, low: pr.low, pid: pr.pid, rev: pr.foil });
+      });
+    }
+    T.save();
+    return { cards: changed, hunt: hunt, asked: todo.length, when: today_() };
   });
 }
 

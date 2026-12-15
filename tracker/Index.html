@@ -441,11 +441,12 @@ function vBuys() {
 }
 
 function vMore() {
-  var h = '<div class="chips">' + [['price', 'Price check'], ['dupes', 'Duplicates'], ['wants', 'Want list'], ['grade', 'Grade?']].map(function (f) {
+  var h = '<div class="chips">' + [['hunt', 'Hunt'], ['price', 'Price check'], ['dupes', 'Duplicates'], ['wants', 'Want list'], ['grade', 'Grade?']].map(function (f) {
     return '<button class="chip' + (UI.list === f[0] ? ' on' : '') + '" data-act="list" data-id="' + f[0] + '">' + f[1] + '</button>';
   }).join('') + '</div>';
   var cs, ord = function (a, b) { return a.set_id.localeCompare(b.set_id) || byNumber(a, b); };
-  if (UI.list === 'price') h += vPrice();
+  if (UI.list === 'hunt') h += vHunt();
+  else if (UI.list === 'price') h += vPrice();
   else if (UI.list === 'grade') h += vGrade();
   else if (UI.list === 'dupes') {
     cs = S.cards.filter(function (c) { return copies(c) > 1 && c.rarity !== 'Energy'; }).sort(ord);
@@ -457,6 +458,56 @@ function vMore() {
     }).join('') + '</div>' : '<div class="empty">Nothing on the want list. Open any card and tick "On my want list".</div>';
   }
   h += '<div class="actions"><button class="btn wide" data-act="settings">Settings and new sets</button></div>';
+  return h;
+}
+
+/*
+ * Hunt: what is missing, what it costs to finish, and which missing cards are listed well under market right now.
+ * It points at listings; it never buys anything.
+ */
+var HUNT = {};
+function usd(n) { return 'US' + money(n); }
+function linkBtn(href, text) { return '<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);min-height:40px;padding:0 12px;font-size:14px" target="_blank" rel="noopener" href="' + esc(href) + '">' + text + ' ↗</a>'; }
+function huntRow(c, hr) {
+  var under = hr && hr.market > 0 && has(hr.low) ? Math.round((hr.market - hr.low) / hr.market * 100) : 0;
+  var price = hr && hr.market !== undefined ? 'Market ' + usd(hr.market) + (has(hr.low) ? ' · lowest listing ' + usd(hr.low) + (under >= 5 ? ' (' + under + '% under)' : '') : '') : has(c.value) ? lastPrice(c) : 'No price found';
+  return '<div class="row" style="flex-wrap:wrap" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info" data-act="edit"><div class="nm">' + label(c) + '</div>' +
+    '<div class="sub">' + sub(c) + '</div><div class="sub" style="color:var(--ink)">' + esc(price) + '</div></div>' +
+    '<div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px">' + (hr && hr.pid ? linkBtn('https://www.tcgplayer.com/product/' + hr.pid, 'TCGplayer') : '') +
+    linkBtn(ebayActive(c), 'eBay listings') + linkBtn(ebaySold(c), 'eBay sold') +
+    '<button class="btn' + (yes(c.want) ? ' pri' : '') + '" style="min-height:40px;padding:0 12px;font-size:14px" data-act="huntwant" aria-pressed="' + (yes(c.want) ? 'true' : 'false') + '">' + (yes(c.want) ? '✓ On want list' : 'Add to want list') + '</button></div></div>';
+}
+function vHunt() {
+  if (!UI.hset || !S.sets.some(function (s) { return s.set_id === UI.hset; })) UI.hset = UI.set || (S.sets[0] && S.sets[0].set_id);
+  var s = setOf(UI.hset), all = cardsIn(UI.hset), res = HUNT[UI.hset];
+  var missing = all.filter(function (c) { return yes(c.checklist) && num(c.qty) + num(c.qty_holo) === 0; }).sort(byNumber);
+  var live = all.some(function (c) { return /tcgdex/.test(c.image_url || ''); });
+  var h = '<div class="tools"><select id="h-set">' + S.sets.map(function (x) { return '<option value="' + esc(x.set_id) + '"' + (x.set_id === UI.hset ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
+  if (!missing.length) return h + '<div class="empty">Nothing missing from this set.</div>';
+  if (!live) {
+    var rookies = missing.filter(function (c) { return rank(c) < 50; }), rest = missing.length - rookies.length;
+    h += '<div class="note">There is no free price feed for this set, so the hunt here is a shopping list: ' + missing.length + ' cards missing. Each rookie below links to current eBay listings (lowest price first) and to recent sold prices, so you can judge fair value before buying. Save what you find in Price check.</div>';
+    h += '<h2>Missing rookies and key cards (' + rookies.length + ')</h2>' + (rookies.length ? '<div class="list">' + rookies.map(function (c) { return huntRow(c, null); }).join('') + '</div>' : '<div class="empty">None missing.</div>');
+    if (rest) h += '<p class="sub" style="text-align:center">Plus ' + rest + ' missing base cards. See Binder > Missing.</p>';
+    return h;
+  }
+  if (!res) return h + '<div class="card"><b>' + missing.length + ' cards missing from the plain set.</b><p class="sub">Scan the market to price every one of them, see what finishing the set would cost, and find the missing cards that are listed well under their market price right now.</p><div class="actions"><button class="btn pri wide" data-act="huntscan">Scan the market</button></div></div>';
+  var by = {}; res.hunt.forEach(function (x) { by[x.card_id] = x; });
+  var rows = missing.map(function (c) { return { c: c, h: by[c.card_id] }; }).filter(function (r) { return r.h && r.h.market !== undefined; });
+  var unpriced = missing.length - rows.length;
+  var atMarket = rows.reduce(function (a, r) { return a + num(r.h.market); }, 0), atLow = rows.reduce(function (a, r) { return a + num(has(r.h.low) ? Math.min(r.h.low, r.h.market) : r.h.market); }, 0);
+  var cadNote = rate() ? ' (about ' + money(atMarket * rate()) + ' CAD)' : '';
+  h += '<div class="card" style="margin-bottom:10px"><b>' + missing.length + ' cards to finish the plain set</b>' +
+    '<div class="tiles" style="margin-top:10px"><div class="stat"><b>' + usd(atMarket) + '</b><small>at market price' + cadNote + '</small></div><div class="stat"><b>' + usd(atLow) + '</b><small>at today\'s lowest listings</small></div></div>' +
+    '<p class="sub" style="margin:10px 0 0">TCGplayer prices via TCGdex, scanned ' + esc(res.when) + '. ' + (unpriced ? unpriced + ' missing card' + (unpriced === 1 ? ' has' : 's have') + ' no price listed. ' : '') + 'Shipping, tax and exchange are not included.</p>' +
+    '<div class="actions"><button class="btn" data-act="huntscan">Scan again</button></div></div>';
+  var deals = rows.filter(function (r) { return has(r.h.low) && r.h.market >= 2 && r.h.low <= r.h.market * 0.8; }).sort(function (a, b) { return (b.h.market - b.h.low) - (a.h.market - a.h.low); });
+  h += '<h2>Listed well under market (' + deals.length + ')</h2>' + (deals.length ? '<p class="sub" style="margin:0 4px 8px">A low listing is a lead, not a verdict: it can be a damaged card, a different printing, or carry high shipping. Check before buying.</p><div class="list">' + deals.slice(0, 15).map(function (r) { return huntRow(r.c, r.h); }).join('') + '</div>' : '<div class="empty">No missing card worth US$2 or more is listed 20% or more under market right now.</div>');
+  var cheap = rows.slice().sort(function (a, b) { return a.h.market - b.h.market; });
+  h += '<h2>Cheapest to tick off</h2><div class="list">' + cheap.slice(0, UI.hall ? 999 : 12).map(function (r) { return huntRow(r.c, r.h); }).join('') + '</div>';
+  if (cheap.length > 12 && !UI.hall) h += '<div class="actions"><button class="btn wide" data-act="huntall">Show all ' + cheap.length + '</button></div>';
+  var big = rows.slice().sort(function (a, b) { return b.h.market - a.h.market; }).slice(0, 5);
+  h += '<h2>The expensive ones</h2><div class="list">' + big.map(function (r) { return huntRow(r.c, r.h); }).join('') + '</div>';
   return h;
 }
 
@@ -612,6 +663,7 @@ function ebayQuery(c) {
   if (m) return [plain ? base : m[1], c.name, has(c.number) ? '#' + c.number : '', plain ? '' : c.rarity, c.variant].filter(String).join(' ');
   return [base, c.name, has(c.number) ? String(c.number) : '', plain ? '' : c.rarity, c.variant].filter(String).join(' ');
 }
+function ebayActive(c) { return 'https://www.ebay.ca/sch/i.html?_nkw=' + encodeURIComponent(ebayQuery(c)) + '&LH_BIN=1&_sop=15'; }
 function ebaySold(c) { return 'https://www.ebay.ca/sch/i.html?_nkw=' + encodeURIComponent(ebayQuery(c)) + '&LH_Sold=1&LH_Complete=1&_sop=13'; }
 function priced(r) {
   patch(r);
@@ -838,6 +890,11 @@ document.addEventListener('click', function (e) {
       d = numify(formData(), ['qty', 'qty_holo', 'qty_foil', 'price_paid_cad', 'value', 'value_holo', 'value_foil', 'value_graded', 'value_grade9', 'target_price_cad']);
       if (d.value === '' && d.value_foil === '' && d.value_graded === '') d.value_currency = '';
       call('saveCard', d).then(patch); close(); break;
+    case 'huntscan': toast('Scanning the market for your missing cards…'); d = UI.hset;
+      call('huntSet', d).then(function (r) { HUNT[d] = { hunt: r.hunt, when: r.when }; patch(r); toast('Priced ' + r.cards.length + ' of ' + r.asked + ' missing cards.'); }); break;
+    case 'huntall': UI.hall = true; render(); break;
+    case 'huntwant': c = cardById(id); d = HUNT[UI.hset] && HUNT[UI.hset].hunt.filter(function (x) { return x.card_id === id; })[0];
+      call('saveCard', { card_id: id, want: !yes(c.want), target_price_cad: !yes(c.want) && d && d.market !== undefined && rate() ? Math.round(d.market * rate() * 100) / 100 : c.target_price_cad }).then(patch); break;
     case 'pq': UI.pq = id; render(); break;
     case 'phits': UI.phits = !UI.phits; render(); break;
     case 'qcur': UI.qcur = UI.qcur === 'CAD' ? 'USD' : 'CAD'; render(); break;
@@ -893,6 +950,7 @@ document.addEventListener('change', function (e) {
   if (t.id === 'f-set') { UI.set = t.value; UI.rarity = ''; if (['holo', 'reverse', 'variant', 'foil'].indexOf(UI.filt) >= 0) UI.filt = 'all'; render(); }
   if (t.dataset && t.dataset.act === 'pkvar') { var it = PK.items[Number(t.closest('[data-id]').dataset.id)]; it.variant = t.value === 'Base' ? '' : t.value; pkItems(); }
   if (t.id === 'f-rarity') { UI.rarity = t.value; render(); }
+  if (t.id === 'h-set') { UI.hset = t.value; UI.hall = false; render(); }
   if (t.id === 'f-sort') { UI.sort = t.value; render(); }
   if (PK && t.name === 'set_id') { PK.set_id = t.value; pkSetChanged(); }
   if (t.id === 'pk-buy') pkCost();

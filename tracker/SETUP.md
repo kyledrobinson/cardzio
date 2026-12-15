@@ -73,6 +73,16 @@ Without a key, "Paste a list" does the same job from text: one card per line, li
 - **Hockey and other sports:** eBay sold button plus manual entry. A paid price API (SportsCardsPro / PriceCharting)
   could automate this later.
 
+## Hunt
+
+Lists > Hunt works on the cards missing from a set.
+- **Pokémon sets:** "Scan the market" prices every missing card (TCGplayer market price and lowest current listing,
+  through TCGdex), shows what finishing the set costs, and lists missing cards whose lowest listing is 20% or more
+  under market. Each card links to TCGplayer, current eBay listings and eBay sold prices, and can go on the want list.
+- **Hockey and other sports:** no free price feed, so Hunt lists the missing rookies and key cards with the same eBay
+  links. Judge fair value from the sold prices and save it in Price check.
+- Hunt never buys anything. A low listing can be a damaged card or carry high shipping: check before buying.
+
 ## The "Grade?" list
 
 Lists > Grade? compares each card's raw value with its PSA 10 (and PSA 9) value minus the grading fee.

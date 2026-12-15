@@ -15,6 +15,20 @@ function __restore() {
 var __local = {
   scanCards: function () { return Promise.reject(new Error('Photo scanning is switched off in this public demo. In the full version it reads the photo and lists the cards for review.')); },
   uploadPhoto: function (cardId, full, thumb) { return Promise.resolve(saveCard({ card_id: cardId, image_url: thumb || full })); },
+  huntSet: function (setId) {
+    var todo = new Table_('Cards').rows.filter(function (c) {
+      return tcgdexId_(c) && String(c.set_id) === String(setId) && truthy_(c.checklist) && num_(c.qty) + num_(c.qty_holo) === 0;
+    });
+    return Promise.all(todo.map(function (c) {
+      return fetch('https://api.tcgdex.net/v2/en/cards/' + tcgdexId_(c)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (j) { var p = tcgPrices_(j); return p.value === '' ? { card_id: c.card_id } : { card_id: c.card_id, market: p.value, low: p.low, pid: p.pid, rev: p.foil, holo: p.holo, updated: p.updated }; });
+    })).then(function (hunt) {
+      var r = savePrices(hunt.filter(function (h) { return h.market !== undefined; }).map(function (h) {
+        return { card_id: h.card_id, value: h.market, value_holo: h.holo, value_foil: h.rev, currency: 'USD', source: 'TCGplayer', date: h.updated };
+      }));
+      return { cards: r.cards, hunt: hunt, asked: todo.length, when: new Date().toISOString().slice(0, 10) };
+    });
+  },
   updatePrices: function (setId, cardId) {
     var todo = new Table_('Cards').rows.filter(function (c) {
       return tcgdexId_(c) && (cardId ? c.card_id === cardId : (setId === '*' || String(c.set_id) === String(setId)) && num_(c.qty) + num_(c.qty_holo) + num_(c.qty_foil) > 0);
