@@ -7,7 +7,7 @@
  */
 
 var TABLES = {
-  Sets: ['set_id', 'name', 'game', 'release_date', 'total_cards', 'pack_price_cad', 'notes'],
+  Sets: ['set_id', 'name', 'game', 'release_date', 'total_cards', 'pack_price_cad', 'variants', 'notes'],
   Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'printings', 'qty', 'qty_holo', 'qty_foil',
     'condition', 'grade', 'price_paid_cad', 'value', 'value_holo', 'value_foil', 'value_graded', 'value_grade9', 'value_currency', 'value_date', 'value_source', 'date_acquired',
     'source', 'want', 'target_price_cad', 'photo_url', 'image_url', 'notes'],
@@ -215,6 +215,8 @@ function applyItems_(T, setId, items, ctx) {
   var ids = [], touched = {};
   items.forEach(function (it) {
     var c = it.card_id ? T.find(it.card_id) : null;
+    // A named parallel of a known card (hockey "Red", "Outburst Silver"): its own row, so it has its own count and price.
+    if (c && str_(it.variant).trim() && lc_(c.variant) !== lc_(it.variant)) c = variantRow_(T, c, str_(it.variant).trim());
     if (!c) {
       var num = str_(it.number).trim(), name = str_(it.name).trim(), variant = str_(it.variant).trim();
       var rarity = str_(it.rarity).trim();
@@ -288,6 +290,41 @@ function savePack(pack) {
     P.save();
     out.packs = [p];
     return out;
+  });
+}
+
+/** Finds or creates the row for a named variant (parallel) of a card. One row per card + variant. */
+function variantRow_(T, base, variant) {
+  var v = T.rows.filter(function (r) {
+    return str_(r.set_id) === str_(base.set_id) && str_(r.number) === str_(base.number) && lc_(r.name) === lc_(base.name) &&
+      str_(r.rarity) === str_(base.rarity) && lc_(r.variant) === lc_(variant);
+  })[0];
+  if (!v) {
+    v = blank_('Cards');
+    ['set_id', 'number', 'name', 'team_or_type', 'rarity', 'image_url'].forEach(function (k) { v[k] = base[k]; });
+    v.card_id = id_('c'); v.variant = variant; v.checklist = false; v.qty = 0; v.qty_holo = 0; v.qty_foil = 0;
+    T.rows.push(v);
+  }
+  return v;
+}
+
+/**
+ * Adds copies of a named variant of a card. With fromUnspecified, the copies are moved out of the card's old
+ * "foil / parallel, not specified" count instead of being added on top.
+ */
+function addVariant(cardId, variant, qty, fromUnspecified) {
+  return locked_(function () {
+    var T = new Table_('Cards'), base = T.find(cardId), n = Math.max(1, Math.round(num_(qty)) || 1);
+    variant = str_(variant).trim();
+    if (!base) throw new Error('Card not found');
+    if (!variant) throw new Error('Name the variant, for example Red or Outburst Silver.');
+    var v = variantRow_(T, base, variant);
+    v.qty = num_(v.qty) + n;
+    if (!str_(v.date_acquired)) v.date_acquired = str_(base.date_acquired) || today_();
+    if (!str_(v.source)) v.source = base.source;
+    if (fromUnspecified) base.qty_foil = Math.max(0, num_(base.qty_foil) - n);
+    T.save();
+    return { cards: [base, v] };
   });
 }
 
@@ -605,13 +642,13 @@ function rebuildSummary() {
     ['Cards owned (all copies)', '=SUM(' + L('Cards', 'qty') + ')+SUM(' + L('Cards', 'qty_holo') + ')+SUM(' + L('Cards', 'qty_foil') + ')', '', '', '', ''],
     ['Packs opened', '=COUNTA(' + L('Packs', 'pack_id') + ')', '', '', '', ''],
     ['', '', '', '', '', ''],
-    ['Set', 'Checklist size', 'Owned', 'Complete', 'Packs opened', 'Value (CAD)']
+    ['Set', 'Checklist size', 'Owned (plain set)', 'Complete', 'Packs opened', 'Value (CAD)']
   ];
   new Table_('Sets').rows.forEach(function (s) {
     var r = rows.length + 1, id = '"' + s.set_id + '"';
     rows.push([
       s.name, num_(s.total_cards),
-      '=SUMPRODUCT((' + L('Cards', 'set_id') + '=' + id + ')*(' + L('Cards', 'checklist') + '=TRUE)*((' + L('Cards', 'qty') + '+' + L('Cards', 'qty_holo') + '+' + L('Cards', 'qty_foil') + ')>0))',
+      '=SUMPRODUCT((' + L('Cards', 'set_id') + '=' + id + ')*(' + L('Cards', 'checklist') + '=TRUE)*((' + L('Cards', 'qty') + '+' + L('Cards', 'qty_holo') + ')>0))',
       '=IF(B' + r + '>0,C' + r + '/B' + r + ',"")',
       '=COUNTIF(' + L('Packs', 'set_id') + ',' + id + ')',
       '=SUM(ARRAYFORMULA(IF(' + L('Cards', 'set_id') + '=' + id + ',' + valueCad + ',0)))'

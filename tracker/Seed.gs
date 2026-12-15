@@ -9,7 +9,7 @@
 var SEED_SETS = [
   { set_id: 'delta-reign', name: 'Pokémon — Mega Evolution: Delta Reign', game: 'Pokémon',
     release_date: '2026-11-06', total_cards: 141, pack_price_cad: 8.98,
-    notes: 'Base #1-103, secret rares #104-141. Commons and uncommons come regular or reverse holo (tick R). Rares are holo as standard, with a reverse holo version too. ex cards and secret rares have one printing.' },
+    notes: 'Base #1-103, secret rares #104-141. Reverse holo: foil everywhere except the artwork.' },
   { set_id: '30th-celebration', name: 'Pokémon — 30th Celebration', game: 'Pokémon',
     release_date: '2026-09-16', total_cards: 161, pack_price_cad: '',
     notes: 'Base #1-128 (30 Pikachu at #23-52, one per pack), secret rares #129-158, plus the three RGB Mew cards. 6 cards per pack.' },
@@ -17,12 +17,12 @@ var SEED_SETS = [
     release_date: '2026-09-16', total_cards: 30, pack_price_cad: '',
     notes: '30 reprints. Listed 1-30 here; the printed cards carry their original set numbers. No card images available yet.' },
   { set_id: 'ud-2026-27-s1', name: 'Hockey — 2026-27 Upper Deck Series 1', game: 'Hockey',
-    release_date: '2026-10-07', total_cards: 250, pack_price_cad: 5.57,
+    release_date: '2026-10-07', total_cards: 250, pack_price_cad: 5.57, variants: 'Outburst Silver, Clear Cut',
     notes: 'Base #1-198, checklists #199-200, Young Guns #201-249, YG checklist #250. Matthew Schaefer is base #109, not a Young Guns. Inserts are tracked outside the 250.' },
   { set_id: 'ud-rdt', name: 'Hockey — 1994-95 Rookie Die-Cut (UD S1 bonus)', game: 'Hockey',
     release_date: '', total_cards: 10, pack_price_cad: '',
-    notes: 'Bonus set RDT-1 to RDT-10. Red parallels are tracked as variants outside the 10.',
-    slots: 'RDT-|1-10:Rookie Die-Cut', named: { 'RDT-1': 'Anton Frondell' } }
+    notes: 'Bonus set RDT-1 to RDT-10. The Red parallel is tracked as its own variant, outside the 10.',
+    slots: 'RDT-|1-10:Rookie Die-Cut', named: { 'RDT-1': 'Anton Frondell' }, variants: 'Red' }
 ];
 
 var SEED_PURCHASES = [
@@ -122,7 +122,7 @@ var SEED_PACKS = [
     'Thatcher Demko #174', 'Troy Terry #3', 'Martin Fehervary #186', 'Adam Klapka #21', 'Steven Lorentz #162',
     'Sean Monahan|Sizzle Reel', 'Oliver Kapanen #89', 'Adam Gaudette #141'] },
   { set: 'ud-rdt', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-26', label: 'UD Series 1 bonus die-cut pack', best: 'Anton Frondell RDT-1 Red parallel', items: [
-    'Anton Frondell #RDT-1|Rookie Die-Cut|Red parallel|Nail press on the top edge. Not a PSA 10 candidate.',
+    'Anton Frondell #RDT-1|Rookie Die-Cut|Red|Nail press on the top edge. Not a PSA 10 candidate.',
     'Cole Hutson #RDT-10', 'Carter Yakemchuk #RDT-3'] },
   { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-27', label: 'UD Series 1 pack 2', best: 'Carter Yakemchuk #249 Young Guns', items: [
     'Neal Pionk #198', 'Urho Vaakanainen #115', 'Tyler Toffoli #140', 'Jimmy Snuggerud #150',
@@ -182,7 +182,7 @@ var SEED_VALUES = [
   { set: 'delta-reign', number: '110', value: 2.46, currency: 'USD' },
   { set: 'delta-reign', number: '116', value: 4.50, currency: 'USD' },
   // Kyle's eBay.ca sold-listing check, 2026-11-30.
-  { set: 'ud-rdt', number: 'RDT-1', variant: 'Red parallel', value: 4, currency: 'CAD', date: '2026-11-30' }
+  { set: 'ud-rdt', number: 'RDT-1', variant: 'Red', value: 4, currency: 'CAD', date: '2026-11-30' }
 ];
 
 function parseItem_(s) {
@@ -249,6 +249,9 @@ function refreshChecklists() {
     var lists = checklists_(), C = new Table_('Cards'), P = new Table_('Packs'), S = new Table_('Sets'), remap = {};
     var COPY = ['date_acquired', 'source', 'notes', 'value', 'value_currency', 'value_date', 'price_paid_cad',
       'photo_url', 'condition', 'grade'];
+    // Variant lists for the built-in sets, and the die-cut parallel's short name.
+    SEED_SETS.forEach(function (d) { var s0 = S.find(d.set_id); if (s0 && d.variants && !str_(s0.variants)) s0.variants = d.variants; });
+    C.rows.forEach(function (r) { if (r.set_id === 'ud-rdt' && str_(r.variant) === 'Red parallel') r.variant = 'Red'; });
     // Earlier versions loaded Legendary Trench (Right) as a second #98. It is #99.
     C.rows.forEach(function (r) {
       if (r.set_id === 'delta-reign' && str_(r.number) === '98' && /\(Right\)/.test(str_(r.name))) r.number = '99';

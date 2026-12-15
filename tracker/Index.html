@@ -48,16 +48,35 @@ h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)
 .ph small{font-size:clamp(8px,2.2vw,11px);opacity:.75;line-height:1.1}
 .fan .ph *,.strip:not(.big) .ph *,.row .ph *{display:none}
 
-.gridc{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.gridc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile .art{cursor:pointer}
 .tile:not(.own) .art img,.tile:not(.own) .ph{filter:grayscale(1) brightness(.55)}
 .tile:not(.own) .cap{color:var(--mute)}
 .tile.own{border-color:rgba(242,184,59,.6);box-shadow:0 0 0 1px rgba(242,184,59,.25),0 6px 16px rgba(0,0,0,.35)}
-.cnt{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.78);border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800}
-.cnt.f{top:auto;bottom:4px;color:#9fe8ff}
+.bdg{position:absolute;top:4px;right:4px;display:flex;flex-direction:column;gap:3px;align-items:flex-end;pointer-events:none}
+.cnt{background:rgba(0,0,0,.8);border-radius:99px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.cnt.f{color:#9fe8ff}
 .cap{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 .no{color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}
+.finc{display:flex;flex-direction:column;gap:5px}
+.finr{display:flex;align-items:center;gap:4px}
+.finl{flex:1;min-width:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
+.finl.zero{color:var(--mute);font-weight:600}
+.finr.flag .finl{color:var(--acc)}
+.finn{width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.stp{width:36px;height:36px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:18px;line-height:1;padding:0}
+.stp:disabled{opacity:.3;cursor:default}
+.row .finc{width:166px;flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 12px;border:0;border-right:1px solid var(--line);background:var(--panel2);color:var(--mute);font-weight:500;font-size:14px}
+.seg button:last-child{border-right:0}
+.seg button.sel{background:var(--acc);color:var(--acc-ink);font-weight:800}
+.pkfin{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:2px 0 6px}
+.pkst.new{background:rgba(79,192,141,.18);color:var(--good);font-weight:800}
+.finnote{flex:1 1 100%;margin:0}
+.vpick{display:flex;align-items:center;gap:8px;font-size:13px}.vpick select{width:auto;margin:0;min-height:40px;padding:6px 10px}
+.strip .art .tb{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.82);color:#9fe8ff;font-size:8px;font-weight:800;text-align:center;padding:2px 0;letter-spacing:.02em}
 .tbtn{display:flex;gap:4px}
 .tbtn button{flex:1;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:18px;line-height:1;padding:0}
 .fo{font-size:15px!important;color:var(--mute)}
@@ -210,8 +229,11 @@ function cardById(id) { return S.cards.filter(function (c) { return c.card_id ==
 function progress(s) {
   var cs = cardsIn(s.set_id).filter(function (c) { return yes(c.checklist); });
   var total = num(s.total_cards) || cs.length;
-  var owned = cs.filter(function (c) { return copies(c) > 0; }).length;
-  return { owned: owned, total: total, pct: total ? Math.min(100, Math.round(owned / total * 100)) : 0 };
+  // Plain set: owned in the standard printing (regular, or holo for a rare). A reverse holo counts toward the foil set only.
+  var owned = cs.filter(function (c) { return num(c.qty) + num(c.qty_holo) > 0; }).length;
+  var rcs = cs.filter(function (c) { return c.printings && fin(c).poke && fin(c).r; });
+  return { owned: owned, total: total, pct: total ? Math.min(100, Math.round(owned / total * 100)) : 0,
+    rev: rcs.filter(function (c) { return num(c.qty_foil) > 0; }).length, revTotal: rcs.length };
 }
 function setValue(id) { return cardsIn(id).reduce(function (a, c) { return a + worth(c); }, 0); }
 function opened(buyId) { return S.packs.filter(function (p) { return p.purchase_id === buyId; }).length; }
@@ -240,13 +262,12 @@ function art(c, big) {
     (src ? '<img loading="lazy" alt="" src="' + esc(src) + '" onerror="this.remove()">' : '');
 }
 function label(c) {
-  return (has(c.number) ? '<span class="no">#' + esc(c.number) + '</span>' : '') + (c.name ? esc(c.name) : '<i class="sub">unnamed</i>');
+  return (has(c.number) ? '<span class="no">#' + esc(c.number) + '</span>' : '') + (c.name ? esc(c.name) : '<i class="sub">unnamed</i>') + (c.variant ? '<span class="tag">' + esc(c.variant) + '</span>' : '');
 }
 function sub(c, withSet) {
   var bits = [];
   if (withSet) bits.push(shortName(setOf(c.set_id)));
   if (c.rarity) bits.push(c.rarity + (fin(c).holoBase ? ' (holo)' : ''));
-  if (c.variant) bits.push(c.variant);
   if (c.team_or_type) bits.push(c.team_or_type);
   if (c.grade) bits.push('Graded ' + c.grade);
   return esc(bits.join(' · '));
@@ -287,7 +308,7 @@ function vDash() {
     if (cover.length < 3) cover = cover.concat(cs.filter(function (c) { return cover.indexOf(c) < 0; }).sort(byNumber).slice(0, 3 - cover.length));
     h += '<button class="setrow" data-act="openset" data-id="' + esc(s.set_id) + '"><div class="fan">' + cover.map(function (c) { return '<div class="art">' + art(c) + '</div>'; }).join('') + '</div>' +
       '<div class="body"><div class="top"><b>' + esc(shortName(s)) + '</b><span>' + p.pct + '%</span></div>' +
-      '<div class="sub">' + p.owned + ' of ' + p.total + ' · ' + n + ' pack' + (n === 1 ? '' : 's') + ' · ' + money(setValue(s.set_id)) + '</div>' +
+      '<div class="sub">' + p.owned + ' of ' + p.total + (p.revTotal ? ' · ' + p.rev + ' reverse' : '') + ' · ' + n + ' pack' + (n === 1 ? '' : 's') + ' · ' + money(setValue(s.set_id)) + '</div>' +
       '<div class="bar"><i style="width:' + p.pct + '%"></i></div></div></button>';
   });
   if (unopened.length) h += '<h2>Still sealed</h2><div class="list">' + unopened.map(function (p) {
@@ -307,12 +328,13 @@ function vSets() {
   var s = setOf(UI.set), p = progress(s), all = cardsIn(UI.set);
   var rarities = all.map(function (c) { return c.rarity; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; });
   var h = '<div class="tools"><select id="f-set">' + S.sets.map(function (x) { return '<option value="' + esc(x.set_id) + '"' + (x.set_id === UI.set ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
-  h += '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>' + p.owned + ' of ' + p.total + '</b><span>' + p.pct + '% complete</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div>' +
+  h += '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b>' + (p.revTotal ? 'Plain set: ' : '') + p.owned + ' of ' + p.total + '</b><span>' + p.pct + '% complete</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div>' +
+    (p.revTotal ? '<div class="sub" style="display:flex;justify-content:space-between;margin-top:10px"><span>Reverse holo set: ' + p.rev + ' of ' + p.revTotal + '</span><span>' + Math.round(p.rev / p.revTotal * 100) + '%</span></div><div class="bar" style="height:5px;margin-top:4px"><i style="width:' + (p.rev / p.revTotal * 100) + '%;background:linear-gradient(90deg,#6a5cff,#35c9ff)"></i></div>' : '') + unspecNote(all) +
     (s.notes ? '<p class="sub" style="margin:10px 0 0">' + esc(s.notes) + '</p>' : '') + '</div>';
   h += '<div class="tools"><input id="f-q" type="search" placeholder="Search name, number or team" value="' + esc(UI.q) + '">' +
     '<select id="f-rarity"><option value="">All rarities</option>' + rarities.map(function (r) { return '<option' + (r === UI.rarity ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select>' +
     '<select id="f-sort"><option value="num"' + (UI.sort === 'num' ? ' selected' : '') + '>By number</option><option value="val"' + (UI.sort === 'val' ? ' selected' : '') + '>By value</option></select></div>';
-  h += '<div class="chips">' + [['all', 'All'], ['owned', 'Owned'], ['missing', 'Missing'], ['foil', '✦ Holo / foil'], ['dupes', 'Duplicates'], ['extras', 'Inserts + extras']].map(function (f) {
+  h += '<div class="chips">' + [['all', 'All'], ['owned', 'Owned'], ['missing', 'Missing']].concat(s.game === 'Pokémon' ? [['holo', 'Holo'], ['reverse', 'Reverse holo']] : [['variant', 'Parallels']], [['dupes', 'Duplicates'], ['extras', 'Inserts + extras']]).map(function (f) {
     return '<button class="chip' + (UI.filt === f[0] ? ' on' : '') + '" data-act="filt" data-id="' + f[0] + '">' + f[1] + '</button>';
   }).join('') + '<button class="chip" data-act="mode">' + (UI.mode === 'grid' ? '☰ List' : '▦ Cards') + '</button></div>';
   h += '<div id="rows">' + setRows() + '</div>';
@@ -322,10 +344,12 @@ function vSets() {
 function setRows() {
   var q = UI.q.trim().toLowerCase().replace(/^#/, '');
   var cs = cardsIn(UI.set).filter(function (c) {
-    var n = copies(c);
+    var n = copies(c), k = fin(c);
     if (UI.filt === 'owned' && !n) return false;
     if (UI.filt === 'missing' && (n || !yes(c.checklist))) return false;
-    if (UI.filt === 'foil' && !shiny(c)) return false;
+    if (UI.filt === 'holo' && !(num(c.qty_holo) || (k.holoBase && num(c.qty)))) return false;
+    if (UI.filt === 'reverse' && !(k.poke && num(c.qty_foil))) return false;
+    if (UI.filt === 'variant' && !(n && (c.variant || num(c.qty_foil)))) return false;
     if (UI.filt === 'dupes' && n < 2) return false;
     if (UI.filt === 'extras' && yes(c.checklist)) return false;
     if (UI.rarity && c.rarity !== UI.rarity) return false;
@@ -335,28 +359,52 @@ function setRows() {
   cs.sort(UI.sort === 'val' ? function (a, b) { return (cad(b) || 0) - (cad(a) || 0) || byNumber(a, b); } : byNumber);
   if (!cs.length) return '<div class="empty">Nothing matches.</div>';
   if (UI.mode === 'grid') return '<div class="gridc">' + cs.map(function (c) {
-    var n = num(c.qty), hq = num(c.qty_holo), f = num(c.qty_foil), pk = isPoke(c), hb = fin(c).holoBase;
-    if (hb) { hq += n; }
-    return '<div class="tile' + (n + hq + f ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art" data-act="edit">' + art(c) +
-      (!hb && (n > 1 || (n && (hq || f))) ? '<span class="cnt">×' + n + '</span>' : '') +
-      (hq || f ? '<span class="cnt f">' + (hq ? 'H' + (hq > 1 ? hq : '') : '') + (hq && f ? ' ' : '') + (f ? (pk ? 'R' : '✦') + (f > 1 ? f : '') : '') + '</span>' : '') + '</div>' +
-      '<div class="cap">' + label(c) + '</div><div class="tbtn"><button data-act="dec" aria-label="Remove one regular">−</button><button data-act="inc" aria-label="Add one regular">+</button>' + finBtns(c, '') + '</div></div>';
+    return '<div class="tile' + (copies(c) ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art" data-act="edit">' + art(c) + badges(c) + '</div>' +
+      '<div class="cap">' + label(c) + '</div>' + finCtl(c, true) + '</div>';
   }).join('') + '</div>';
   return '<div class="list">' + cs.map(function (c) {
-    var n = num(c.qty), hq = num(c.qty_holo), f = num(c.qty_foil);
-    return '<div class="row' + (n + hq + f ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div>' +
-      '<button class="step" data-act="dec" aria-label="Remove one">−</button><span class="q' + (n ? '' : ' zero') + '">' + n + '</span><button class="step" data-act="inc" aria-label="Add one">+</button>' +
-      finBtns(c, 'step ') +
-      '<div class="info" data-act="edit"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + '</div></div><div class="val">' + valCell(c) + '</div></div>';
+    return '<div class="row' + (copies(c) ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div>' +
+      '<div class="info" data-act="edit"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + '</div>' + (valCell(c) ? '<div class="sub">' + valCell(c) + '</div>' : '') + '</div>' + finCtl(c, true) + '</div>';
   }).join('') + '</div>';
 }
 
-/* Finish buttons on a card: Pokémon get H (holo) and R (reverse holo); other sets get one ✦ (foil / parallel). */
-function finBtns(c, cls) {
-  var hq = num(c.qty_holo), f = num(c.qty_foil), k = fin(c);
-  var b = function (kind, on, text, lab) { return '<button class="' + cls + 'fo ' + (kind === 'holo' ? 'h' : 'r') + (on ? ' on' : '') + '" data-act="fin" data-k="' + kind + '" title="' + lab + '" aria-label="' + lab + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + text + '</button>'; };
-  if (!k.poke) return b('foil', f, '✦', 'Foil or parallel copy');
-  return (k.h ? b('holo', hq, 'H', 'Holo copy') : '') + (k.r ? b('foil', f, 'R', 'Reverse holo copy') : '');
+/*
+ * The finishes (or variant) a card is counted in, one entry per stepper row.
+ * k: '' the standard printing, 'holo', 'foil' (reverse holo; for non-Pokémon the old unspecified foil/parallel count).
+ */
+function finishes(c) {
+  var k = fin(c), out = [];
+  if (!k.poke) {
+    out.push({ k: '', label: c.variant ? c.variant : (yes(c.checklist) ? 'Base' : 'Copies'), badge: '×', n: num(c.qty) });
+    if (num(c.qty_foil)) out.push({ k: 'foil', label: 'Parallel, not named', short: 'Parallel?', badge: 'Parallel ×', n: num(c.qty_foil), flag: true });
+    return out;
+  }
+  var one = !k.h && !k.r;
+  out.push({ k: '', label: k.holoBase ? 'Holo' : one ? 'Copies' : 'Regular', badge: k.holoBase ? 'Holo ×' : '×', n: num(c.qty), named: k.holoBase });
+  if (k.h) out.push({ k: 'holo', label: 'Holo', badge: 'Holo ×', n: num(c.qty_holo), named: true });
+  if (k.r) out.push({ k: 'foil', label: 'Reverse holo', short: 'Reverse', badge: 'Reverse ×', n: num(c.qty_foil), named: true });
+  return out;
+}
+function badges(c) {
+  var fs = finishes(c).filter(function (f) { return f.n; }), mixed = fs.length > 1;
+  return '<span class="bdg">' + fs.map(function (f) {
+    return f.named || f.flag || f.n > 1 || mixed ? '<span class="cnt' + (f.named || f.flag ? ' f' : '') + '">' + f.badge + f.n + '</span>' : '';
+  }).join('') + '</span>';
+}
+/* Labelled − n + stepper for each finish. Words, never single letters; minus is disabled at zero. */
+function finCtl(c, compact) {
+  var name = c.name || 'this card';
+  return '<div class="finc">' + finishes(c).map(function (f) {
+    var what = (f.label === 'Copies' ? '' : f.label.toLowerCase() + ' ') + 'copy of ' + name;
+    return '<div class="finr' + (f.flag ? ' flag' : '') + '"><span class="finl' + (f.n ? '' : ' zero') + '">' + esc(compact && f.short ? f.short : f.label) + '</span>' +
+      '<button class="stp" data-act="fq" data-k="' + f.k + '" data-d="-1"' + (f.n ? '' : ' disabled') + ' aria-label="Remove one ' + esc(what) + '">−</button>' +
+      '<span class="finn" aria-live="polite">' + f.n + '</span>' +
+      '<button class="stp" data-act="fq" data-k="' + f.k + '" data-d="1" aria-label="Add one ' + esc(what) + '">+</button></div>';
+  }).join('') + '</div>';
+}
+function setVariants(setId) {
+  var have = cardsIn(setId).map(function (c) { return c.variant; });
+  return String(setOf(setId).variants || '').split(',').map(function (s) { return s.trim(); }).concat(have).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
 }
 
 function vPacks() {
@@ -367,7 +415,7 @@ function vPacks() {
   }).join('') + '</div>';
   var ps = S.packs.slice().reverse();
   h += ps.length ? '<div class="list">' + ps.map(function (p) {
-    var cards = String(p.card_ids || '').split(',').filter(String).map(function (id) { var q = id.split(':'), c = cardById(q[0]); return c ? '<div class="art" title="' + esc(c.name) + (q[1] === 'h' ? ' (holo)' : q[1] === 'f' ? ' (reverse holo / foil)' : '') + '">' + art(c) + '</div>' : ''; }).join('');
+    var cards = String(p.card_ids || '').split(',').filter(String).map(function (id) { var q = id.split(':'), c = cardById(q[0]); return c ? '<div class="art" title="' + esc(c.name) + (q[1] === 'h' ? ' (holo)' : q[1] === 'f' ? ' (reverse holo / foil)' : '') + (c.variant ? ' (' + esc(c.variant) + ')' : '') + '">' + art(c) + (q[1] === 'h' ? '<span class="tb">Holo</span>' : q[1] === 'f' ? '<span class="tb">' + (isPoke(c) ? 'Reverse' : 'Parallel') + '</span>' : c.variant ? '<span class="tb">' + esc(c.variant) + '</span>' : '') + '</div>' : ''; }).join('');
     return '<div class="entry" data-act="pack" data-id="' + esc(p.pack_id) + '"><div class="top"><span>' + esc(p.label || 'Pack') + '</span><span class="sub">' + esc(p.date || '') + '</span></div>' +
       (p.best_pull ? '<p class="best">★ ' + esc(p.best_pull) + '</p>' : '') +
       (cards ? '<div class="strip">' + cards + '</div>' : '<p>' + esc(p.contents) + '</p>') +
@@ -532,26 +580,27 @@ function editCard(c) {
   open('<input type="hidden" name="card_id" value="' + esc(c.card_id || '') + '"><input type="hidden" name="set_id" value="' + esc(c.set_id) + '">' +
     '<div class="hero"><div class="art">' + art(c, true) + '</div><div class="side">' +
     '<div><h3 style="margin:0">' + (isNew ? 'Add a card' : label(c)) + '</h3><div class="sub">' + esc(shortName(setOf(c.set_id))) + (c.rarity ? ' · ' + esc(c.rarity) : '') + '</div></div>' +
-    counter('qty', fin(c).holoBase ? 'Holo copies (the standard printing)' : fin(c).poke && !fin(c).h && !fin(c).r ? 'Copies (one foil printing)' : 'Regular copies', c.qty) +
-    (fin(c).poke ? (fin(c).h ? counter('qty_holo', 'Holo copies', c.qty_holo) : '') + (fin(c).r ? counter('qty_foil', 'Reverse holo copies', c.qty_foil) : '') : counter('qty_foil', '✦ Foil / parallel copies', c.qty_foil)) +
+    counter('qty', fin(c).holoBase ? 'Holo copies (the standard printing)' : fin(c).poke && !fin(c).h && !fin(c).r ? 'Copies (one foil printing)' : !fin(c).poke ? (c.variant ? c.variant + ' copies' : yes(c.checklist) ? 'Base copies' : 'Copies') : 'Regular copies', c.qty) +
+    (fin(c).poke ? (fin(c).h ? counter('qty_holo', 'Holo copies', c.qty_holo) : '') + (fin(c).r ? counter('qty_foil', 'Reverse holo copies', c.qty_foil) : '') : (num(c.qty_foil) ? counter('qty_foil', 'Parallel copies, variant not named', c.qty_foil) : '<input type="hidden" name="qty_foil" value="0">')) +
     (isNew ? '' : '<div class="sub">' + (c.photo_url ? '<a href="' + esc(c.photo_url) + '" target="_blank">My photo</a> · ' : '') + '<label style="display:inline;color:var(--acc);cursor:pointer">' + (c.photo_url ? 'Replace photo' : 'Use my own photo') + '<input id="photo" type="file" accept="image/*" hidden></label></div>') +
     '</div></div><div class="grid">' +
     field('number', 'Card number', c.number) + field('name', 'Card name', c.name) +
     field('team_or_type', 'Team, or Pokémon type', c.team_or_type) + field('rarity', 'Rarity or insert', c.rarity, 'list="dl-rar"') +
-    field('variant', 'Named parallel (e.g. Red /25)', c.variant) + sel('value_currency', 'Value currency', ['CAD', 'USD'], c.value_currency || 'CAD') +
-    field('value', fin(c).holoBase ? 'Market value, holo' : 'Market value, regular', c.value, MONEY) +
-    (fin(c).poke ? (fin(c).h ? field('value_holo', 'Market value, holo', c.value_holo, MONEY) : '') + (fin(c).r ? field('value_foil', 'Market value, reverse holo', c.value_foil, MONEY) : '') + ((fin(c).h ? 1 : 0) + (fin(c).r ? 1 : 0) === 1 ? '' : '<span></span>') : field('value_foil', 'Market value, foil', c.value_foil, MONEY)) +
+    field('variant', fin(c).poke ? 'Named parallel (optional)' : 'Variant (blank = base card)', c.variant, 'list="dl-var"') + sel('value_currency', 'Value currency', ['CAD', 'USD'], c.value_currency || 'CAD') +
+    field('value', fin(c).holoBase ? 'Market value, holo' : fin(c).poke && (fin(c).h || fin(c).r) ? 'Market value, regular' : 'Market value', c.value, MONEY) +
+    (fin(c).poke ? (fin(c).h ? field('value_holo', 'Market value, holo', c.value_holo, MONEY) : '') + (fin(c).r ? field('value_foil', 'Market value, reverse holo', c.value_foil, MONEY) : '') + ((fin(c).h ? 1 : 0) + (fin(c).r ? 1 : 0) === 1 ? '' : '<span></span>') : num(c.qty_foil) ? field('value_foil', 'Market value, unnamed parallel', c.value_foil, MONEY) : '<span></span>') +
     field('value_graded', 'Value if graded PSA 10', c.value_graded, MONEY) + field('value_grade9', 'Value if graded PSA 9', c.value_grade9, MONEY) +
     sel('condition', 'Condition', ['', 'Raw', 'Raw (flawed)', 'Graded'], c.condition) + field('grade', 'Grade (e.g. PSA 9)', c.grade) +
     field('price_paid_cad', 'Price paid (CAD)', c.price_paid_cad, MONEY) + field('date_acquired', 'Date pulled or bought', c.date_acquired, 'type="date"') +
     field('source', 'Source (pack, store, seller)', c.source, '', 'full') +
+    (isNew || fin(c).poke ? '' : variantBox(c)) +
     '<label class="chk"><input type="checkbox" name="want"' + (yes(c.want) ? ' checked' : '') + '>On my want list</label>' + field('target_price_cad', 'Target price (CAD)', c.target_price_cad, MONEY) +
     '<label class="chk full"><input type="checkbox" name="checklist"' + (isNew || yes(c.checklist) ? ' checked' : '') + '>Counts toward set completion</label>' +
     '<label class="full">Notes<textarea name="notes">' + esc(c.notes) + '</textarea></label>' +
     (isNew ? '' : '<div class="full actions" style="margin:0;flex-wrap:wrap">' + (/tcgdex/.test(c.image_url || '') ? '<button class="btn" data-act="price1">Get market price</button>' : '') +
       '<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" target="_blank" href="' + esc(ebaySold(c)) + '">eBay sold listings ↗</a></div>') +
     (c.value_date ? '<div class="full sub">Value as of ' + esc(c.value_date) + (c.value_source ? ' · ' + esc(c.value_source) : '') + '</div>' : '') +
-    '</div><datalist id="dl-rar">' + cardsIn(c.set_id).map(function (x) { return x.rarity; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; }).map(function (r) { return '<option value="' + esc(r) + '">'; }).join('') + '</datalist>' +
+    '</div><datalist id="dl-var">' + setVariants(c.set_id).map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist><datalist id="dl-rar">' + cardsIn(c.set_id).map(function (x) { return x.rarity; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; }).map(function (r) { return '<option value="' + esc(r) + '">'; }).join('') + '</datalist>' +
     '<div class="actions">' + (isNew ? '' : '<button class="btn danger" data-act="delcard">Delete</button>') + '<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="savecard">Save</button></div>');
 }
 
@@ -567,6 +616,21 @@ function ebaySold(c) { return 'https://www.ebay.ca/sch/i.html?_nkw=' + encodeURI
 function priced(r) {
   patch(r);
   toast(r.priced ? 'Updated ' + r.priced + ' price' + (r.priced === 1 ? '' : 's') + ' from TCGplayer.' + (r.missing ? ' ' + r.missing + ' had no price listed.' : '') : 'No market price is listed for ' + (r.asked === 1 ? 'this card' : 'these cards') + ' yet.');
+}
+
+/* Non-Pokémon cards: named variants (parallels) of the same card, each with its own count and price. */
+function variantBox(c) {
+  var sibs = cardsIn(c.set_id).filter(function (x) { return x !== c && x.number === c.number && x.name === c.name && x.rarity === c.rarity; });
+  var un = num(c.qty_foil);
+  return '<div class="full card" style="padding:12px"><div class="sub" style="margin-bottom:6px">Variants of this card</div>' +
+    (sibs.length ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">' + sibs.map(function (x) { return '<button class="chip" data-act="edit" data-id="' + esc(x.card_id) + '">' + esc(x.variant || 'Base') + ' ×' + copies(x) + (valCell(x) ? ' · ' + valCell(x) : '') + '</button>'; }).join('') + '</div>' : '') +
+    (un ? '<div class="note" style="margin-bottom:8px">' + un + ' cop' + (un === 1 ? 'y is' : 'ies are') + ' marked as a foil or parallel with no variant named, so ' + (un === 1 ? 'it is' : 'they are') + ' valued at the base price. Name the variant to price ' + (un === 1 ? 'it' : 'them') + ' properly.</div>' : '') +
+    '<div style="display:flex;gap:8px"><input id="v-name" list="dl-var" placeholder="Variant name, e.g. Red" aria-label="Variant name">' +
+    (un ? '<button class="btn" style="flex:none" data-act="tovariant">Name ' + (un === 1 ? 'it' : 'them') + '</button>' : '') + '<button class="btn" style="flex:none;white-space:nowrap" data-act="addvariant">Add a copy</button></div></div>';
+}
+function unspecNote(cards) {
+  var n = cards.reduce(function (a, c) { return a + (fin(c).poke ? 0 : num(c.qty_foil)); }, 0);
+  return n ? '<div class="note" style="margin:10px 0 0">' + n + ' cop' + (n === 1 ? 'y is' : 'ies are') + ' marked foil or parallel with no variant named, and valued at the base price. Open the card to name the variant.</div>' : '';
 }
 
 function editBuy(p) {
@@ -633,17 +697,41 @@ function pkSearch() {
   box.innerHTML = hits.map(function (c) { return '<div class="row own" data-act="pkadd" data-id="' + esc(c.card_id) + '"><div class="art">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + '</div></div><div class="val">+ add</div></div>'; }).join('') +
     '<div class="row" data-act="pknew"><div class="info"><div class="nm">Add "' + esc(raw) + '" as a new card</div><div class="sub">For inserts, energies, or anything not on the checklist</div></div></div>';
 }
+/* Finish names as shown when logging a pack. */
+function pkLabel(c, f) { return f === 'reverse' ? 'Reverse holo' : f === 'holo' ? 'Holo' : fin(c).holoBase ? 'Holo (standard)' : 'Regular'; }
+/* Is this pull new to the collection? Finish-aware, and counts earlier cards in the same draft pack. */
+function pkStatus(it, i) {
+  var c = it.card_id ? cardById(it.card_id) : null;
+  if (!c) return 'New card';
+  var f = it.finish || '', key = f === 'reverse' ? 'qty_foil' : f === 'holo' ? 'qty_holo' : 'qty', all = copies(c), same = num(c[key]);
+  if (it.variant) { var v = cardsIn(c.set_id).filter(function (x) { return x.number === c.number && x.name === c.name && String(x.variant).toLowerCase() === it.variant.toLowerCase(); })[0]; all = same = v ? copies(v) : 0; if (!all) return 'New variant'; }
+  PK.items.slice(0, i).forEach(function (p) { if (p.card_id === it.card_id && (p.variant || '') === (it.variant || '')) { all++; if ((p.finish || '') === f) same++; } });
+  return !all ? 'New card' : !same ? (f === 'reverse' ? 'New foil variant' : 'New in this finish') : 'Already owned';
+}
 function pkItems() {
+  var poke = isPoke({ set_id: PK.set_id }), vars = poke ? [] : setVariants(PK.set_id);
   $('#items').innerHTML = PK.items.length ? '<div class="list">' + PK.items.map(function (it, i) {
-    var c = it.card_id ? cardById(it.card_id) : it;
-    var pk = isPoke({ set_id: PK.set_id }), fin = it.finish || '', opts = pkOpts(it);
-    return '<div class="row own" data-id="' + i + '"><div class="art">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + (it.card_id ? '' : ' · new') + (it.unsure ? ' · <b style="color:var(--acc)">check this one</b>' : '') + '</div></div>' +
-      '<button class="step fo ' + (fin === 'holo' ? 'h' : 'r') + (fin ? ' on' : '') + '" data-act="pkfoil" aria-label="Finish: ' + (fin || 'regular') + '. Tap to change."' + (opts.length < 2 ? ' disabled style="visibility:hidden"' : '') + '>' + (fin === 'holo' ? 'H' : pk ? (fin ? 'R' : opts.indexOf('holo') >= 0 ? 'H/R' : 'R') : '✦') + '</button><button class="step" data-act="pkdel" aria-label="Remove">×</button></div>';
-  }).join('') + '</div><p class="sub">' + PK.items.length + ' card' + (PK.items.length === 1 ? '' : 's') + ' in this pack. ' + (isPoke({ set_id: PK.set_id }) ? 'Tap H/R to mark a card as holo (H) or reverse holo (R).' : 'Tap ✦ on any that are foil.') + '</p>' : '<p class="sub">No cards added yet.</p>';
+    var c = it.card_id ? cardById(it.card_id) : Object.assign({ set_id: PK.set_id }, it), f = it.finish || '', opts = pkOpts(it), st = pkStatus(it, i), pick;
+    if (!poke) {
+      pick = it.card_id ? '<label class="vpick">Variant<select data-act="pkvar">' + ['Base'].concat(vars).map(function (v) { return '<option' + ((it.variant || 'Base') === v ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select></label>' : '';
+    } else if (opts.length < 2) {
+      pick = '<span class="sub">One printing</span>';
+    } else {
+      pick = '<div class="seg" role="group" aria-label="Finish for ' + esc(c.name || 'this card') + '">' + opts.map(function (o) {
+        return '<button class="' + (o === f ? 'sel' : '') + '" data-act="pkfin" data-f="' + o + '" aria-pressed="' + (o === f ? 'true' : 'false') + '">' + (o === f ? '✓ ' : '') + pkLabel(c, o) + '</button>';
+      }).join('') + '</div>';
+    }
+    return '<div class="row own" style="flex-wrap:wrap" data-id="' + i + '"><div class="art">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div>' +
+      '<div class="sub">' + sub(c) + (it.unsure ? ' · <b style="color:var(--acc)">check this one</b>' : '') + '</div></div>' +
+      '<button class="step" data-act="pkdel" aria-label="Remove ' + esc(c.name || 'card') + ' from this pack">×</button>' +
+      '<div class="pkfin">' + pick + '<span class="tag pkst' + (st === 'Already owned' ? '' : ' new') + '">' + st + '</span>' +
+      (poke && opts.length > 1 ? '<p class="sub finnote">' + (f === 'reverse' ? 'Counts toward the reverse holo set only' : 'Counts toward the plain set') + '</p>' : '') + '</div></div>';
+  }).join('') + '</div><p class="sub">' + PK.items.length + ' card' + (PK.items.length === 1 ? '' : 's') + ' in this pack.</p>' : '<p class="sub">No cards added yet.</p>';
 }
 /* Finishes a pulled card can have, in tap order. */
 function pkOpts(it) {
   var c = it.card_id ? cardById(it.card_id) : { set_id: PK.set_id, printings: '' }, k = fin(c);
+  if (!k.poke) return [''];
   return [''].concat(k.h ? ['holo'] : [], k.r ? ['reverse'] : []);
 }
 function pkAddMany(list) {
@@ -728,6 +816,11 @@ document.addEventListener('click', function (e) {
   var act = el.dataset.act, row = el.closest('[data-id]'), id = row ? row.dataset.id : null, d, c;
   if (el.tagName === 'A') e.preventDefault();
   switch (act) {
+    case 'fq': bump(id, Number(el.dataset.d), el.dataset.k); break;
+    case 'addvariant': case 'tovariant': c = cardById(formData().card_id); d = $('#v-name').value.trim();
+      if (!d) { toast('Type the variant name first, for example Red.'); break; }
+      call('addVariant', c.card_id, d, act === 'tovariant' ? num(c.qty_foil) : 1, act === 'tovariant').then(patch); close(); break;
+    case 'pkfin': PK.items[Number(id)].finish = el.dataset.f; pkItems(); break;
     case 'inc': bump(id, 1); break;
     case 'dec': bump(id, -1); break;
     case 'fin': c = cardById(id); d = el.dataset.k === 'holo' ? 'qty_holo' : 'qty_foil';
@@ -797,7 +890,8 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('change', function (e) {
   var t = e.target;
-  if (t.id === 'f-set') { UI.set = t.value; UI.rarity = ''; render(); }
+  if (t.id === 'f-set') { UI.set = t.value; UI.rarity = ''; if (['holo', 'reverse', 'variant', 'foil'].indexOf(UI.filt) >= 0) UI.filt = 'all'; render(); }
+  if (t.dataset && t.dataset.act === 'pkvar') { var it = PK.items[Number(t.closest('[data-id]').dataset.id)]; it.variant = t.value === 'Base' ? '' : t.value; pkItems(); }
   if (t.id === 'f-rarity') { UI.rarity = t.value; render(); }
   if (t.id === 'f-sort') { UI.sort = t.value; render(); }
   if (PK && t.name === 'set_id') { PK.set_id = t.value; pkSetChanged(); }

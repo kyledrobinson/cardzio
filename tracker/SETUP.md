@@ -46,6 +46,18 @@ counted) for you to review before saving. It needs your own Anthropic API key an
 
 Without a key, "Paste a list" does the same job from text: one card per line, like `Jolteon #32`, `2x Magmar`, `#116 foil`.
 
+## Finishes and variants
+
+- **Pokémon:** each card has a labelled stepper per finish it exists in: Regular and Reverse holo for commons and
+  uncommons, Holo and Reverse holo for rares, a single Copies row for ex cards and secret rares.
+- **Two completion figures:** the plain set counts cards you own in their standard printing; the reverse holo set
+  counts reverse holos. A reverse holo does not count toward the plain set.
+- **Hockey and other sports:** a parallel is a named variant (Red, Outburst Silver) with its own row, count and
+  price. Open a card > Variants of this card > Add a copy. The `variants` column on the Sets tab lists the names
+  offered for that set; you can also type any name.
+- Copies ticked as "foil / parallel" before variants existed are shown as "Parallel, not named" and valued at the
+  base price until you name the variant.
+
 ## Market prices
 
 - **Pokémon:** open a card > Get market price, or in the Binder tap "Update prices for cards I own". This pulls the
