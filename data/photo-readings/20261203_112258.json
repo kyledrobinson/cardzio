@@ -1,0 +1,130 @@
+{
+ "photo": "20261203_112258.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "89",
+   "name": "Aarune",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "64",
+   "name": "Purrloin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "41",
+   "name": "Kilowattrel",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "44",
+   "name": "Hypno",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "4",
+   "name": "Cacnea",
+   "finish": "reverse",
+   "finish_evidence": "gold glitter sheen across text box and frame, text partly washed out",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "80",
+   "name": "Azurill",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "reverse",
+   "finish_evidence": "gold sparkle foil over whole text box and name bar, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "60",
+   "name": "Sableye",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "82",
+   "name": "Altaria",
+   "finish": "holo",
+   "finish_evidence": "bluish iridescent foil sheen along the silver border, rare star; text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Foil seen on border; art sparkle itself not obvious at this angle."
+  },
+  {
+   "pos": "r5c2",
+   "number": "17",
+   "name": "Arboliva",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Grass Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy card numbered MEE 001; right half out of frame."
+  }
+ ],
+ "ignored": [],
+ "notes": "Unsleeved cards. Basic Grass Energy at the bottom is partly out of frame."
+}

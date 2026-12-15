@@ -1,0 +1,132 @@
+{
+ "photo": "20261121_141957.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "8",
+   "name": "Shaymin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "92",
+   "name": "Emcee's Hype",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "85",
+   "name": "Tornadus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "10",
+   "name": "Wimpod",
+   "finish": "unsure",
+   "finish_evidence": "heavy silvery glare over whole card incl. art, text ghosted; number plain (not outlined) - probably normal",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "number reads 010 through glare"
+  },
+  {
+   "pos": "r3c0",
+   "number": "",
+   "name": "Basic Grass Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy number not visible. Left edge, lying sideways on a code card."
+  },
+  {
+   "pos": "r3c1",
+   "number": "5",
+   "name": "Cacturne",
+   "finish": "reverse",
+   "finish_evidence": "textured metallic green body, flavor text ghosted; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star) in reverse holo"
+  },
+  {
+   "pos": "r3c2",
+   "number": "64",
+   "name": "Purrloin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "51",
+   "name": "Onix",
+   "finish": "reverse",
+   "finish_evidence": "darker bronze metallic body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "44",
+   "name": "Hypno",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "53",
+   "name": "Groudon",
+   "finish": "holo",
+   "finish_evidence": "foil streak patches on silver side borders (rare, star symbol)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "100",
+   "name": "Mega Rayquaza Cap",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [
+  "1 code card under the Grass Energy"
+ ],
+ "notes": ""
+}

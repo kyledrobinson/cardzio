@@ -1,0 +1,130 @@
+{
+ "photo": "20261121_141139.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "89",
+   "name": "Aarune",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "64",
+   "name": "Purrloin",
+   "finish": "unsure",
+   "finish_evidence": "grainy silvery sheen over text body and flavor text washed, but number is plain (not outlined) - probably normal with glare",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "41",
+   "name": "Kilowattrel",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "white glare over art also covers name bar, so lighting not foil"
+  },
+  {
+   "pos": "r2c2",
+   "number": "44",
+   "name": "Hypno",
+   "finish": "unsure",
+   "finish_evidence": "pink-white textured washout over lower body, attack text ghosted; could be reverse foil or just glare",
+   "sure": false,
+   "insert": "",
+   "team": "",
+   "note": "Name read clearly; number strip washed out by glare, number taken from checklist"
+  },
+  {
+   "pos": "r3c0",
+   "number": "",
+   "name": "Basic Grass Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy number not visible. Left edge of photo, partly out of frame."
+  },
+  {
+   "pos": "r3c1",
+   "number": "4",
+   "name": "Cacnea",
+   "finish": "reverse",
+   "finish_evidence": "textured metallic green body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "80",
+   "name": "Azurill",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "reverse",
+   "finish_evidence": "textured bronze-metallic body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "60",
+   "name": "Sableye",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "sparkles in art are printed; plain number"
+  },
+  {
+   "pos": "r5c1",
+   "number": "82",
+   "name": "Altaria",
+   "finish": "holo",
+   "finish_evidence": "rainbow foil streak patches on left/right silver borders (rare, star symbol); plain number",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "17",
+   "name": "Arboliva",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "10 Delta Reign cards in a 5x2 grid plus one Basic Grass Energy at the left edge. Hypno number unreadable under glare."
+}

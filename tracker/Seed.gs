@@ -9,7 +9,7 @@
 var SEED_SETS = [
   { set_id: 'delta-reign', name: 'Pokémon — Mega Evolution: Delta Reign', game: 'Pokémon',
     release_date: '2026-11-06', total_cards: 141, pack_price_cad: 8.98,
-    notes: 'Base #1-103, secret rares #104-141. Many cards also come in holo and reverse holo: tick H or R on the same card.' },
+    notes: 'Base #1-103, secret rares #104-141. Commons and uncommons come regular or reverse holo (tick R). Rares are holo as standard, with a reverse holo version too. ex cards and secret rares have one printing.' },
   { set_id: '30th-celebration', name: 'Pokémon — 30th Celebration', game: 'Pokémon',
     release_date: '2026-09-16', total_cards: 161, pack_price_cad: '',
     notes: 'Base #1-128 (30 Pikachu at #23-52, one per pack), secret rares #129-158, plus the three RGB Mew cards. 6 cards per pack.' },
@@ -35,7 +35,7 @@ var SEED_PURCHASES = [
   {
     purchase_id: 'buy-walmart-ud', date: '2026-11-26', store: 'Walmart Canada',
     product: '2026-27 Upper Deck Series 1 6+1 box', set_id: 'ud-2026-27-s1', packs_total: 7,
-    price_cad: 38.98, tax_cad: '', shipping_cad: '', total_cad: 38.98, status: 'Opening',
+    price_cad: 38.98, tax_cad: '', shipping_cad: '', total_cad: 38.98, status: 'Opened',
     notes: 'Black Friday flyer price Nov 26 - Dec 2 (from $64.98). 6 regular packs + 1 bonus die-cut pack. Date is the flyer start; tax not recorded.'
   },
   {
@@ -52,67 +52,123 @@ var SEED_PURCHASES = [
   }
 ];
 
+// Pack contents and finishes below were read from Kyle's photos of each opened pack (G:\\cardzio\\images), 2026-12-15.
+// "~R" after a card marks a reverse holo copy. Dates are the photo dates.
 var SEED_PACKS = [
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 1', items: [
-    'Cacnea', 'Jolteon #32', 'Altaria #82', 'Aarune #89', 'Purrloin', 'Kilowattrel', 'Hypno', 'Azurill',
-    'Sableye', 'Arboliva', 'Grass Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 2', items: [
-    'Floragato', 'Nidorina', 'Nidorina', 'Magmar', 'Smoliv', 'Tornadus #85', 'Torkoal', 'Nidoqueen #57',
-    'Onix', 'Landorus #54', 'Psychic Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 3', items: [
-    'Magmar', 'Frillish', 'Landorus', 'Surskit', 'Kecleon #83', 'Fletchinder', 'Mega Rayquaza Cap #100',
-    'Inkay', 'Wishiwashi ex #29', "Zinnia's Trust #103", 'Water Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 4', items: [
-    'Shaymin', "Emcee's Hype #92", 'Tornadus', 'Wimpod', 'Cacturne', 'Purrloin', 'Onix', 'Hypno',
-    'Groudon #53', 'Mega Rayquaza Cap #100', 'Grass Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 5', items: [
-    'Kyogre #26', 'Miraidon #42', 'Druddigon #72', 'Custom Vest #91', 'Liepard #65', 'Drowzee #43',
-    'Electabuzz #30', 'Nidoran♀ #55', 'Inkay #68', 'Cacnea #4', 'Fighting Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 6',
-    best: 'Enamorus #110 Illustration Rare', items: [
-    'Enamorus #110', 'Virizion #9', 'Rotom #34', 'Adventure Lantern #90', 'Kecleon #83', 'Arboliva #17',
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-21', label: 'Delta Reign pack 1', items: [
+    'Aarune #89', 'Purrloin #64', 'Kilowattrel #41', 'Hypno #44', 'Grass Energy|Energy', 'Cacnea #4 ~R',
+    'Azurill #80', 'Jolteon #32 ~R', 'Sableye #60', 'Altaria #82', 'Arboliva #17'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-21', label: 'Delta Reign pack 2', items: [
+    'Floragato #13', 'Nidorina #56', 'Magmar #20', 'Smoliv #15', 'Tornadus #85 ~R', 'Torkoal #22',
+    'Nidorina #56 ~R', 'Onix #51', 'Nidoqueen #57', 'Landorus #54', 'Psychic Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-21', label: 'Delta Reign pack 3', items: [
+    'Magmar #20', 'Frillish #27', 'Landorus #54', 'Surskit #2', 'Kecleon #83 ~R', 'Fletchinder #87',
+    'Mega Rayquaza Cap #100 ~R', 'Inkay #68', 'Wishiwashi ex #29', "Zinnia's Trust #103",
+    'Water Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-21', label: 'Delta Reign pack 4', items: [
+    'Shaymin #8', "Emcee's Hype #92", 'Tornadus #85', 'Wimpod #10', 'Grass Energy|Energy', 'Cacturne #5 ~R',
+    'Purrloin #64', 'Onix #51 ~R', 'Hypno #44', 'Groudon #53', 'Mega Rayquaza Cap #100'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-24', label: 'Delta Reign pack 5', items: [
+    'Custom Vest #91', 'Liepard #65', 'Miraidon #42', 'Drowzee #43', 'Fighting Energy|Energy',
+    'Electabuzz #30 ~R', 'Nidoran♀ #55', 'Inkay #68 ~R', 'Cacnea #4', 'Kyogre #26', 'Druddigon #72'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '', label: 'Delta Reign pack 6', best: 'Enamorus #110 Illustration Rare', notes: 'Contents from your notes; this pack has no photo.', items: [
+    'Enamorus #110', 'Virizion #9', 'Rotom #34', 'Adventure Lantern #90', 'Kecleon #83', 'Arboliva #17 ~R',
     'Masquerain #3', 'Hakamo-o #74', 'Delibird #79', 'Arcanine #19', 'Fire Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 7', items: [
-    'Delibird #79', 'Cyclizar #76', 'Druddigon #72', 'Pawmi #37', 'Darkrai #63', 'Ariados #59',
-    'Swablu #81', 'Sprigatito #12', 'Cacturne #5', "Tate & Liza's Training #102"] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 8',
-    best: 'Legendary Pyroduct panorama, both halves (#94 + #95)', items: [
-    'Legendary Pyroduct (Left) #94', 'Legendary Pyroduct (Right) #95', 'Dolliv #16', 'Spinarak #58',
-    'Drowzee #43', 'Heatmor #24', 'Kommo-o #75', 'Sandshrew #49', 'Steelix #52', 'Electivire #31',
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-24', label: 'Delta Reign pack 7', items: [
+    'Delibird #79', 'Cyclizar #76', 'Druddigon #72', 'Pawmi #37', 'Darkrai #63 ~R', 'Ariados #59',
+    'Swablu #81 ~R', 'Sprigatito #12', 'Cacturne #5', "Tate & Liza's Training #102"] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-23', label: 'Delta Reign pack 8', best: 'Legendary Pyroduct panorama, both halves (#94 + #95)', items: [
+    'Legendary Pyroduct (Right) #95', 'Dolliv #16', 'Legendary Pyroduct (Left) #94', 'Spinarak #58',
+    'Drowzee #43 ~R', 'Heatmor #24', 'Kommo-o #75 ~R', 'Sandshrew #49', 'Steelix #52', 'Electivire #31',
     'Metal Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 9',
-    best: 'Legendary Trench panorama, both halves (#98 + #99)', items: [
-    'Legendary Trench (Left) #98', 'Legendary Trench (Right) #99', 'Giratina #45', 'Sprigatito #12',
-    'Growlithe #18', 'Mantine #25', 'Eevee #78', 'Electabuzz #30', 'Magmortar #21', 'Jolteon #32',
-    'Fire Energy|Energy'] },
-  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, label: 'Delta Reign pack 10',
-    best: 'Altaria #116 Illustration Rare', items: [
-    'Altaria #116', 'Kyogre #26', "Zinnia's Trust #103", 'Landorus #54', 'Hakamo-o #74', 'Magmar #20',
-    'Dolliv #16', 'Thundurus #35', 'Spinarak #58', 'Heatmor #24', 'Darkness Energy|Energy'] },
-
-  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 1',
-    notes: 'No Young Guns.', items: [
-    'Colton Parayko', 'Jack Quinn', 'Thatcher Demko', 'Troy Terry', 'Martin Fehervary', 'Adam Klapka',
-    'Steven Lorentz', 'Oliver Kapanen', 'William Eklund', 'Trevor Zegras|Fan Faves', 'Rasmus Dahlin|Ovation',
-    'Sean Monahan|Sizzle'] },
-  { set: 'ud-rdt', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 bonus die-cut pack',
-    best: 'Anton Frondell RDT-1 Red parallel', items: [
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-25', label: 'Delta Reign pack 9', best: 'Legendary Trench panorama, both halves (#98 + #99)', items: [
+    'Legendary Trench (Right) #99', 'Sprigatito #12', 'Legendary Trench (Left) #98', 'Growlithe #18',
+    'Mantine #25 ~R', 'Eevee #78', 'Giratina #45 ~R', 'Electabuzz #30', 'Fire Energy|Energy', 'Magmortar #21',
+    'Jolteon #32'] },
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-26', label: 'Delta Reign pack 10', best: 'Altaria #116 Illustration Rare', items: [
+    'Landorus #54', 'Hakamo-o #74', 'Magmar #20', 'Dolliv #16', 'Thundurus #35 ~R', 'Spinarak #58',
+    'Altaria #116', 'Heatmor #24', 'Kyogre #26', "Zinnia's Trust #103", 'Darkness Energy|Energy'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-11-27', label: 'Delta Reign pack 11', notes: 'Where this pack came from was not recorded.', items: [
+    'Aarune #89', 'Metal Energy|Energy', 'Jellicent #28', 'Kommo-o #75 ~R', 'Fletchinder #87',
+    'Steelix #52 ~R', 'Carvanha #61', 'Surskit #2', 'Shaymin #8 ~R', 'Frillish #27', 'Enamorus #48'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-12', label: 'Delta Reign pack 12', notes: 'Where this pack came from was not recorded.', items: [
+    'Kecleon #83', 'Pawmi #37', 'Sprigatito #12', 'Sandshrew #49', 'Tornadus #85', 'Jellicent #28',
+    'Miraidon #42 ~R', 'Cacturne #5 ~R', 'Landorus #54 ~R', 'Nidoqueen #57', 'Metal Energy|Energy'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-12', label: 'Delta Reign pack 13', best: 'Legendary Summit panorama, both halves (#96 + #97)', notes: 'Where this pack came from was not recorded.', items: [
+    'Metal Energy|Energy', 'Zorua #66', 'Heracross #1', 'Eevee #78', 'Pincurchin #36', 'Delibird #79',
+    'Legendary Summit (Right) #97', 'Legendary Summit (Left) #96', 'Thundurus #35 ~R', 'Nidoran♀ #55',
+    'Nidoqueen #57'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 14', best: 'Mega Golurk ex #137 Special Illustration Rare', notes: 'Where this pack came from was not recorded.', items: [
+    'Adventure Lantern #90', 'Sprigatito #12', 'Jolteon #32', 'Growlithe #18', 'Floragato #13 ~R', 'Eevee #78',
+    'Mega Golurk ex #137', 'Electabuzz #30', 'Steelix #52', 'Shaymin #8'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 15', notes: 'Where this pack came from was not recorded.', items: [
+    'Virizion #9', 'Hakamo-o #74', 'Thundurus #35', 'Nidoran♀ #55', 'Fletchinder #87 ~R', 'Pincurchin #36',
+    'Electivire #31 ~R', 'Fletchling #86', 'Arcanine #19', 'Enamorus #48', 'Darkness Energy|Energy'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 16', notes: 'Where this pack came from was not recorded.', items: [
+    'Arboliva #17', 'Cyclizar #76', 'Enamorus #48', 'Spinarak #58', 'Kilowattrel #41 ~R', 'Drowzee #43',
+    'Azurill #80 ~R', 'Cacnea #4', 'Kommo-o #75', 'Mega Rayquaza Cap #100', 'Fighting Energy|Energy'] },
+  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-14', label: 'Delta Reign pack 17', best: 'Legendary Summit panorama, both halves (#96 + #97)', notes: 'Where this pack came from was not recorded.', items: [
+    'Legendary Summit (Right) #97', 'Carvanha #61', 'Legendary Summit (Left) #96', 'Frillish #27',
+    'Heracross #1 ~R', 'Surskit #2', 'Pawmot #39 ~R', 'Fletchinder #87', 'Altaria #82', 'Druddigon #72',
+    'Grass Energy|Energy'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-26', label: 'UD Series 1 pack 1', items: [
+    'Trevor Zegras|Fan Faves', 'Colton Parayko #152', 'Rasmus Dahlin|Ovation', 'Jack Quinn #14',
+    'Thatcher Demko #174', 'Troy Terry #3', 'Martin Fehervary #186', 'Adam Klapka #21', 'Steven Lorentz #162',
+    'Sean Monahan|Sizzle Reel', 'Oliver Kapanen #89', 'Adam Gaudette #141'] },
+  { set: 'ud-rdt', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-26', label: 'UD Series 1 bonus die-cut pack', best: 'Anton Frondell RDT-1 Red parallel', items: [
     'Anton Frondell #RDT-1|Rookie Die-Cut|Red parallel|Nail press on the top edge. Not a PSA 10 candidate.',
     'Cole Hutson #RDT-10', 'Carter Yakemchuk #RDT-3'] },
-  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 2',
-    best: 'Carter Yakemchuk #249 Young Guns', items: [
-    'Carter Yakemchuk #249', 'Igor Shesterkin|UD Portraits', 'Thatcher Demko|Repping|Green foil',
-    'Neal Pionk', 'Urho Vaakanainen', 'Tyler Toffoli', 'Jimmy Snuggerud', 'Jordan Kyrou', 'Alex Ovechkin',
-    'Alexander Romanov', 'Tage Thompson', 'Jonas Brodin'] },
-  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, label: 'UD Series 1 pack 3',
-    best: 'Topias Vilen #204 Young Guns', notes: 'Only these four cards were recorded for this pack.', items: [
-    'Topias Vilen #204', 'Mathew Barzal #ST-78|Stencils|Silver', 'Travis Konecny|Vibe Check',
-    'Jack Eichel / Kyle Connor #199|||Logged as "Checklist 1-100 (Kyle Connor)"; matched to checklist card #199.'] }
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-27', label: 'UD Series 1 pack 2', best: 'Carter Yakemchuk #249 Young Guns', items: [
+    'Neal Pionk #198', 'Urho Vaakanainen #115', 'Tyler Toffoli #140', 'Jimmy Snuggerud #150',
+    'Igor Shesterkin|UD Portraits', 'Ryan Leonard #192', 'Jordan Kyrou #151', 'Carter Yakemchuk #249',
+    'Alexander Romanov #110', 'Tage Thompson #13', 'Thatcher Demko|Repping|Green foil', 'Jonas Brodin #85'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-30', label: 'UD Series 1 pack 3', best: 'Topias Vilen #204 Young Guns', items: [
+    'Owen Power #18', 'Linus Karlsson #176', 'Brock Boeser #177', 'Oskar Back #52', 'Radek Faksa #55',
+    'Mathew Barzal #ST-78|Stencils|Silver', 'Wyatt Kaiser #33', 'Travis Konecny|Vibe Check',
+    'Luke Evangelista #97', 'Topias Vilen #204', 'Tyler Kleven #124'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-30', label: 'UD Series 1 pack 4', best: 'Theo Lindstein #229 Young Guns', items: [
+    'Dylan Larkin #56', 'Mikko Rantanen #54', 'Steven Stamkos #99', 'Ivan Demidov #94', 'Dmitry Orlov #137',
+    'Filip Chytil #179', 'Tim Stutzle|Vibe Check', 'Josh Manson #39', 'Theo Lindstein #229',
+    'Spencer Knight #35', 'Mathew Barzal / John Tavares|Here We Go!', 'Mika Zibanejad #116'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-30', label: 'UD Series 1 pack 5', best: 'Anton Frondell Dazzlers (blue)', items: [
+    'Mattias Samuelsson #15', 'Cole Caufield #90', 'Sam Malinski #41', 'Yaroslav Askarov #142',
+    'Anton Frondell|Dazzlers|Blue', 'Andre Burakovsky #32', 'Mark Stone|Ovation', 'Philipp Grubauer #145',
+    'Kris Letang|Stencils', 'Mattias Ekholm #65',
+    'Nico Sturm #86|||Cut off in the photo; read as Nico Sturm from the visible letters, team and number. Confirm.'] },
+  { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-30', label: 'UD Series 1 pack 6', best: 'James Hagens Debut Dates', items: [
+    'Matt Duchene #53', 'Cole Caufield / Auston Matthews #200', 'Kaiden Guhle #93', 'J.T. Miller #113',
+    'Jack Eichel / Kyle Connor #199', 'Alex Iafallo #195', 'James Hagens|Debut Dates', 'Zeev Buium #178',
+    'Jaccob Slavin|UD Canvas', 'Nick Seeler #130', 'Robert Thomas|Ovation', 'Travis Sanheim #126',
+    'Ryan Donato #31'] }
 ];
 
-// Cards Kyle has told me he owns that are not in any logged pack.
+// Cards seen in the sleeved photos of 2026-12-03 that are not in any pack logged above (about three packs' worth).
 var SEED_OWNED = [
-  { set: 'delta-reign', number: '33', notes: 'Regular Double Rare version. Which pack it came from was not recorded.' }
+  { set: 'delta-reign', number: '5' },
+  { set: 'delta-reign', number: '7' },
+  { set: 'delta-reign', number: '8' },
+  { set: 'delta-reign', number: '10' },
+  { set: 'delta-reign', number: '18' },
+  { set: 'delta-reign', number: '30' },
+  { set: 'delta-reign', number: '31' },
+  { set: 'delta-reign', number: '32' },
+  { set: 'delta-reign', number: '33' },
+  { set: 'delta-reign', number: '43' },
+  { set: 'delta-reign', number: '48' },
+  { set: 'delta-reign', number: '49' },
+  { set: 'delta-reign', number: '55' },
+  { set: 'delta-reign', number: '58' },
+  { set: 'delta-reign', number: '61' },
+  { set: 'delta-reign', number: '63' },
+  { set: 'delta-reign', number: '65', qty: 2 },
+  { set: 'delta-reign', number: '70' },
+  { set: 'delta-reign', number: '74' },
+  { set: 'delta-reign', number: '75' },
+  { set: 'delta-reign', number: '78' },
+  { set: 'delta-reign', number: '85' },
+  { set: 'delta-reign', number: '87' },
+  { set: 'delta-reign', number: '92' },
+  { set: 'delta-reign', number: '93' }
 ];
 
 // Market values recorded in the prompt (USD, date not recorded).
@@ -125,8 +181,10 @@ var SEED_VALUES = [
 
 function parseItem_(s) {
   var p = s.split('|').map(function (x) { return x.trim(); });
+  var f = /\s+~([RH])$/.exec(p[0]), finish = f ? (f[1] === 'R' ? 'reverse' : 'holo') : '';
+  if (f) p[0] = p[0].slice(0, f.index);
   var m = /^(.*?)\s+#(\S+)$/.exec(p[0]);
-  return { name: m ? m[1] : p[0], number: m ? m[2] : '', rarity: p[1] || '', variant: p[2] || '', notes: p[3] || '' };
+  return { name: m ? m[1] : p[0], number: m ? m[2] : '', rarity: p[1] || '', variant: p[2] || '', notes: p[3] || '', finish: finish };
 }
 
 /** Sets, purchases and settings. */
@@ -157,9 +215,9 @@ function seedBase_() {
 function seedPacks_() {
   var cards = new Table_('Cards'), packs = new Table_('Packs');
   SEED_PACKS.forEach(function (p) {
-    var r = applyItems_(cards, p.set, p.items.map(parseItem_), { date: '', label: p.label });
+    var r = applyItems_(cards, p.set, p.items.map(parseItem_), { date: p.date || '', label: p.label });
     var row = blank_('Packs');
-    row.pack_id = id_('p'); row.set_id = p.set; row.purchase_id = p.buy; row.label = p.label;
+    row.pack_id = id_('p'); row.set_id = p.set; row.purchase_id = p.buy; row.label = p.label; row.date = p.date || '';
     row.cost_cad = p.cost; row.best_pull = p.best || ''; row.notes = p.notes || '';
     row.card_ids = r.ids.join(',');
     row.contents = contents_(cards, r.ids);
@@ -167,7 +225,7 @@ function seedPacks_() {
   });
   SEED_OWNED.forEach(function (o) {
     var c = cards.rows.filter(function (r) { return r.set_id === o.set && str_(r.number) === o.number && str_(r.variant) === ''; })[0];
-    if (c) { c.qty = num_(c.qty) + 1; if (!str_(c.notes)) c.notes = o.notes; }
+    if (c) { c.qty = num_(c.qty) + (o.qty || 1); if (o.notes && !str_(c.notes)) c.notes = o.notes; if (!str_(c.source)) c.source = 'Sleeved cards, photographed 2026-12-03'; }
   });
   SEED_VALUES.forEach(function (v) {
     var c = cards.rows.filter(function (r) { return r.set_id === v.set && str_(r.number) === v.number && str_(r.variant) === (v.variant || ''); })[0];
@@ -203,6 +261,7 @@ function refreshChecklists() {
           C.rows.push(row); byNum[e.number] = row;
         }
         row.name = e.name; row.rarity = e.rarity; row.checklist = true;
+        if (e.printings) row.printings = e.printings;
         if (e.team) row.team_or_type = e.team;
         if (e.image && !str_(row.image_url)) row.image_url = e.image;
         if (str_(row.qty_holo) === '') row.qty_holo = 0;

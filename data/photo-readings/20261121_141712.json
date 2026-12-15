@@ -1,0 +1,132 @@
+{
+ "photo": "20261121_141712.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "20",
+   "name": "Magmar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "27",
+   "name": "Frillish",
+   "finish": "unsure",
+   "finish_evidence": "grainy glare on right side ghosts the damage number; number is plain (not outlined) - probably normal",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "54",
+   "name": "Landorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "glare fades art and name; plain number"
+  },
+  {
+   "pos": "r2c2",
+   "number": "2",
+   "name": "Surskit",
+   "finish": "unsure",
+   "finish_evidence": "heavy silvery glare over whole card, text ghosted; number plain (not outlined) - probably normal",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "83",
+   "name": "Kecleon",
+   "finish": "reverse",
+   "finish_evidence": "silver textured body with rainbow tint at bottom; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "87",
+   "name": "Fletchinder",
+   "finish": "unsure",
+   "finish_evidence": "silvery wash over text body, energy symbols ghosted; number plain (not outlined) - probably normal",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "100",
+   "name": "Mega Rayquaza Cap",
+   "finish": "reverse",
+   "finish_evidence": "dark brushed-metal text body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "68",
+   "name": "Inkay",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "29",
+   "name": "Wishiwashi ex",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Double Rare ex: diagonal rainbow foil lines across whole card (its standard foil printing)"
+  },
+  {
+   "pos": "r5c2",
+   "number": "103",
+   "name": "Zinnia's Trust",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c0",
+   "number": "",
+   "name": "Basic Water Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy set number MEE 003. Partly covered by Mega Rayquaza Cap and Wishiwashi ex."
+  }
+ ],
+ "ignored": [
+  "code/insert cards under Wishiwashi ex"
+ ],
+ "notes": "Strong overhead glare in this photo; several commons marked unsure for finish although their plain collector numbers suggest non-foil."
+}

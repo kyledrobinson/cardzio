@@ -1,0 +1,130 @@
+{
+ "photo": "20261123_094043.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "95",
+   "name": "Legendary Pyroduct (Right)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "16",
+   "name": "Dolliv",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "94",
+   "name": "Legendary Pyroduct (Left)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "58",
+   "name": "Spinarak",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "43",
+   "name": "Drowzee",
+   "finish": "reverse",
+   "finish_evidence": "textured sheen over text body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "24",
+   "name": "Heatmor",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "75",
+   "name": "Kommo-o",
+   "finish": "reverse",
+   "finish_evidence": "gold textured body, flavor text washed; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star) in reverse holo"
+  },
+  {
+   "pos": "r4c2",
+   "number": "49",
+   "name": "Sandshrew",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "52",
+   "name": "Steelix",
+   "finish": "holo",
+   "finish_evidence": "foil streak patches on silver side borders (rare, star symbol)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "31",
+   "name": "Electivire",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Metal Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy set number MEE 008. "
+  }
+ ],
+ "ignored": [],
+ "notes": ""
+}

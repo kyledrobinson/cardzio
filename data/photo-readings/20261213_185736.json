@@ -1,0 +1,119 @@
+{
+ "photo": "20261213_185736.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "90",
+   "name": "Adventure Lantern",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "18",
+   "name": "Growlithe",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "13",
+   "name": "Floragato",
+   "finish": "reverse",
+   "finish_evidence": "gold glitter in name bar and frame, text box dull metallic with washed-out text, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "78",
+   "name": "Eevee",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Text box looks smooth silver with glare washing out retreat and flavour text; may be reverse foil, but card-surface gloss gives similar glare elsewhere in these photos."
+  },
+  {
+   "pos": "r4c1",
+   "number": "137",
+   "name": "Mega Golurk ex",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Full-art Special Illustration Rare, 137/103 with two gold stars; textured sparkle foil (its only printing)."
+  },
+  {
+   "pos": "r4c2",
+   "number": "30",
+   "name": "Electabuzz",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Collector number hidden by glare; identified by name and regular framed layout. Glare wipes out text in lower-left of text box; may be reverse foil or plain gloss."
+  },
+  {
+   "pos": "r5c1",
+   "number": "52",
+   "name": "Steelix",
+   "finish": "holo",
+   "finish_evidence": "rainbow streaks along silver border and shine in art, orange text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "8",
+   "name": "Shaymin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "Unsleeved. Contains a secret rare: Mega Golurk ex 137/103 (Special Illustration Rare). Eevee and Electabuzz have glare on the text box that may be reverse foil but could be plain gloss."
+}

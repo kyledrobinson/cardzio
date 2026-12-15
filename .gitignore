@@ -6,3 +6,6 @@ card-tracker-prompt*
 tracker/preview-demo.html
 .DS_Store
 Thumbs.db
+
+# Card photos (large; kept locally)
+images/

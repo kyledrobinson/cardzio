@@ -1,0 +1,132 @@
+{
+ "photo": "20261124_105118.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "91",
+   "name": "Custom Vest",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "65",
+   "name": "Liepard",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "42",
+   "name": "Miraidon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "43",
+   "name": "Drowzee",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c0",
+   "number": "",
+   "name": "Basic Fighting Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy set number MEE 006. Lying across the left edge, partly covering Electabuzz and another hidden card."
+  },
+  {
+   "pos": "r3c1",
+   "number": "30",
+   "name": "Electabuzz",
+   "finish": "reverse",
+   "finish_evidence": "olive-gold metallic textured body unlike flat yellow neighbours",
+   "sure": false,
+   "insert": "",
+   "team": "",
+   "note": "Name read clearly; collector number hidden under the Fighting Energy so number is from checklist and the outlined-number check could not be done"
+  },
+  {
+   "pos": "r3c2",
+   "number": "55",
+   "name": "Nidoran♀",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "68",
+   "name": "Inkay",
+   "finish": "reverse",
+   "finish_evidence": "flavor text ghosted with sheen; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "4",
+   "name": "Cacnea",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "26",
+   "name": "Kyogre",
+   "finish": "holo",
+   "finish_evidence": "pink/rainbow foil streaks on silver side borders (rare, star symbol)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "72",
+   "name": "Druddigon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [
+  "1 mostly hidden card under the Fighting Energy (yellow edge only, unidentifiable)"
+ ],
+ "notes": "A card is hidden beneath the Fighting Energy at the left edge and could not be identified."
+}

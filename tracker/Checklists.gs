@@ -103,6 +103,17 @@ var UD_YG =
   'Tyson Gross|Calgary Flames;Ryan Tverberg|Toronto Maple Leafs;Angus Booth|Los Angeles Kings;Ronan Seeley|Carolina Hurricanes;' +
   'Carter Yakemchuk|Ottawa Senators';
 
+/**
+ * Which printings exist for each Delta Reign card (TCGdex / TCGplayer, 2026-12-15): N regular, H holo, R reverse holo.
+ * "HR" = a rare: holo as standard, plus a reverse holo. "H" = ex cards: one holo printing. Secret rares (#104+) have one printing.
+ */
+var PRINT_DELTA = '1:NR 2:NR 3:NR 4:NR 5:HR 6:NR 7:NR 8:NR 9:NR 10:NR 11:H 12:NR 13:NR 14:H 15:NR 16:NR 17:NR 18:NR 19:HR 20:NR 21:HR 22:NR 23:H 24:NR 25:NR 26:HR 27:NR 28:NR 29:H 30:NR 31:NR 32:NR 33:H 34:NR 35:NR 36:NR 37:NR 38:NR 39:NR 40:NR 41:NR 42:NR 43:NR 44:NR 45:HR 46:NR 47:H 48:NR 49:NR 50:NR 51:NR 52:HR 53:HR 54:NR 55:NR 56:NR 57:HR 58:NR 59:NR 60:NR 61:NR 62:NR 63:NR 64:NR 65:NR 66:NR 67:H 68:NR 69:H 70:NR 71:NR 72:NR 73:NR 74:NR 75:HR 76:NR 77:NR 78:NR 79:NR 80:NR 81:NR 82:HR 83:NR 84:H 85:NR 86:NR 87:NR 88:H 89:NR 90:NR 91:NR 92:NR 93:NR 94:N 95:N 96:N 97:N 98:N 99:N 100:NR 101:NR 102:NR 103:NR';
+function printings_(str) {
+  var o = {};
+  str.split(' ').forEach(function (x) { var p = x.split(':'); o[p[0]] = p[1]; });
+  return o;
+}
+
 function pokeList_(str, imgBase) {
   return str.split(';').map(function (s, i) {
     var p = s.split('/'), n = String(i + 1);
@@ -131,12 +142,15 @@ function hockeyList_() {
 
 /** set_id -> full checklist rows. */
 function checklists_() {
-  var d30 = 'https://assets.tcgdex.net/en/me/30th/';
+  var d30 = 'https://assets.tcgdex.net/en/me/30th/', dp = printings_(PRINT_DELTA);
   var mew = ['B', 'G', 'R'].map(function (l) {
     return { number: l, name: 'Mew (' + l + '/RGB)', rarity: 'Holo Rare', team: '', image: d30 + l + '/low.webp' };
   });
   return {
-    'delta-reign': pokeList_(LIST_DELTA, 'https://assets.tcgdex.net/en/me/me06/'),
+    'delta-reign': pokeList_(LIST_DELTA, 'https://assets.tcgdex.net/en/me/me06/').map(function (c) {
+      c.printings = dp[c.number] || 'H';   // not listed = secret rare, one foil printing
+      return c;
+    }),
     '30th-celebration': pokeList_(LIST_30TH, d30).concat(mew),
     '30th-classic': pokeList_(LIST_30TH_CLASSIC, '').map(function (c) { c.rarity = 'Classic Collection'; return c; }),
     'ud-2026-27-s1': hockeyList_()

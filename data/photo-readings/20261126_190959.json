@@ -1,0 +1,45 @@
+{
+ "photo": "20261126_190959.jpg",
+ "set": "ud-rdt",
+ "fronts_counted": 3,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "",
+   "name": "Cole Hutson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut",
+   "team": "Washington Capitals",
+   "note": "Regular gold-foil version (not red). RDT number is on the back, not visible. "
+  },
+  {
+   "pos": "r2c1",
+   "number": "",
+   "name": "Anton Frondell",
+   "finish": "foil",
+   "finish_evidence": "red embossed foil panel and red name/RC logo instead of gold",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut Red",
+   "team": "Chicago Blackhawks",
+   "note": "Red parallel. RDT number is on the back, not visible. "
+  },
+  {
+   "pos": "r3c1",
+   "number": "",
+   "name": "Carter Yakemchuk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut",
+   "team": "Ottawa Senators",
+   "note": "Regular gold-foil version (not red). RDT number is on the back, not visible. "
+  }
+ ],
+ "ignored": [
+  "2 opened pack wrappers (1994-95 Rookie Die-Cut bonus pack) under the middle card",
+  "unopened packs at right edge"
+ ],
+ "notes": "Three die-cut rookie cards on a table: two gold (Hutson, Yakemchuk) and one Red parallel (Frondell). RDT numbers are printed on the backs and were not visible. All three players are also in the Series 1 checklist as Young Guns (223, 201, 249) but these are the die-cut bonus cards, not Young Guns."
+}

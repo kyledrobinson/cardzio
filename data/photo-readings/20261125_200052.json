@@ -1,0 +1,130 @@
+{
+ "photo": "20261125_200052.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "99",
+   "name": "Legendary Trench (Right)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "98",
+   "name": "Legendary Trench (Left)",
+   "finish": "reverse",
+   "finish_evidence": "glittery grain over whole card body unlike the flat Trench (Right) beside it; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "18",
+   "name": "Growlithe",
+   "finish": "unsure",
+   "finish_evidence": "pink sheen in bottom strip; probably normal",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "number slightly blurry, reads 018; regular (not full-art) card"
+  },
+  {
+   "pos": "r3c1",
+   "number": "25",
+   "name": "Mantine",
+   "finish": "reverse",
+   "finish_evidence": "silver mirror-like text body",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "78",
+   "name": "Eevee",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "45",
+   "name": "Giratina",
+   "finish": "reverse",
+   "finish_evidence": "textured pink foil over text body",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star) in reverse holo"
+  },
+  {
+   "pos": "r4c2",
+   "number": "30",
+   "name": "Electabuzz",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c0",
+   "number": "",
+   "name": "Basic Fire Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy number not visible. Left edge, partly out of frame."
+  },
+  {
+   "pos": "r5c1",
+   "number": "21",
+   "name": "Magmortar",
+   "finish": "holo",
+   "finish_evidence": "rainbow streaks on silver side borders and sparkle in art (rare, star symbol)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": ""
+}

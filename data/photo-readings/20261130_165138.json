@@ -1,0 +1,130 @@
+{
+ "photo": "20261130_165138.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "18",
+   "name": "Owen Power",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": "First name partly hidden (..WEN POWER), Sabres #25."
+  },
+  {
+   "pos": "r1c2",
+   "number": "176",
+   "name": "Linus Karlsson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "177",
+   "name": "Brock Boeser",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "52",
+   "name": "Oskar Back",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Dallas Stars",
+   "note": "Surname faint under glare (OSKAR B...), Stars #10."
+  },
+  {
+   "pos": "r3c2",
+   "number": "55",
+   "name": "Radek Faksa",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Dallas Stars",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "",
+   "name": "Mathew Barzal",
+   "finish": "foil",
+   "finish_evidence": "white card with embossed silver portrait",
+   "sure": true,
+   "insert": "Stencils",
+   "team": "New York Islanders",
+   "note": "Card shows only BARZAL and an embossed portrait; insert name not printed on front, identified as Stencils by design. Team not printed on front."
+  },
+  {
+   "pos": "r4c2",
+   "number": "33",
+   "name": "Wyatt Kaiser",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Chicago Blackhawks",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "",
+   "name": "Travis Konecny",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Vibe Check",
+   "team": "Philadelphia Flyers",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "97",
+   "name": "Luke Evangelista",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Nashville Predators",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "204",
+   "name": "Topias Vilen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Young Guns",
+   "team": "New Jersey Devils",
+   "note": ""
+  },
+  {
+   "pos": "r6c2",
+   "number": "124",
+   "name": "Tyler Kleven",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Ottawa Senators",
+   "note": "First name faint; KLEVEN - D, Senators."
+  }
+ ],
+ "ignored": [],
+ "notes": "Two columns (left 5 with a gap at row 3, right 6). 8 base, 1 Young Guns (Topias Vilen #204), 2 inserts (Stencils Barzal, Vibe Check Konecny)."
+}

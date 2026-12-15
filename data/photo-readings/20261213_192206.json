@@ -1,0 +1,132 @@
+{
+ "photo": "20261213_192206.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "17",
+   "name": "Arboliva",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "76",
+   "name": "Cyclizar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "48",
+   "name": "Enamorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "58",
+   "name": "Spinarak",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "41",
+   "name": "Kilowattrel",
+   "finish": "reverse",
+   "finish_evidence": "gold speckled metallic text box and name bar, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "43",
+   "name": "Drowzee",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Text box has a pale sheen that washes out the damage number and flavour text on the right; no clear foil pattern."
+  },
+  {
+   "pos": "r4c1",
+   "number": "80",
+   "name": "Azurill",
+   "finish": "reverse",
+   "finish_evidence": "text box and frame dark grey metallic instead of off-white, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "4",
+   "name": "Cacnea",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Strong white light hotspot over both art and text box hides the surface; cannot tell foil from glare."
+  },
+  {
+   "pos": "r5c1",
+   "number": "75",
+   "name": "Kommo-o",
+   "finish": "holo",
+   "finish_evidence": "blue rainbow sheen across art and rainbow glints on silver border, text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "100",
+   "name": "Mega Rayquaza Cap",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Fighting Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy card (MEE 006), lying at an angle on top of code cards."
+  }
+ ],
+ "ignored": [
+  "2 code cards under the Fighting Energy"
+ ],
+ "notes": "Unsleeved, cards overlap slightly. Cacnea has a direct light hotspot over art and text box alike, so its finish cannot be judged (a Cacnea in photo 20261203_112258 was clearly reverse)."
+}

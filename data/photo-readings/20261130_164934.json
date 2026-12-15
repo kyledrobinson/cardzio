@@ -1,0 +1,154 @@
+{
+ "photo": "20261130_164934.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 13,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "53",
+   "name": "Matt Duchene",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Dallas Stars",
+   "note": "First name faint; DUCHENE - C, Stars #95."
+  },
+  {
+   "pos": "r1c2",
+   "number": "200",
+   "name": "Cole Caufield / Auston Matthews",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Checklist",
+   "team": "Montreal Canadiens / Toronto Maple Leafs",
+   "note": "Checklist 101-200 card."
+  },
+  {
+   "pos": "r2c1",
+   "number": "93",
+   "name": "Kaiden Guhle",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Montreal Canadiens",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "113",
+   "name": "J.T. Miller",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Rangers",
+   "note": "Name faint (J.T. MILLER), Rangers captain's C."
+  },
+  {
+   "pos": "r3c1",
+   "number": "199",
+   "name": "Jack Eichel / Kyle Connor",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Checklist",
+   "team": "Vegas Golden Knights / Winnipeg Jets",
+   "note": "Checklist 1-100 card."
+  },
+  {
+   "pos": "r3c2",
+   "number": "195",
+   "name": "Alex Iafallo",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Winnipeg Jets",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "",
+   "name": "James Hagens",
+   "finish": "foil",
+   "finish_evidence": "silver foil card",
+   "sure": true,
+   "insert": "Debut Dates",
+   "team": "Boston Bruins",
+   "note": "Text: April 12 2026, Bruins vs Blue Jackets. Insert, not his Young Guns card (#206)."
+  },
+  {
+   "pos": "r4c2",
+   "number": "178",
+   "name": "Zeev Buium",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "",
+   "name": "Jaccob Slavin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "UD Canvas",
+   "team": "Carolina Hurricanes",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "130",
+   "name": "Nick Seeler",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Philadelphia Flyers",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Robert Thomas",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Ovation",
+   "team": "St. Louis Blues",
+   "note": ""
+  },
+  {
+   "pos": "r6c2",
+   "number": "126",
+   "name": "Travis Sanheim",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Philadelphia Flyers",
+   "note": ""
+  },
+  {
+   "pos": "r7c2",
+   "number": "31",
+   "name": "Ryan Donato",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Chicago Blackhawks",
+   "note": ""
+  }
+ ],
+ "ignored": [
+  "stack of cards / Barzal Stencils card partly visible at top-left corner (not counted, mostly out of frame)"
+ ],
+ "notes": "Two columns (left 6, right 7). 8 base, 2 checklist cards (#199, #200), 3 inserts (Debut Dates James Hagens, UD Canvas Jaccob Slavin, Ovation Robert Thomas). A stack with a Barzal card on top is cut off in the top-left corner and was not counted."
+}

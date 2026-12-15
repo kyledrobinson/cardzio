@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110316.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "103",
+   "name": "Zinnia's Trust",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "26",
+   "name": "Kyogre",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "24",
+   "name": "Heatmor",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "116",
+   "name": "Altaria",
+   "finish": "normal",
+   "finish_evidence": "full-art Illustration Rare (always foil)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "secret rare 116/103, gold star"
+  },
+  {
+   "pos": "r3c1",
+   "number": "58",
+   "name": "Spinarak",
+   "finish": "unsure",
+   "finish_evidence": "heavy glare over lower text box with fine speckle inside it; could be sleeve only",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "35",
+   "name": "Thundurus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "16",
+   "name": "Dolliv",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": false,
+   "insert": "",
+   "team": "",
+   "note": "collector number hidden by sleeve glare; number taken from checklist by name (only one non-full-art card of this name)"
+  },
+  {
+   "pos": "r4c2",
+   "number": "20",
+   "name": "Magmar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "74",
+   "name": "Hakamo-o",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "54",
+   "name": "Landorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "Altaria 116/103 is the full-art Illustration Rare. All cards in clear sleeves; 2 columns x 5 rows, cards lying sideways. Star-rarity cards are marked unsure rather than holo because the holo art could not be confirmed through the sleeves."
+}

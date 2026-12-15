@@ -1,0 +1,141 @@
+{
+ "photo": "20261130_164428.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 12,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "56",
+   "name": "Dylan Larkin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Detroit Red Wings",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "54",
+   "name": "Mikko Rantanen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Dallas Stars",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "99",
+   "name": "Steven Stamkos",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Nashville Predators",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "94",
+   "name": "Ivan Demidov",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Montreal Canadiens",
+   "note": "Base card (no Young Guns logo)."
+  },
+  {
+   "pos": "r3c1",
+   "number": "137",
+   "name": "Dmitry Orlov",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "179",
+   "name": "Filip Chytil",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": "First name faint; CHYTIL and jersey nameplate/#72 readable."
+  },
+  {
+   "pos": "r4c1",
+   "number": "",
+   "name": "Tim Stutzle",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Vibe Check",
+   "team": "Ottawa Senators",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "39",
+   "name": "Josh Manson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Colorado Avalanche",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "229",
+   "name": "Theo Lindstein",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Young Guns",
+   "team": "St. Louis Blues",
+   "note": "First name hidden by glare; 'Young Guns', LINDSTEIN - D and ST. LOUIS BLUES readable, #41."
+  },
+  {
+   "pos": "r5c2",
+   "number": "35",
+   "name": "Spencer Knight",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Chicago Blackhawks",
+   "note": "First name faint; KNIGHT - G, Blackhawks goalie."
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Mathew Barzal / John Tavares",
+   "finish": "foil",
+   "finish_evidence": "pale rainbow sheen over whole card",
+   "sure": true,
+   "insert": "Here We Go!",
+   "team": "New York Islanders / Toronto Maple Leafs",
+   "note": "Two-player insert, lying upside down in the photo."
+  },
+  {
+   "pos": "r6c2",
+   "number": "116",
+   "name": "Mika Zibanejad",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Rangers",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "6 rows x 2 columns, cards in penny sleeves on a white blanket. 9 base, 1 Young Guns (Theo Lindstein #229), 2 inserts (Vibe Check Stutzle, Here We Go! Barzal/Tavares)."
+}

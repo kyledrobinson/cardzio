@@ -1,0 +1,132 @@
+{
+ "photo": "20261203_112437.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "13",
+   "name": "Floragato",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "56",
+   "name": "Nidorina",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "20",
+   "name": "Magmar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "15",
+   "name": "Smoliv",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "85",
+   "name": "Tornadus",
+   "finish": "reverse",
+   "finish_evidence": "silver glitter foil over text box, name bar and frame, text washed out",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "22",
+   "name": "Torkoal",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "56",
+   "name": "Nidorina",
+   "finish": "reverse",
+   "finish_evidence": "teal brushed-metal sheen across text box and frame, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "51",
+   "name": "Onix",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "57",
+   "name": "Nidoqueen",
+   "finish": "holo",
+   "finish_evidence": "silvery sparkle wash over the art and foil sheen on border, dark text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "54",
+   "name": "Landorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Bottom edge overlapped by Nidoqueen; number read as 054/10x."
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Psychic Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy card numbered MEE 005; mostly out of frame."
+  }
+ ],
+ "ignored": [
+  "corner of a Basic Grass Energy (MEE 001) at top-right edge, mostly out of frame"
+ ],
+ "notes": "Unsleeved. Two copies of Nidorina: one normal (r1c2), one reverse (r4c1). Basic Psychic Energy at bottom is mostly out of frame."
+}

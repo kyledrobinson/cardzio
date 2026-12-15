@@ -1,0 +1,144 @@
+{
+ "photo": "20261130_165234.jpg",
+ "set": "mixed/other (ud-2026-27-s1 + ud-rdt)",
+ "fronts_counted": 12,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "",
+   "name": "Sean Monahan",
+   "finish": "foil",
+   "finish_evidence": "silver foil film-strip frame, holo sheen in picture",
+   "sure": true,
+   "insert": "Sizzle Reel",
+   "team": "Columbus Blue Jackets",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "",
+   "name": "Igor Shesterkin",
+   "finish": "foil",
+   "finish_evidence": "strong rainbow holo sheen across background",
+   "sure": true,
+   "insert": "UD Portraits",
+   "team": "New York Rangers",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "",
+   "name": "Trevor Zegras",
+   "finish": "foil",
+   "finish_evidence": "rainbow sheen across the card surface",
+   "sure": true,
+   "insert": "Fan Faves",
+   "team": "Philadelphia Flyers",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "",
+   "name": "Thatcher Demko",
+   "finish": "foil",
+   "finish_evidence": "green foil card with colour-shift at edges",
+   "sure": true,
+   "insert": "Repping",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "",
+   "name": "Rasmus Dahlin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Ovation",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "13",
+   "name": "Tage Thompson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "151",
+   "name": "Jordan Kyrou",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "",
+   "name": "Cole Hutson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut",
+   "team": "Washington Capitals",
+   "note": "Regular gold-foil version (not red). RDT number is on the back, not visible. Photo is soft; name readable."
+  },
+  {
+   "pos": "r5c1",
+   "number": "150",
+   "name": "Jimmy Snuggerud",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": "Base card. First name under sleeve glare."
+  },
+  {
+   "pos": "r5c2",
+   "number": "",
+   "name": "Carter Yakemchuk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut",
+   "team": "Ottawa Senators",
+   "note": "Regular gold-foil version (not red). RDT number is on the back, not visible. A child's hand covers the top-right of the card; name at the bottom is blurry but reads CARTER YAKEMCHUK, Senators #58, same image as the card in 20261126_190959."
+  },
+  {
+   "pos": "r6c1",
+   "number": "198",
+   "name": "Neal Pionk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Winnipeg Jets",
+   "note": ""
+  },
+  {
+   "pos": "r6c2",
+   "number": "",
+   "name": "Anton Frondell",
+   "finish": "foil",
+   "finish_evidence": "red embossed foil panel and red name/RC logo instead of gold",
+   "sure": true,
+   "insert": "1994-95 Rookie Die-Cut Red",
+   "team": "Chicago Blackhawks",
+   "note": "Red parallel. RDT number is on the back, not visible. "
+  }
+ ],
+ "ignored": [
+  "child's hand over r5c2",
+  "stack of cards at left edge"
+ ],
+ "notes": "6 rows x 2 columns, sleeved. 4 base, 5 inserts (Sizzle Reel Monahan, UD Portraits Shesterkin, Fan Faves Zegras, Repping Demko, Ovation Dahlin), 3 Rookie Die-Cuts (Hutson gold, Yakemchuk gold partly covered by a hand, Frondell Red). These are the same physical cards seen in 20261126_190959, 20261126_191238 and 20261127_163904 - do not double count."
+}

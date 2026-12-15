@@ -1,0 +1,119 @@
+{
+ "photo": "20261124_105732.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "79",
+   "name": "Delibird",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "faint pastel tint in bottom strip is the Colorless card design, not foil"
+  },
+  {
+   "pos": "r1c2",
+   "number": "76",
+   "name": "Cyclizar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "72",
+   "name": "Druddigon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "37",
+   "name": "Pawmi",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "63",
+   "name": "Darkrai",
+   "finish": "reverse",
+   "finish_evidence": "collector number printed in white outlined box (plain on non-foil neighbours); slight sheen on dark body",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "59",
+   "name": "Ariados",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "81",
+   "name": "Swablu",
+   "finish": "reverse",
+   "finish_evidence": "silver textured body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "5",
+   "name": "Cacturne",
+   "finish": "holo",
+   "finish_evidence": "foil streak patches on silver side borders (rare, star symbol)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "102",
+   "name": "Tate & Liza's Training",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": ""
+}

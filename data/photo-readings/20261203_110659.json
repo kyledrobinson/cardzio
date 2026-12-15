@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110659.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "30",
+   "name": "Electabuzz",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "75",
+   "name": "Kommo-o",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star). In sleeve; art shows no rainbow or sparkle and text box looks dark and mottled, so cannot tell holo from reverse from this photo."
+  },
+  {
+   "pos": "r2c1",
+   "number": "61",
+   "name": "Carvanha",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "65",
+   "name": "Liepard",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "93",
+   "name": "Grisham",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "White sleeve glare over lower text box (plain glare, not foil)."
+  },
+  {
+   "pos": "r3c2",
+   "number": "7",
+   "name": "Vespiquen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "31",
+   "name": "Electivire",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Sleeve glare hides part of bottom-left corner; number 031/103 still readable."
+  },
+  {
+   "pos": "r4c2",
+   "number": "18",
+   "name": "Growlithe",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "63",
+   "name": "Darkrai",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "78",
+   "name": "Eevee",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "All cards in this photo are in clear sleeves under soft, even light; no foil sheen was visible on cards marked normal, but a reverse holo would be hard to spot in this light. Kommo-o (rare) shows no rainbow here, so its holo/reverse status could not be confirmed."
+}

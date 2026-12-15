@@ -1,0 +1,130 @@
+{
+ "photo": "20261127_164119.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "89",
+   "name": "Aarune",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "",
+   "name": "Basic Metal Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy set number MEE 008. Grainy sparkle on lower right may just be glare."
+  },
+  {
+   "pos": "r2c1",
+   "number": "28",
+   "name": "Jellicent",
+   "finish": "unsure",
+   "finish_evidence": "art box looks glittery/washed while text area is flat; uncommon, so may be glare rather than holo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "75",
+   "name": "Kommo-o",
+   "finish": "reverse",
+   "finish_evidence": "grainy sparkling gold body, bottom text washed; number appears outlined",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "number blurry but reads 075; Rare (star) in reverse holo"
+  },
+  {
+   "pos": "r3c1",
+   "number": "87",
+   "name": "Fletchinder",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "pastel tint in bottom strip is the Colorless card design"
+  },
+  {
+   "pos": "r3c2",
+   "number": "52",
+   "name": "Steelix",
+   "finish": "reverse",
+   "finish_evidence": "grainy metallic body, no border foil streaks; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star) in reverse holo; compare holo copy in 20261123_094043"
+  },
+  {
+   "pos": "r4c0",
+   "number": "61",
+   "name": "Carvanha",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "2",
+   "name": "Surskit",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "8",
+   "name": "Shaymin",
+   "finish": "reverse",
+   "finish_evidence": "darker olive metallic body; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "27",
+   "name": "Frillish",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "48",
+   "name": "Enamorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "Carvanha sits to the left of the main 5x2 grid (recorded as r4c0)."
+}

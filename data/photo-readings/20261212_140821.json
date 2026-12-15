@@ -1,0 +1,132 @@
+{
+ "photo": "20261212_140821.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r0c1",
+   "number": "",
+   "name": "Basic Metal Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Top of a stack above the grid, lying sideways."
+  },
+  {
+   "pos": "r1c1",
+   "number": "66",
+   "name": "Zorua",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "1",
+   "name": "Heracross",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c3",
+   "number": "78",
+   "name": "Eevee",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c4",
+   "number": "36",
+   "name": "Pincurchin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c5",
+   "number": "79",
+   "name": "Delibird",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "97",
+   "name": "Legendary Summit (Right)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "96",
+   "name": "Legendary Summit (Left)",
+   "finish": "reverse",
+   "finish_evidence": "silver metallic textured wash over lower art and number area, unlike the matte right half beside it",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Number too washed out to read in this photo; identified as 096 by the title-half layout, which reads 096/103 on the same card in photo 20261214_170932."
+  },
+  {
+   "pos": "r2c3",
+   "number": "35",
+   "name": "Thundurus",
+   "finish": "reverse",
+   "finish_evidence": "strong gold foil glare across whole text box, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c4",
+   "number": "55",
+   "name": "Nidoran♀",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c5",
+   "number": "57",
+   "name": "Nidoqueen",
+   "finish": "holo",
+   "finish_evidence": "rainbow streak across art and silver border",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [
+  "cards underneath the Metal Energy stack at top-left (not visible)"
+ ],
+ "notes": "Lower-resolution photo. The two Legendary Summit cards are the two halves of the split Stadium (096 left/title half, 097 right/TRAINER half). Basic Metal Energy at top-left is the top card of a sleeved/wrapped stack."
+}

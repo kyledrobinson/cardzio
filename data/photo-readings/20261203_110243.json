@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110243.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "100",
+   "name": "Mega Rayquaza Cap",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "53",
+   "name": "Groudon",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "44",
+   "name": "Hypno",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "51",
+   "name": "Onix",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "64",
+   "name": "Purrloin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "5",
+   "name": "Cacturne",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "10",
+   "name": "Wimpod",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "85",
+   "name": "Tornadus",
+   "finish": "normal",
+   "finish_evidence": "faint pastel tint in lower strip, same on every Colorless card in this batch; judged frame print, not foil",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "92",
+   "name": "Emcee's Hype",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "left side of text washed out by glare"
+  },
+  {
+   "pos": "r5c2",
+   "number": "8",
+   "name": "Shaymin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "All cards in clear sleeves; 2 columns x 5 rows, cards lying sideways. Star-rarity cards are marked unsure rather than holo because the holo art could not be confirmed through the sleeves."
+}

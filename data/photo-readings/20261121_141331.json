@@ -1,0 +1,132 @@
+{
+ "photo": "20261121_141331.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "13",
+   "name": "Floragato",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "56",
+   "name": "Nidorina",
+   "finish": "unsure",
+   "finish_evidence": "grainy sheen on right side of text body but number is plain (not outlined) - probably normal; compare reverse copy at r4c1",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "20",
+   "name": "Magmar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "15",
+   "name": "Smoliv",
+   "finish": "unsure",
+   "finish_evidence": "silvery textured washout over lower body, attack name ghosted; could be reverse foil or glare",
+   "sure": false,
+   "insert": "",
+   "team": "",
+   "note": "Name read clearly; number strip washed out by glare, number taken from checklist"
+  },
+  {
+   "pos": "r3c1",
+   "number": "85",
+   "name": "Tornadus",
+   "finish": "reverse",
+   "finish_evidence": "silver textured body with rainbow tint; collector number printed in white outlined box (plain on non-foil neighbours)",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "22",
+   "name": "Torkoal",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "56",
+   "name": "Nidorina",
+   "finish": "reverse",
+   "finish_evidence": "collector number printed in white outlined box (plain on non-foil neighbours); second copy in this photo has plain number",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "51",
+   "name": "Onix",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "57",
+   "name": "Nidoqueen",
+   "finish": "holo",
+   "finish_evidence": "rainbow foil streak patches on left/right silver borders (rare, star symbol); plain number",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "54",
+   "name": "Landorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Psychic Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy set number MEE 005. Bottom edge of photo, half out of frame, lying on a code card."
+  }
+ ],
+ "ignored": [
+  "1 QR code card under the Psychic Energy"
+ ],
+ "notes": "Two Nidorina: r1c2 looks regular, r4c1 reverse holo."
+}

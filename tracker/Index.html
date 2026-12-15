@@ -191,7 +191,13 @@ function fx(c) { return String(c.value_currency).toUpperCase() === 'USD' ? rate(
 function cad(c) { return has(c.value) && fx(c) ? num(c.value) * fx(c) : null; }             // one regular copy
 function copies(c) { return num(c.qty) + num(c.qty_holo) + num(c.qty_foil); }
 function isPoke(c) { return setOf(c.set_id).game === 'Pokémon'; }
-function shiny(c) { return num(c.qty_holo) + num(c.qty_foil); }
+/* Which finish controls a card gets. printings: N regular, H holo, R reverse holo ('' = not known, offer everything). */
+function fin(c) {
+  if (!isPoke(c)) return { h: false, r: true, holoBase: false, poke: false };
+  var p = String(c.printings || '');
+  return { h: !p || (p.indexOf('N') >= 0 && p.indexOf('H') >= 0), r: !p || p.indexOf('R') >= 0, holoBase: !!p && p.indexOf('N') < 0 && p.indexOf('H') >= 0 && num(c.number) <= 103 && p.indexOf('R') >= 0, poke: true };
+}
+function shiny(c) { return num(c.qty_holo) + num(c.qty_foil) + (fin(c).holoBase ? num(c.qty) : 0); }
 function worth(c) {                                                                          // all copies, CAD
   if (!fx(c)) return 0;
   var v = num(c.value), vh = has(c.value_holo) ? num(c.value_holo) : v, vf = has(c.value_foil) ? num(c.value_foil) : v;
@@ -239,7 +245,7 @@ function label(c) {
 function sub(c, withSet) {
   var bits = [];
   if (withSet) bits.push(shortName(setOf(c.set_id)));
-  if (c.rarity) bits.push(c.rarity);
+  if (c.rarity) bits.push(c.rarity + (fin(c).holoBase ? ' (holo)' : ''));
   if (c.variant) bits.push(c.variant);
   if (c.team_or_type) bits.push(c.team_or_type);
   if (c.grade) bits.push('Graded ' + c.grade);
@@ -329,9 +335,10 @@ function setRows() {
   cs.sort(UI.sort === 'val' ? function (a, b) { return (cad(b) || 0) - (cad(a) || 0) || byNumber(a, b); } : byNumber);
   if (!cs.length) return '<div class="empty">Nothing matches.</div>';
   if (UI.mode === 'grid') return '<div class="gridc">' + cs.map(function (c) {
-    var n = num(c.qty), hq = num(c.qty_holo), f = num(c.qty_foil), pk = isPoke(c);
+    var n = num(c.qty), hq = num(c.qty_holo), f = num(c.qty_foil), pk = isPoke(c), hb = fin(c).holoBase;
+    if (hb) { hq += n; }
     return '<div class="tile' + (n + hq + f ? ' own' : '') + '" data-id="' + esc(c.card_id) + '"><div class="art" data-act="edit">' + art(c) +
-      (n > 1 || (n && (hq || f)) ? '<span class="cnt">×' + n + '</span>' : '') +
+      (!hb && (n > 1 || (n && (hq || f))) ? '<span class="cnt">×' + n + '</span>' : '') +
       (hq || f ? '<span class="cnt f">' + (hq ? 'H' + (hq > 1 ? hq : '') : '') + (hq && f ? ' ' : '') + (f ? (pk ? 'R' : '✦') + (f > 1 ? f : '') : '') + '</span>' : '') + '</div>' +
       '<div class="cap">' + label(c) + '</div><div class="tbtn"><button data-act="dec" aria-label="Remove one regular">−</button><button data-act="inc" aria-label="Add one regular">+</button>' + finBtns(c, '') + '</div></div>';
   }).join('') + '</div>';
@@ -346,9 +353,10 @@ function setRows() {
 
 /* Finish buttons on a card: Pokémon get H (holo) and R (reverse holo); other sets get one ✦ (foil / parallel). */
 function finBtns(c, cls) {
-  var hq = num(c.qty_holo), f = num(c.qty_foil);
+  var hq = num(c.qty_holo), f = num(c.qty_foil), k = fin(c);
   var b = function (kind, on, text, lab) { return '<button class="' + cls + 'fo ' + (kind === 'holo' ? 'h' : 'r') + (on ? ' on' : '') + '" data-act="fin" data-k="' + kind + '" title="' + lab + '" aria-label="' + lab + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + text + '</button>'; };
-  return isPoke(c) ? b('holo', hq, 'H', 'Holo copy') + b('foil', f, 'R', 'Reverse holo copy') : b('foil', f, '✦', 'Foil or parallel copy');
+  if (!k.poke) return b('foil', f, '✦', 'Foil or parallel copy');
+  return (k.h ? b('holo', hq, 'H', 'Holo copy') : '') + (k.r ? b('foil', f, 'R', 'Reverse holo copy') : '');
 }
 
 function vPacks() {
@@ -519,13 +527,15 @@ function editCard(c) {
   open('<input type="hidden" name="card_id" value="' + esc(c.card_id || '') + '"><input type="hidden" name="set_id" value="' + esc(c.set_id) + '">' +
     '<div class="hero"><div class="art">' + art(c, true) + '</div><div class="side">' +
     '<div><h3 style="margin:0">' + (isNew ? 'Add a card' : label(c)) + '</h3><div class="sub">' + esc(shortName(setOf(c.set_id))) + (c.rarity ? ' · ' + esc(c.rarity) : '') + '</div></div>' +
-    counter('qty', 'Regular copies', c.qty) + (isPoke(c) ? counter('qty_holo', 'Holo copies', c.qty_holo) + counter('qty_foil', 'Reverse holo copies', c.qty_foil) : counter('qty_foil', '✦ Foil / parallel copies', c.qty_foil)) +
+    counter('qty', fin(c).holoBase ? 'Holo copies (the standard printing)' : fin(c).poke && !fin(c).h && !fin(c).r ? 'Copies (one foil printing)' : 'Regular copies', c.qty) +
+    (fin(c).poke ? (fin(c).h ? counter('qty_holo', 'Holo copies', c.qty_holo) : '') + (fin(c).r ? counter('qty_foil', 'Reverse holo copies', c.qty_foil) : '') : counter('qty_foil', '✦ Foil / parallel copies', c.qty_foil)) +
     (isNew ? '' : '<div class="sub">' + (c.photo_url ? '<a href="' + esc(c.photo_url) + '" target="_blank">My photo</a> · ' : '') + '<label style="display:inline;color:var(--acc);cursor:pointer">' + (c.photo_url ? 'Replace photo' : 'Use my own photo') + '<input id="photo" type="file" accept="image/*" hidden></label></div>') +
     '</div></div><div class="grid">' +
     field('number', 'Card number', c.number) + field('name', 'Card name', c.name) +
     field('team_or_type', 'Team, or Pokémon type', c.team_or_type) + field('rarity', 'Rarity or insert', c.rarity, 'list="dl-rar"') +
     field('variant', 'Named parallel (e.g. Red /25)', c.variant) + sel('value_currency', 'Value currency', ['CAD', 'USD'], c.value_currency || 'CAD') +
-    field('value', 'Market value, regular', c.value, MONEY) + (isPoke(c) ? field('value_holo', 'Market value, holo', c.value_holo, MONEY) + field('value_foil', 'Market value, reverse holo', c.value_foil, MONEY) + '<span></span>' : field('value_foil', 'Market value, foil', c.value_foil, MONEY)) +
+    field('value', fin(c).holoBase ? 'Market value, holo' : 'Market value, regular', c.value, MONEY) +
+    (fin(c).poke ? (fin(c).h ? field('value_holo', 'Market value, holo', c.value_holo, MONEY) : '') + (fin(c).r ? field('value_foil', 'Market value, reverse holo', c.value_foil, MONEY) : '') + ((fin(c).h ? 1 : 0) + (fin(c).r ? 1 : 0) === 1 ? '' : '<span></span>') : field('value_foil', 'Market value, foil', c.value_foil, MONEY)) +
     field('value_graded', 'Value if graded PSA 10', c.value_graded, MONEY) + field('value_grade9', 'Value if graded PSA 9', c.value_grade9, MONEY) +
     sel('condition', 'Condition', ['', 'Raw', 'Raw (flawed)', 'Graded'], c.condition) + field('grade', 'Grade (e.g. PSA 9)', c.grade) +
     field('price_paid_cad', 'Price paid (CAD)', c.price_paid_cad, MONEY) + field('date_acquired', 'Date pulled or bought', c.date_acquired, 'type="date"') +
@@ -620,10 +630,15 @@ function pkSearch() {
 function pkItems() {
   $('#items').innerHTML = PK.items.length ? '<div class="list">' + PK.items.map(function (it, i) {
     var c = it.card_id ? cardById(it.card_id) : it;
-    var pk = isPoke({ set_id: PK.set_id }), fin = it.finish || '';
+    var pk = isPoke({ set_id: PK.set_id }), fin = it.finish || '', opts = pkOpts(it);
     return '<div class="row own" data-id="' + i + '"><div class="art">' + art(c) + '</div><div class="info"><div class="nm">' + label(c) + '</div><div class="sub">' + sub(c) + (it.card_id ? '' : ' · new') + (it.unsure ? ' · <b style="color:var(--acc)">check this one</b>' : '') + '</div></div>' +
-      '<button class="step fo ' + (fin === 'holo' ? 'h' : 'r') + (fin ? ' on' : '') + '" style="' + (pk && !fin ? 'font-size:11px!important' : '') + '" data-act="pkfoil" aria-label="Finish: ' + (fin || 'regular') + '. Tap to change.">' + (fin === 'holo' ? 'H' : pk ? (fin ? 'R' : 'H/R') : '✦') + '</button><button class="step" data-act="pkdel" aria-label="Remove">×</button></div>';
+      '<button class="step fo ' + (fin === 'holo' ? 'h' : 'r') + (fin ? ' on' : '') + '" data-act="pkfoil" aria-label="Finish: ' + (fin || 'regular') + '. Tap to change."' + (opts.length < 2 ? ' disabled style="visibility:hidden"' : '') + '>' + (fin === 'holo' ? 'H' : pk ? (fin ? 'R' : opts.indexOf('holo') >= 0 ? 'H/R' : 'R') : '✦') + '</button><button class="step" data-act="pkdel" aria-label="Remove">×</button></div>';
   }).join('') + '</div><p class="sub">' + PK.items.length + ' card' + (PK.items.length === 1 ? '' : 's') + ' in this pack. ' + (isPoke({ set_id: PK.set_id }) ? 'Tap H/R to mark a card as holo (H) or reverse holo (R).' : 'Tap ✦ on any that are foil.') + '</p>' : '<p class="sub">No cards added yet.</p>';
+}
+/* Finishes a pulled card can have, in tap order. */
+function pkOpts(it) {
+  var c = it.card_id ? cardById(it.card_id) : { set_id: PK.set_id, printings: '' }, k = fin(c);
+  return [''].concat(k.h ? ['holo'] : [], k.r ? ['reverse'] : []);
 }
 function pkAddMany(list) {
   list.forEach(function (it) {
@@ -750,8 +765,8 @@ document.addEventListener('click', function (e) {
       PK.items.push(d); pkItems(); $('#pk-q').value = ''; pkSearch(); $('#pk-q').focus(); break;
     case 'pkpaste': d = $('#pk-paste'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; break;
     case 'pkparse': pkParse($('#pk-text').value); $('#pk-text').value = ''; $('#pk-paste').style.display = 'none'; break;
-    case 'pkfoil': d = PK.items[Number(id)]; c = isPoke({ set_id: PK.set_id });
-      d.finish = c ? (!d.finish ? 'holo' : d.finish === 'holo' ? 'reverse' : '') : (d.finish ? '' : 'reverse'); pkItems(); break;
+    case 'pkfoil': d = PK.items[Number(id)]; c = pkOpts(d);
+      d.finish = c[(c.indexOf(d.finish || '') + 1) % c.length]; pkItems(); break;
     case 'pkdel': PK.items.splice(Number(id), 1); pkItems(); break;
     case 'createpack':
       if (!PK.items.length) { toast('Add at least one card to the pack.'); break; }

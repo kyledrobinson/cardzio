@@ -1,0 +1,130 @@
+{
+ "photo": "20261130_164626.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "15",
+   "name": "Mattias Samuelsson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "90",
+   "name": "Cole Caufield",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Montreal Canadiens",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "41",
+   "name": "Sam Malinski",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Colorado Avalanche",
+   "note": "Appears to sit on top of a small stack of cards; only the top card is readable."
+  },
+  {
+   "pos": "r2c2",
+   "number": "142",
+   "name": "Yaroslav Askarov",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "",
+   "name": "Anton Frondell",
+   "finish": "foil",
+   "finish_evidence": "blue cracked-ice foil background",
+   "sure": true,
+   "insert": "Dazzlers",
+   "team": "Chicago Blackhawks",
+   "note": "Blue Dazzlers."
+  },
+  {
+   "pos": "r3c2",
+   "number": "32",
+   "name": "Andre Burakovsky",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Chicago Blackhawks",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "",
+   "name": "Mark Stone",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Ovation",
+   "team": "Vegas Golden Knights",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "145",
+   "name": "Philipp Grubauer",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Seattle Kraken",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "",
+   "name": "Kris Letang",
+   "finish": "foil",
+   "finish_evidence": "white card with embossed silver portrait",
+   "sure": true,
+   "insert": "Stencils",
+   "team": "Pittsburgh Penguins",
+   "note": "Card shows only LETANG and an embossed portrait; insert name is not printed on the front, identified as Stencils by design. Team not printed on front (Letang = Penguins)."
+  },
+  {
+   "pos": "r5c2",
+   "number": "65",
+   "name": "Mattias Ekholm",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Edmonton Oilers",
+   "note": ""
+  },
+  {
+   "pos": "r6c2",
+   "number": "86",
+   "name": "Nico Sturm",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": false,
+   "insert": "",
+   "team": "Minnesota Wild",
+   "note": "Card is cut off by the bottom edge of the photo. Only '...M - C' of the name is readable; Wild jersey #7. Matched to Nico Sturm (only Wild centre ending in M in the checklist) but not confirmed - check the card."
+  }
+ ],
+ "ignored": [],
+ "notes": "Two columns on a white blanket (left column 5 cards, right column 6). 8 base, 3 inserts (Dazzlers Frondell blue, Ovation Mark Stone, Stencils Letang). The bottom-right Wild #7 card is cut off by the photo edge and is unsure (probably Nico Sturm #86). r2c1 Malinski looks like it is on top of a stack."
+}

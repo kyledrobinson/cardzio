@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110744.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "48",
+   "name": "Enamorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "20",
+   "name": "Magmar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "10",
+   "name": "Wimpod",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "33",
+   "name": "Raikou ex",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Double rare ex (two stars), its only printing at this number; always foil."
+  },
+  {
+   "pos": "r3c1",
+   "number": "92",
+   "name": "Emcee's Hype",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "74",
+   "name": "Hakamo-o",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "68",
+   "name": "Inkay",
+   "finish": "unsure",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Glare covers the number: only '..8/103' and the common circle are readable; regular framed-art Inkay so it is 68, not 113. Whole card looks grey with a mirror-like reflection of a dark shape across the text box, unlike its sleeved neighbours; could be reverse foil or just a wrinkled sleeve."
+  },
+  {
+   "pos": "r4c2",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "87",
+   "name": "Fletchinder",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "70",
+   "name": "Morpeko",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "All cards in this photo are in clear sleeves under soft, even light; no foil sheen was visible on cards marked normal, but a reverse holo would be hard to spot in this light. Raikou ex is the regular double rare (033/103), not a secret rare."
+}

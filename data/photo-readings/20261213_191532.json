@@ -1,0 +1,133 @@
+{
+ "photo": "20261213_191532.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "9",
+   "name": "Virizion",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "74",
+   "name": "Hakamo-o",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "35",
+   "name": "Thundurus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "55",
+   "name": "Nidoran♀",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "87",
+   "name": "Fletchinder",
+   "finish": "reverse",
+   "finish_evidence": "text box and frame dark silver metallic with washed-out text, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "36",
+   "name": "Pincurchin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "31",
+   "name": "Electivire",
+   "finish": "reverse",
+   "finish_evidence": "gold glitter foil across text box and name bar, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "86",
+   "name": "Fletchling",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "19",
+   "name": "Arcanine",
+   "finish": "holo",
+   "finish_evidence": "rainbow streaks across art and silver border, orange text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "48",
+   "name": "Enamorus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Darkness Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy card numbered MEE 007; partly out of frame."
+  }
+ ],
+ "ignored": [
+  "1 QR code card under the energy",
+  "1 green code-card/back edge under the energy"
+ ],
+ "notes": "Unsleeved. Basic Darkness Energy at the bottom is partly out of frame and lies on a code card."
+}

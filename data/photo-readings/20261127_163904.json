@@ -1,0 +1,141 @@
+{
+ "photo": "20261127_163904.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 12,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "198",
+   "name": "Neal Pionk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Winnipeg Jets",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "115",
+   "name": "Urho Vaakanainen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Rangers",
+   "note": ""
+  },
+  {
+   "pos": "r1c3",
+   "number": "140",
+   "name": "Tyler Toffoli",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "150",
+   "name": "Jimmy Snuggerud",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": "Base card (no Young Guns logo)."
+  },
+  {
+   "pos": "r2c2",
+   "number": "",
+   "name": "Igor Shesterkin",
+   "finish": "foil",
+   "finish_evidence": "gold metallic foil surface",
+   "sure": true,
+   "insert": "UD Portraits",
+   "team": "New York Rangers",
+   "note": ""
+  },
+  {
+   "pos": "r2c3",
+   "number": "192",
+   "name": "Ryan Leonard",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Washington Capitals",
+   "note": "Base card (no Young Guns logo)."
+  },
+  {
+   "pos": "r3c1",
+   "number": "151",
+   "name": "Jordan Kyrou",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "249",
+   "name": "Carter Yakemchuk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Young Guns",
+   "team": "Ottawa Senators",
+   "note": ""
+  },
+  {
+   "pos": "r3c3",
+   "number": "110",
+   "name": "Alexander Romanov",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Islanders",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "13",
+   "name": "Tage Thompson",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "",
+   "name": "Thatcher Demko",
+   "finish": "foil",
+   "finish_evidence": "green foil card with colour-shift at edges",
+   "sure": true,
+   "insert": "Repping",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r4c3",
+   "number": "85",
+   "name": "Jonas Brodin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Minnesota Wild",
+   "note": "Name partly hidden by glare (JONAS BRO..N - D, Wild #25)."
+  }
+ ],
+ "ignored": [],
+ "notes": "4 rows x 3 columns on a patterned rug. 9 base, 1 Young Guns (Carter Yakemchuk #249), 2 inserts (UD Portraits Shesterkin, Repping Demko). Same cards reappear sleeved in 20261130_165234 / 20261130_165308."
+}

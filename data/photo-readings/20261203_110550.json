@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110550.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "78",
+   "name": "Eevee",
+   "finish": "normal",
+   "finish_evidence": "faint pastel tint in lower strip, same on every Colorless card in this batch; judged frame print, not foil",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "25",
+   "name": "Mantine",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "30",
+   "name": "Electabuzz",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "45",
+   "name": "Giratina",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "32",
+   "name": "Jolteon",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "21",
+   "name": "Magmortar",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "99",
+   "name": "Legendary Trench (Right)",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Stadium half, glossy glare over part of card"
+  },
+  {
+   "pos": "r4c2",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "98",
+   "name": "Legendary Trench (Left)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Stadium half, lying upside down"
+  },
+  {
+   "pos": "r5c2",
+   "number": "18",
+   "name": "Growlithe",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "Legendary Trench left (98) and right (99) halves both present. All cards in clear sleeves; 2 columns x 5 rows, cards lying sideways. Star-rarity cards are marked unsure rather than holo because the holo art could not be confirmed through the sleeves."
+}

@@ -1,0 +1,132 @@
+{
+ "photo": "20261212_140421.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "83",
+   "name": "Kecleon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "37",
+   "name": "Pawmi",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c3",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c4",
+   "number": "49",
+   "name": "Sandshrew",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Number blurry but reads 049/103."
+  },
+  {
+   "pos": "r1c5",
+   "number": "85",
+   "name": "Tornadus",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "28",
+   "name": "Jellicent",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "42",
+   "name": "Miraidon",
+   "finish": "reverse",
+   "finish_evidence": "gold metallic sheen over text box, weakness line and number washed out, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Number faint in glare, reads 042/103."
+  },
+  {
+   "pos": "r2c3",
+   "number": "5",
+   "name": "Cacturne",
+   "finish": "reverse",
+   "finish_evidence": "metallic gold-green glow in text box and darkened metallic name bar, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Rare (star)."
+  },
+  {
+   "pos": "r2c4",
+   "number": "54",
+   "name": "Landorus",
+   "finish": "reverse",
+   "finish_evidence": "bronze metallic body, ability name and flavour text washed out, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c5",
+   "number": "57",
+   "name": "Nidoqueen",
+   "finish": "holo",
+   "finish_evidence": "rainbow glints along silver border and sparkle in art, dark text box flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c6",
+   "number": "",
+   "name": "Basic Metal Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Top card of a stack at the right edge, half out of frame."
+  }
+ ],
+ "ignored": [
+  "cards underneath the Metal Energy stack (not visible)"
+ ],
+ "notes": "Lower-resolution, slightly blurry photo; numbers read from tight crops. Basic Metal Energy at right edge sits on a stack and is half out of frame."
+}

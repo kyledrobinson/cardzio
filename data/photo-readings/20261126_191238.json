@@ -1,0 +1,144 @@
+{
+ "photo": "20261126_191238.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 12,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "",
+   "name": "Trevor Zegras",
+   "finish": "foil",
+   "finish_evidence": "rainbow sheen across the card surface",
+   "sure": true,
+   "insert": "Fan Faves",
+   "team": "Philadelphia Flyers",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "152",
+   "name": "Colton Parayko",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "",
+   "name": "Rasmus Dahlin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Ovation",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "14",
+   "name": "Jack Quinn",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "174",
+   "name": "Thatcher Demko",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "3",
+   "name": "Troy Terry",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Anaheim Ducks",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "186",
+   "name": "Martin Fehervary",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Washington Capitals",
+   "note": ""
+  },
+  {
+   "pos": "r4c2",
+   "number": "21",
+   "name": "Adam Klapka",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Calgary Flames",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "162",
+   "name": "Steven Lorentz",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Toronto Maple Leafs",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "",
+   "name": "Sean Monahan",
+   "finish": "foil",
+   "finish_evidence": "silver foil film-strip frame, holo sheen in picture",
+   "sure": true,
+   "insert": "Sizzle Reel",
+   "team": "Columbus Blue Jackets",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "89",
+   "name": "Oliver Kapanen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Montreal Canadiens",
+   "note": ""
+  },
+  {
+   "pos": "r6c2",
+   "number": "141",
+   "name": "Adam Gaudette",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": ""
+  }
+ ],
+ "ignored": [
+  "pack wrappers at right edge",
+  "person's leg at left"
+ ],
+ "notes": "6 rows x 2 columns on a table. 9 base cards and 3 inserts (Fan Faves Zegras, Ovation Dahlin, Sizzle Reel Monahan). The same 12 cards appear again, sleeved, in 20261130_165234 / 20261130_165308."
+}

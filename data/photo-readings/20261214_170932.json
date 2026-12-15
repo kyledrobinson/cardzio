@@ -1,0 +1,132 @@
+{
+ "photo": "20261214_170932.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 11,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "97",
+   "name": "Legendary Summit (Right)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "61",
+   "name": "Carvanha",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "96",
+   "name": "Legendary Summit (Left)",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "27",
+   "name": "Frillish",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "1",
+   "name": "Heracross",
+   "finish": "reverse",
+   "finish_evidence": "name bar, HP and text box have metallic gold-green sheen with HP washed out, art flat",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "2",
+   "name": "Surskit",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "39",
+   "name": "Pawmot",
+   "finish": "reverse",
+   "finish_evidence": "gold speckled foil over whole text box, top of card washed silver",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Name at top washed out by glare; number 039/103 is clear and ability Generator's Touch / attack Electric Punch match a Stage 2 Lightning card."
+  },
+  {
+   "pos": "r4c2",
+   "number": "87",
+   "name": "Fletchinder",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": "Number faint in haze but reads 087/103."
+  },
+  {
+   "pos": "r5c1",
+   "number": "82",
+   "name": "Altaria",
+   "finish": "holo",
+   "finish_evidence": "blue rainbow sheen in art and rainbow glints along silver border",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "72",
+   "name": "Druddigon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r6c1",
+   "number": "",
+   "name": "Basic Grass Energy",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Energy",
+   "team": "",
+   "note": "Energy card numbered MEE 001; partly under Altaria and out of frame."
+  }
+ ],
+ "ignored": [
+  "2 code cards under the Grass Energy"
+ ],
+ "notes": "Unsleeved, on a patterned blanket. The two Legendary Summit cards are the two halves of the split Stadium (096 and 097). Pawmot's name is washed out by glare; identified by number 039/103 and its attacks."
+}

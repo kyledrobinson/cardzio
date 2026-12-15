@@ -1,0 +1,119 @@
+{
+ "photo": "20261203_110626.jpg",
+ "set": "delta-reign",
+ "fronts_counted": 10,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "59",
+   "name": "Ariados",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "63",
+   "name": "Darkrai",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "12",
+   "name": "Sprigatito",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "81",
+   "name": "Swablu",
+   "finish": "normal",
+   "finish_evidence": "faint pastel tint in lower strip, same on every Colorless card in this batch; judged frame print, not foil",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "102",
+   "name": "Tate & Liza's Training",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "5",
+   "name": "Cacturne",
+   "finish": "unsure",
+   "finish_evidence": "rare (star symbol), standard printing is holo art; no clear rainbow/sparkle visible in art through the sleeve in this photo; smooth sheen on art and bright silver border",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r4c1",
+   "number": "79",
+   "name": "Delibird",
+   "finish": "normal",
+   "finish_evidence": "plain white sleeve glare over text box, no colour shift",
+   "sure": false,
+   "insert": "",
+   "team": "",
+   "note": "collector number hidden by sleeve glare; number taken from checklist by name (only one non-full-art card of this name)"
+  },
+  {
+   "pos": "r4c2",
+   "number": "76",
+   "name": "Cyclizar",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c1",
+   "number": "72",
+   "name": "Druddigon",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "37",
+   "name": "Pawmi",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "",
+   "note": ""
+  }
+ ],
+ "ignored": [],
+ "notes": "All cards in clear sleeves; 2 columns x 5 rows, cards lying sideways. Star-rarity cards are marked unsure rather than holo because the holo art could not be confirmed through the sleeves."
+}

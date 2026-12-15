@@ -1,0 +1,174 @@
+{
+ "photo": "20261130_165308.jpg",
+ "set": "ud-2026-27-s1",
+ "fronts_counted": 15,
+ "cards": [
+  {
+   "pos": "r1c1",
+   "number": "3",
+   "name": "Troy Terry",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Anaheim Ducks",
+   "note": ""
+  },
+  {
+   "pos": "r1c2",
+   "number": "162",
+   "name": "Steven Lorentz",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Toronto Maple Leafs",
+   "note": ""
+  },
+  {
+   "pos": "r1c3",
+   "number": "249",
+   "name": "Carter Yakemchuk",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "Young Guns",
+   "team": "Ottawa Senators",
+   "note": ""
+  },
+  {
+   "pos": "r2c1",
+   "number": "14",
+   "name": "Jack Quinn",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Buffalo Sabres",
+   "note": ""
+  },
+  {
+   "pos": "r2c2",
+   "number": "141",
+   "name": "Adam Gaudette",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": ""
+  },
+  {
+   "pos": "r2c3",
+   "number": "115",
+   "name": "Urho Vaakanainen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Rangers",
+   "note": ""
+  },
+  {
+   "pos": "r3c1",
+   "number": "152",
+   "name": "Colton Parayko",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "St. Louis Blues",
+   "note": ""
+  },
+  {
+   "pos": "r3c2",
+   "number": "89",
+   "name": "Oliver Kapanen",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Montreal Canadiens",
+   "note": ""
+  },
+  {
+   "pos": "r3c3",
+   "number": "85",
+   "name": "Jonas Brodin",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Minnesota Wild",
+   "note": "First name faint; BRODIN - D readable."
+  },
+  {
+   "pos": "r4c2",
+   "number": "186",
+   "name": "Martin Fehervary",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Washington Capitals",
+   "note": ""
+  },
+  {
+   "pos": "r4c3",
+   "number": "110",
+   "name": "Alexander Romanov",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "New York Islanders",
+   "note": ""
+  },
+  {
+   "pos": "r5c2",
+   "number": "174",
+   "name": "Thatcher Demko",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Vancouver Canucks",
+   "note": ""
+  },
+  {
+   "pos": "r5c3",
+   "number": "192",
+   "name": "Ryan Leonard",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Washington Capitals",
+   "note": "Base card. Name is blurry here (..N LEONARD - RW); same card read clearly in 20261127_163904."
+  },
+  {
+   "pos": "r6c2",
+   "number": "21",
+   "name": "Adam Klapka",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "Calgary Flames",
+   "note": ""
+  },
+  {
+   "pos": "r6c3",
+   "number": "140",
+   "name": "Tyler Toffoli",
+   "finish": "normal",
+   "finish_evidence": "",
+   "sure": true,
+   "insert": "",
+   "team": "San Jose Sharks",
+   "note": "Surname under glare (TYLER T...); same card read clearly in 20261127_163904."
+  }
+ ],
+ "ignored": [],
+ "notes": "Three columns (left 3, middle 6, right 6), sleeved. 14 base and 1 Young Guns (Carter Yakemchuk #249). These are the same physical cards seen in 20261126_191238 and 20261127_163904 - do not double count."
+}

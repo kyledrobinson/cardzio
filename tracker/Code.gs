@@ -8,7 +8,7 @@
 
 var TABLES = {
   Sets: ['set_id', 'name', 'game', 'release_date', 'total_cards', 'pack_price_cad', 'notes'],
-  Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'qty', 'qty_holo', 'qty_foil',
+  Cards: ['card_id', 'set_id', 'number', 'name', 'team_or_type', 'rarity', 'variant', 'checklist', 'printings', 'qty', 'qty_holo', 'qty_foil',
     'condition', 'grade', 'price_paid_cad', 'value', 'value_holo', 'value_foil', 'value_graded', 'value_grade9', 'value_currency', 'value_date', 'value_source', 'date_acquired',
     'source', 'want', 'target_price_cad', 'photo_url', 'image_url', 'notes'],
   Packs: ['pack_id', 'date', 'set_id', 'purchase_id', 'label', 'cost_cad', 'contents', 'card_ids',
