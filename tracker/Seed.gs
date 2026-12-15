@@ -28,9 +28,15 @@ var SEED_SETS = [
 var SEED_PURCHASES = [
   {
     purchase_id: 'buy-walmart-delta', date: '', store: 'Walmart Canada (in-store)',
-    product: 'Delta Reign booster packs x10', set_id: 'delta-reign', packs_total: 10,
-    price_cad: 89.80, tax_cad: '', shipping_cad: '', total_cad: 89.80, status: 'Opened',
-    notes: '10 packs at $8.98 each. Purchase date and tax not recorded.'
+    product: 'Delta Reign booster packs x11', set_id: 'delta-reign', packs_total: 11,
+    price_cad: 98.78, tax_cad: '', shipping_cad: '', total_cad: 98.78, status: 'Opened',
+    notes: '11 of the 14 packs bought at Walmart at $8.98 each. Purchase dates and tax not recorded.'
+  },
+  {
+    purchase_id: 'buy-walmart-delta-gift', date: '', store: 'Walmart Canada (in-store)',
+    product: 'Delta Reign booster packs x3 (Christmas gift)', set_id: 'delta-reign', packs_total: '',
+    price_cad: 26.94, tax_cad: '', shipping_cad: '', total_cad: 26.94, status: 'Gift, staying sealed',
+    notes: 'The other 3 of the 14 Walmart packs at $8.98 each. Given away unopened, so they are not counted as packs to open.'
   },
   {
     purchase_id: 'buy-walmart-ud', date: '2026-11-26', store: 'Walmart Canada',
@@ -88,7 +94,7 @@ var SEED_PACKS = [
   { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-26', label: 'Delta Reign pack 10', best: 'Altaria #116 Illustration Rare', items: [
     'Landorus #54', 'Hakamo-o #74', 'Magmar #20', 'Dolliv #16', 'Thundurus #35 ~R', 'Spinarak #58',
     'Altaria #116', 'Heatmor #24', 'Kyogre #26', "Zinnia's Trust #103", 'Darkness Energy|Energy'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-11-27', label: 'Delta Reign pack 11', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-walmart-delta', cost: 8.98, date: '2026-11-27', label: 'Delta Reign pack 11', items: [
     'Aarune #89', 'Metal Energy|Energy', 'Jellicent #28', 'Kommo-o #75 ~R', 'Fletchinder #87',
     'Steelix #52 ~R', 'Carvanha #61', 'Surskit #2', 'Shaymin #8 ~R', 'Frillish #27', 'Enamorus #48'] },
   { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-12', label: 'Delta Reign pack 12', items: [
