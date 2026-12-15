@@ -1032,7 +1032,7 @@ var SEED_PURCHASES = [
   {
     purchase_id: 'buy-1c1-box', date: '2026-11-27', store: '1 Collectables 1',
     product: 'Delta Reign Booster Display Box (36 packs)', set_id: 'delta-reign', packs_total: 36,
-    price_cad: 215.96, tax_cad: 28.07, shipping_cad: 0, total_cad: 244.03, status: 'Shipped',
+    price_cad: 215.96, tax_cad: 28.07, shipping_cad: 0, total_cad: 244.03, status: 'Opening',
     notes: 'List $239.95, Black Friday -$23.99. Shipped Nov 28 via UPS. Tax is this item\'s share of the $29.00 order tax.'
   },
   {
@@ -1082,23 +1082,23 @@ var SEED_PACKS = [
   { set: 'delta-reign', buy: '', cost: '', date: '2026-11-27', label: 'Delta Reign pack 11', notes: 'Where this pack came from was not recorded.', items: [
     'Aarune #89', 'Metal Energy|Energy', 'Jellicent #28', 'Kommo-o #75 ~R', 'Fletchinder #87',
     'Steelix #52 ~R', 'Carvanha #61', 'Surskit #2', 'Shaymin #8 ~R', 'Frillish #27', 'Enamorus #48'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-12', label: 'Delta Reign pack 12', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-12', label: 'Delta Reign pack 12', items: [
     'Kecleon #83', 'Pawmi #37', 'Sprigatito #12', 'Sandshrew #49', 'Tornadus #85', 'Jellicent #28',
     'Miraidon #42 ~R', 'Cacturne #5 ~R', 'Landorus #54 ~R', 'Nidoqueen #57', 'Metal Energy|Energy'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-12', label: 'Delta Reign pack 13', best: 'Legendary Summit panorama, both halves (#96 + #97)', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-12', label: 'Delta Reign pack 13', best: 'Legendary Summit panorama, both halves (#96 + #97)', items: [
     'Metal Energy|Energy', 'Zorua #66', 'Heracross #1', 'Eevee #78', 'Pincurchin #36', 'Delibird #79',
     'Legendary Summit (Right) #97', 'Legendary Summit (Left) #96', 'Thundurus #35 ~R', 'Nidoran♀ #55',
     'Nidoqueen #57'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 14', best: 'Mega Golurk ex #137 Special Illustration Rare', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-13', label: 'Delta Reign pack 14', best: 'Mega Golurk ex #137 Special Illustration Rare', items: [
     'Adventure Lantern #90', 'Sprigatito #12', 'Jolteon #32', 'Growlithe #18', 'Floragato #13 ~R', 'Eevee #78',
     'Mega Golurk ex #137', 'Electabuzz #30', 'Steelix #52', 'Shaymin #8'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 15', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-13', label: 'Delta Reign pack 15', items: [
     'Virizion #9', 'Hakamo-o #74', 'Thundurus #35', 'Nidoran♀ #55', 'Fletchinder #87 ~R', 'Pincurchin #36',
     'Electivire #31 ~R', 'Fletchling #86', 'Arcanine #19', 'Enamorus #48', 'Darkness Energy|Energy'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-13', label: 'Delta Reign pack 16', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-13', label: 'Delta Reign pack 16', items: [
     'Arboliva #17', 'Cyclizar #76', 'Enamorus #48', 'Spinarak #58', 'Kilowattrel #41 ~R', 'Drowzee #43',
     'Azurill #80 ~R', 'Cacnea #4', 'Kommo-o #75', 'Mega Rayquaza Cap #100', 'Fighting Energy|Energy'] },
-  { set: 'delta-reign', buy: '', cost: '', date: '2026-12-14', label: 'Delta Reign pack 17', best: 'Legendary Summit panorama, both halves (#96 + #97)', notes: 'Where this pack came from was not recorded.', items: [
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '2026-12-14', label: 'Delta Reign pack 17', best: 'Legendary Summit panorama, both halves (#96 + #97)', items: [
     'Legendary Summit (Right) #97', 'Carvanha #61', 'Legendary Summit (Left) #96', 'Frillish #27',
     'Heracross #1 ~R', 'Surskit #2', 'Pawmot #39 ~R', 'Fletchinder #87', 'Altaria #82', 'Druddigon #72',
     'Grass Energy|Energy'] },
@@ -1289,7 +1289,7 @@ function refreshChecklists() {
   });
 }
 /* ---- Public demo runtime: the same back-end code, running in the browser on sample data ---- */
-var __KEY = 'cardzio-demo-a15edf6b';
+var __KEY = 'cardzio-demo-d342e70e';
 function __persist() {
   try { var o = {}; Object.keys(__sheets).forEach(function (k) { o[k] = __sheets[k].d; }); localStorage.setItem(__KEY, JSON.stringify(o)); } catch (e) {}
 }
