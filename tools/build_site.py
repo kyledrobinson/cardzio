@@ -48,6 +48,9 @@ about='''<template id="about-tpl"><h3>About Cardzio</h3>
 <footer>Cardzio demo by <a href="https://kyledrobinson.com">Kyle Robinson</a>. Sample data, saved in your browser only.<br>Card data and images via TCGdex. Not affiliated with The Pokémon Company or Upper Deck.</footer>
 '''
 h=rep(h,'<nav id="nav">',about+'<nav id="nav">')
-inj='<script>\n'+mock+code+chk+seed+open(HERE+'site_shim.js').read()+'</script>\n'
+import hashlib
+# Saved demo data is tied to the starting collection: a new seed gives visitors the new collection, not their old copy.
+shim=open(HERE+'site_shim.js').read().replace("'cardzio-demo-v1'","'cardzio-demo-"+hashlib.md5((seed+chk+code).encode()).hexdigest()[:8]+"'")
+inj='<script>\n'+mock+code+chk+seed+shim+'</script>\n'
 h=h.replace('<script>',inj+'<script>',1)
 open(OUT+'index.html','w').write(h); print(len(h))
