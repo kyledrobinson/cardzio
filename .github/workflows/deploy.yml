@@ -1,0 +1,19 @@
+name: Deploy Cardzio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cardzio-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Cardzio
+        env:
+          NAMECHEAP_MCP_TOKEN: ${{ secrets.NAMECHEAP_MCP_TOKEN }}
+        run: python3 scripts/deploy-namecheap.py
