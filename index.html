@@ -1198,6 +1198,7 @@ var SEED_PACKS = [
     'Heracross #1 ~R', 'Surskit #2', 'Pawmot #39 ~R', 'Fletchinder #87', 'Altaria #82', 'Druddigon #72',
     'Grass Energy|Energy'] },
   // Packs 18-22: read from five photos sent 2026-12-20 (dates opened not recorded).
+  // Kyle lays packs out in two rows; the foils are the right end of the second row.
   { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 18', items: [
     'Landorus #54', 'Electabuzz #30', 'Grisham #93', 'Growlithe #18', 'Virizion #9 ~R', 'Pawmo #38',
     'Spinarak #58 ~R', 'Surskit #2', 'Giratina #45', 'Electivire #31', 'Fighting Energy|Energy'] },
@@ -1206,10 +1207,10 @@ var SEED_PACKS = [
     'Masquerain #104', 'Nidoran♀ #55', 'Arcanine #19', 'Morpeko #70', 'Grass Energy|Energy'] },
   { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 20', best: 'Mega Golisopod ex #11', items: [
     'Adventure Lantern #90', 'Fletchinder #87', 'Zarude #71', 'Purrloin #64', 'Electabuzz #30 ~R', 'Wattrel #40',
-    'Mega Golisopod ex #11', 'Wimpod #10', 'Surskit #2', 'Pawmot #39', 'Darkness Energy|Energy'] },
+    'Mega Golisopod ex #11', 'Wimpod #10', 'Surskit #2 ~R', 'Pawmot #39', 'Darkness Energy|Energy'] },
   { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 21', items: [
     'Electivire #31', 'Inkay #68', 'Virizion #9', "Emcee's Hype #92", 'Ariados #59 ~R', 'Wimpod #10',
-    'Arcanine #19', 'Purrloin #64', 'Surskit #2', 'Aarune #89', 'Lightning Energy|Energy'] },
+    'Arcanine #19', 'Purrloin #64', 'Surskit #2 ~R', 'Aarune #89', 'Lightning Energy|Energy'] },
   { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 22', items: [
     'Cacturne #5', 'Tauros #77 ~R', 'Sandshrew #49 ~R', 'Aarune #89', 'Magmar #20', 'Jolteon #32',
     'Tasty Rice Ball #101', 'Azurill #80', "Emcee's Hype #92", 'Swablu #81'] },
@@ -1403,7 +1404,7 @@ function refreshChecklists() {
   });
 }
 /* ---- Public demo runtime: the same back-end code, running in the browser on sample data ---- */
-var __KEY = 'cardzio-demo-b3b9b353';
+var __KEY = 'cardzio-demo-4686b366';
 function __persist() {
   try { var o = {}; Object.keys(__sheets).forEach(function (k) { o[k] = __sheets[k].d; }); localStorage.setItem(__KEY, JSON.stringify(o)); } catch (e) {}
 }
