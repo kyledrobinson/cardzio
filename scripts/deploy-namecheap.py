@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import time
+import urllib.error
 import urllib.request
 
 SERVER = "https://business53.web-hosting.com/mcp"
@@ -55,7 +56,18 @@ artifact = Path("site/index.html").read_bytes()
 if b"Cardzio" not in artifact or len(artifact) < 10000:
     raise RuntimeError("The committed Cardzio site is missing or invalid")
 digest = hashlib.sha256(artifact).hexdigest()
-rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "cardzio-github-deploy", "version": "1"}})
+# The hosting server sometimes refuses a runner's first connection (403).
+# Opening the session changes nothing on the server, so it is safe to retry.
+for attempt in range(5):
+    try:
+        rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "cardzio-github-deploy", "version": "1"}})
+        break
+    except urllib.error.HTTPError as error:
+        if error.code not in (403, 429, 500, 502, 503, 504) or attempt == 4:
+            raise
+        wait = 15 * (attempt + 1)
+        print(f"Hosting server answered {error.code}; retrying in {wait}s")
+        time.sleep(wait)
 rpc("notifications/initialized", notification=True)
 snapshot = call("git_snapshot", {"domain": DOMAIN, "message": "Before Cardzio deployment " + os.environ["GITHUB_SHA"][:12]})
 print("Previous site snapshot:", snapshot.get("ref", "unknown"))
