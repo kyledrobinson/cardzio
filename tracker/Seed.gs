@@ -117,6 +117,22 @@ var SEED_PACKS = [
     'Legendary Summit (Right) #97', 'Carvanha #61', 'Legendary Summit (Left) #96', 'Frillish #27',
     'Heracross #1 ~R', 'Surskit #2', 'Pawmot #39 ~R', 'Fletchinder #87', 'Altaria #82', 'Druddigon #72',
     'Grass Energy|Energy'] },
+  // Packs 18-22: read from five photos sent 2026-12-20 (dates opened not recorded).
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 18', items: [
+    'Landorus #54', 'Electabuzz #30', 'Grisham #93', 'Growlithe #18', 'Virizion #9 ~R', 'Pawmo #38',
+    'Spinarak #58 ~R', 'Surskit #2', 'Giratina #45', 'Electivire #31', 'Fighting Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 19', best: 'Masquerain #104 Illustration Rare', items: [
+    'Druddigon #72', 'Pawmo #38', 'Kilowattrel #41', 'Nidorina #56', 'Sprigatito #12 ~R', 'Swablu #81',
+    'Masquerain #104', 'Nidoran♀ #55', 'Arcanine #19', 'Morpeko #70', 'Grass Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 20', best: 'Mega Golisopod ex #11', items: [
+    'Adventure Lantern #90', 'Fletchinder #87', 'Zarude #71', 'Purrloin #64', 'Electabuzz #30 ~R', 'Wattrel #40',
+    'Mega Golisopod ex #11', 'Wimpod #10', 'Surskit #2', 'Pawmot #39', 'Darkness Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 21', items: [
+    'Electivire #31', 'Inkay #68', 'Virizion #9', "Emcee's Hype #92", 'Ariados #59 ~R', 'Wimpod #10',
+    'Arcanine #19', 'Purrloin #64', 'Surskit #2', 'Aarune #89', 'Lightning Energy|Energy'] },
+  { set: 'delta-reign', buy: 'buy-1c1-box', cost: 6.78, date: '', label: 'Delta Reign pack 22', items: [
+    'Cacturne #5', 'Tauros #77 ~R', 'Sandshrew #49 ~R', 'Aarune #89', 'Magmar #20', 'Jolteon #32',
+    'Tasty Rice Ball #101', 'Azurill #80', "Emcee's Hype #92", 'Swablu #81'] },
   { set: 'ud-2026-27-s1', buy: 'buy-walmart-ud', cost: 5.57, date: '2026-11-26', label: 'UD Series 1 pack 1', items: [
     'Trevor Zegras|Fan Faves', 'Colton Parayko #152', 'Rasmus Dahlin|Ovation', 'Jack Quinn #14',
     'Thatcher Demko #174', 'Troy Terry #3', 'Martin Fehervary #186', 'Adam Klapka #21', 'Steven Lorentz #162',
