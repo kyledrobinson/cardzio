@@ -9,3 +9,5 @@ Thumbs.db
 
 # Card photos (large; kept locally)
 images/
+__pycache__/
+*.pyc
